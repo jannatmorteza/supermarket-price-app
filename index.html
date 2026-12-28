@@ -182,7 +182,7 @@
 
   <section class="card" aria-labelledby="scanTitle">
     <h1 id="scanTitle">دوربین را روی محصول بگیرید؛ خودش شناسایی می‌کند</h1>
-    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ فقط وقتی شناسایی با اطمینان بالا و در چند فریم پیاپی ثابت شود، اسم و قیمتش اعلام می‌شود. اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به جمع اضافه نمی‌کند.</p>
+    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ اگر شباهت محصول <strong>۸۰٪ یا بیشتر</strong> باشد، همان لحظه و زیر یک ثانیه اسم و قیمتش اعلام می‌شود و منتظر فریم‌های بعدی نمی‌ماند. فقط وقتی شباهت مرزی باشد چند فریم دیگر بررسی می‌شود؛ اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به جمع اضافه نمی‌کند.</p>
 
     <div class="cam-wrap" id="camWrap">
       <video id="cam" autoplay playsinline muted></video>
@@ -257,7 +257,7 @@
     <ol class="steps">
       <li>صبر کنید تا هوش مصنوعی داخلی فعال و محصول‌ها آموزش ببینند؛ اگر فعال نشد «فعال‌سازی هوش مصنوعی» را بزنید.</li>
       <li>دوربین را روشن کنید و اجازه بدهید؛ شناسایی زنده خودش و بدون گرفتن عکس شروع می‌شود و شمارنده‌ی فریم بالای صفحه بالا می‌رود.</li>
-      <li>یک محصول را وسط قاب خط‌چین، نزدیک و روبه‌روی دوربین با نور خوب ثابت نگه دارید. پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند؛ محصول کناری فقط با اطمینان خیلی بالا اضافه می‌شود و در تردید نتیجه «نامشخص» است.</li>
+      <li>یک محصول را وسط قاب خط‌چین، نزدیک و روبه‌روی دوربین با نور خوب ثابت نگه دارید. پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند؛ شباهت ۸۰٪ یا بیشتر همان لحظه اعلام می‌شود و در تردید نتیجه «نامشخص» است.</li>
     </ol>
 
     <div id="previewWrap">
@@ -268,7 +268,12 @@
 
   <section class="card" aria-labelledby="listTitle">
     <h2 id="listTitle">محصول‌ها و قیمت‌ها</h2>
-    <p class="hint">کاتالوگ آماده‌ی محصولات سوپرمارکتی ایران با عکس‌های مختلف هر محصول در اپ ذخیره شده است. قیمت‌ها از دیجی‌کالا در ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶) گرفته شده‌اند و کنار هر محصول لینک منبعش هست؛ قیمت بازار ممکن است عوض شده باشد، پس هر قیمت را می‌توانید همین‌جا تغییر بدهید. تغییرها تا وقتی صفحه باز است می‌مانند.</p>
+    <p class="hint">کاتالوگ آماده‌ی محصولات سوپرمارکتی ایران با عکس‌های مختلف هر محصول در اپ ذخیره شده است. <strong>هر بار که صفحه آنلاین باز شود، قیمت‌ها خودکار از دیجی‌کالا به‌روز می‌شوند و محصول‌های سوپرمارکتی جدید هم به فهرست اضافه و آموزش داده می‌شوند</strong>؛ با دکمه‌ی زیر هم هر وقت خواستید دستی به‌روز کنید. قیمتی را که خودتان دستی تغییر داده باشید، به‌روزرسانی آنلاین عوض نمی‌کند. قیمت‌های اولیه از دیجی‌کالا در ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶) گرفته شده‌اند و کنار هر محصول لینک منبعش هست.</p>
+    <div class="status" role="status"><span class="dot" id="onlineDot"></span><span id="onlineStatus">به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید، هنگام باز شدن صفحه خودکار انجام می‌شود.</span></div>
+    <p class="hint" id="lastUpdate" style="margin:8px 0 0">آخرین به‌روزرسانی قیمت‌ها: ۷ دی ۱۴۰۵ (قیمت‌های اولیه‌ی کاتالوگ)</p>
+    <div class="btn-row">
+      <button id="updateOnline" type="button" class="primary">🔄 به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید</button>
+    </div>
     <div class="switch-row" style="border-top:0; padding-top:4px; margin-top:4px">
       <span><strong>استفاده از کاتالوگ محصولات ایرانی</strong><br><span class="hint">خاموشش کنید تا فقط محصول‌هایی که خودتان اضافه کرده‌اید شناسایی شوند</span></span>
       <label class="switch">
@@ -312,9 +317,9 @@
     <h2 id="limitTitle">محدودیت‌ها و نکته‌ها</h2>
     <ul class="limits">
       <li>هوش مصنوعی (MobileNet) داخل خود همین صفحه قرار گرفته است (کتابخانه و مدل، بدون هیچ فایل جداگانه) و روی خود گوشی اجرا می‌شود؛ برای فعال‌سازی هیچ دانلود و اینترنتی لازم نیست. پیشرفت فعال‌سازی و خطا، اگر پیش بیاید، در بخش «هوش مصنوعی شناسایی» بالای صفحه دیده می‌شود و با همان دکمه می‌توانید دوباره تلاش کنید. تا وقتی مدل آماده و محصول‌ها آموزش ندیده‌اند، شناسایی حدسی انجام نمی‌شود و نتیجه «نامشخص» می‌ماند.</li>
-      <li>شناسایی زنده بدون گرفتن عکس کار می‌کند، به شرطی که مرورگر اجازه‌ی دوربین بدهد؛ داخل قاب برنامه‌ی Muse روی آیفون ممکن است اجازه داده نشود و در آن صورت صفحه را باید در Safari باز کرد (راهنمای بالای صفحه). وقتی دوربین باز شود، تصویرش پیوسته بررسی می‌شود و شمارنده‌ی «فریم بررسی‌شده» بالای صفحه نشان می‌دهد حلقه‌ی شناسایی واقعاً در حال اجراست. نتیجه وقتی اعلام می‌شود که در چند بررسی پیاپی ثابت بماند.</li>
-      <li>قیمت‌های کاتالوگ از دیجی‌کالا در ۷ دی ۱۴۰۵ گرفته شده‌اند و قیمت روزِ بازار ممکن است فرق کند؛ قیمت هر محصول قابل تغییر است و با کلید «استفاده از کاتالوگ» می‌توانید کل کاتالوگ را خاموش کنید.</li>
-      <li>برای دقت بالا، اول فقط محصول وسط قاب بررسی می‌شود و باید در چند برش مختلف از همان محصول و چند فریم پیاپی با شباهت و فاصله‌ی کافی از محصول دوم تأیید شود. محصول‌های لبه و پس‌زمینه شمرده نمی‌شوند و محصول کناری فقط با اطمینان خیلی بالا اضافه می‌شود؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
+      <li>شناسایی زنده بدون گرفتن عکس کار می‌کند، به شرطی که مرورگر اجازه‌ی دوربین بدهد؛ داخل قاب برنامه‌ی Muse روی آیفون ممکن است اجازه داده نشود و در آن صورت صفحه را باید در Safari باز کرد (راهنمای بالای صفحه). وقتی دوربین باز شود، تصویرش پیوسته بررسی می‌شود و شمارنده‌ی «فریم بررسی‌شده» بالای صفحه نشان می‌دهد حلقه‌ی شناسایی واقعاً در حال اجراست. اگر شباهت ۸۰٪ یا بیشتر باشد نتیجه همان فریم اول و زیر یک ثانیه اعلام می‌شود؛ بررسی چند فریم فقط برای شباهت‌های مرزی (کمتر از ۸۰٪) است.</li>
+      <li>قیمت‌های اولیه‌ی کاتالوگ از دیجی‌کالا در ۷ دی ۱۴۰۵ گرفته شده‌اند؛ هر بار که صفحه آنلاین باز شود، قیمت محصول‌های کاتالوگ از دیجی‌کالا تازه می‌شود و محصول‌های سوپرمارکتی جدید هم اضافه و آموزش داده می‌شوند و تاریخ آخرین به‌روزرسانی بالای فهرست نوشته می‌شود. اگر دیجی‌کالا در دسترس نباشد یا پاسخ ندهد، همان‌جا صادقانه گفته می‌شود و قیمت‌های قبلی سر جایشان می‌مانند. قیمتی که دستی تغییر داده باشید با به‌روزرسانی آنلاین عوض نمی‌شود و محصول حذف‌شده دوباره اضافه نمی‌شود. با کلید «استفاده از کاتالوگ» می‌توانید کل کاتالوگ را خاموش کنید.</li>
+      <li>برای سرعت و دقت، اول فقط برش وسط قاب بررسی می‌شود: اگر شباهت ۸۰٪ یا بیشتر و فاصله‌اش از محصول دوم کافی باشد، همان لحظه اعلام می‌شود و برش‌های دیگر اصلاً بررسی نمی‌شوند. فقط در شباهت مرزی، برش‌های دیگر همان محصول و چند فریم پیاپی برای تأیید به کار می‌روند. محصول‌های لبه و پس‌زمینه در شناسایی زنده شمرده نمی‌شوند؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
       <li>صدای فارسی به صداهای نصب‌شده روی گوشی بستگی دارد؛ اگر صدا پخش نشد، دکمه‌ی «خواندن نتیجه» را بزنید.</li>
     </ul>
   </section>
@@ -446,6 +451,9 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   function loadImage(src){
     return new Promise(function(resolve, reject){
       var img = new Image();
+      // remote catalog photos (added online) must load with CORS, or the
+      // canvas they are drawn on is tainted and cannot be embedded
+      if (/^https?:\/\//.test(src)) img.crossOrigin = 'anonymous';
       img.onload = function(){ resolve(img); };
       img.onerror = reject;
       img.src = src;
@@ -757,28 +765,30 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     activateAI();
   };
 
-  /* ---------- analysing one frame: precision first, no phantoms ----------
-     The old build classified small grid patches of the whole frame by
-     colour, so a monitor, desk or shadow patch became a "product"
-     (chips/chocolate/doogh invented around one cola bottle). That is
-     gone. Now:
-       1. Only the CENTRE of the frame is classified first, as a whole
-          object, in three crops (wide / medium / tall). The same
-          product must win at least 2 of the 3 crops, with mean
-          similarity >= 0.70 and mean margin over the 2nd product
-          >= 0.06. (Measured on the catalog photos, leave-one-out:
-          that gate accepted only correct products; a cluttered desk
-          scene scored ~0.45-0.52 for everything, far below it.)
-       2. A side product is counted only at a much higher bar
-          (similarity >= 0.78, margin >= 0.12) in a large window that
-          does not overlap the centre box. Edges/background never count.
-       3. Anything else is «نامشخص» (unknown): the closest guess and
-          its similarity are shown, but it is NOT counted or priced.
-     Live results additionally need the same answer in 4 of the last 5
-     analyses before they are shown or announced (see presentLive). */
+  /* ---------- analysing one frame: fast when sure, strict when not ----------
+     Speed fix (the Coca Zero screenshot: 83% similarity for over a
+     minute, 322 frames, still "waiting for stability"): a confident
+     centre product is announced from the FIRST crop of the FIRST
+     frame, in well under a second. Concretely:
+       1. Only ONE centre crop is classified first. If its similarity
+          is >= 0.80 with a clear margin over the 2nd product, that is
+          the answer immediately — the other crops are never run.
+       2. Only a borderline first crop (< 0.80) runs the wide/tall
+          centre crops; the same product must then win at least 2 of
+          the 3 crops with mean similarity >= 0.70 and mean margin
+          >= 0.06. If that mean reaches >= 0.80 it is also announced
+          at once (see presentLive); below that, a couple of frames
+          must agree.
+       3. Side windows are not classified in live mode at all: they
+          were the phantom-product source and cost two extra
+          inferences per frame. A still photo keeps the side check at
+          the extreme bar (similarity >= 0.78, margin >= 0.12).
+       4. Anything else is «نامشخص»: the closest guess and its
+          similarity are shown, but it is NOT counted or priced. */
   var CENTER_MIN_COS = 0.70, CENTER_MIN_MARGIN = 0.06;
   var CROP_MIN_COS = 0.62, CROP_MIN_MARGIN = 0.04;
   var SIDE_MIN_COS = 0.78, SIDE_MIN_MARGIN = 0.12;
+  var INSTANT_COS = 0.80, INSTANT_MARGIN = 0.05;
 
   function fracCrop(canvas, x, y, w, h){
     return cropCanvas(canvas, canvas.width*x, canvas.height*y,
@@ -794,74 +804,83 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
                 second:scored[1] || null};
       });
   }
-  function analyzeCanvas(source){
-    var canvas = imageToCanvas(source, 720);
+  function analyzeCanvas(source, live){
+    var canvas = imageToCanvas(source, live ? 448 : 720);
     var empty = {canvas:canvas, comps:[], result:[], unknown:null};
     if (aiState !== 'ready' || !aiTrainingDone){
       empty.unknown = {reason:'ai-not-ready'};
       return Promise.resolve(empty);
     }
-    // centre whole-object crops: wide, medium, tall (bottles)
-    var centerBoxes = [
-      {x:0.10, y:0.05, w:0.80, h:0.90},
-      {x:0.20, y:0.10, w:0.60, h:0.80},
+    var mainBox = {x:0.18, y:0.04, w:0.64, h:0.92};
+    var otherBoxes = [
+      {x:0.08, y:0.05, w:0.84, h:0.90},
       {x:0.30, y:0.03, w:0.40, h:0.94}
     ];
-    // large side windows, clear of the centre box; never the frame edge
-    // strips where background clutter used to be invented as products
     var sideBoxes = [
       {x:0.02, y:0.10, w:0.26, h:0.80, side:'left'},
       {x:0.72, y:0.10, w:0.26, h:0.80, side:'right'}
     ];
-    var jobs = centerBoxes.map(function(b){ return classifyCrop(canvas, b); })
-      .concat(sideBoxes.map(function(b){ return classifyCrop(canvas, b); }));
-    return Promise.all(jobs).then(function(out){
-      var center = out.slice(0, centerBoxes.length).filter(Boolean);
-      var sides = out.slice(centerBoxes.length).filter(Boolean);
-      var comps = [];
-      var unknown = null;
-
-      // --- centre decision: agreement across crops + high gate ---
-      var votes = {};
-      center.forEach(function(c){
-        if (c.best.cos >= CROP_MIN_COS && c.best.margin >= CROP_MIN_MARGIN){
-          if (!votes[c.best.id]) votes[c.best.id] = [];
-          votes[c.best.id].push(c);
-        }
-      });
-      var winner = null;
-      Object.keys(votes).forEach(function(id){
-        var vs = votes[id];
-        if (vs.length < 2) return;
-        var meanCos = vs.reduce(function(a,c){ return a + c.best.cos; },0)/vs.length;
-        var meanMargin = vs.reduce(function(a,c){ return a + c.best.margin; },0)/vs.length;
-        if (meanCos >= CENTER_MIN_COS && meanMargin >= CENTER_MIN_MARGIN){
-          if (!winner || meanCos > winner.conf){
-            winner = {id:id, conf:meanCos, margin:meanMargin,
-                      box:{x:0.20, y:0.06, w:0.60, h:0.88}};
-          }
-        }
-      });
-      if (winner) comps.push(winner);
-      else if (center.length){
-        // closest guess, for an honest «نامشخص» — never counted
-        var guess = center.slice().sort(function(a,b){
-          return b.best.cos - a.best.cos;
-        })[0];
-        unknown = {id:guess.best.id, cos:guess.best.cos,
-                   margin:guess.best.margin};
-      }
-
-      // --- side products: extreme bar only, non-overlapping ---
-      sides.forEach(function(c){
-        if (c.best.cos >= SIDE_MIN_COS && c.best.margin >= SIDE_MIN_MARGIN){
-          comps.push({id:c.best.id, conf:c.best.cos,
-                      margin:c.best.margin, box:c.box});
-        }
-      });
-
+    function finish(comps, unknown){
       return {canvas:canvas, comps:comps,
               result:countComponents(comps), unknown:unknown};
+    }
+    function withSides(comps, unknown){
+      if (live) return Promise.resolve(finish(comps, unknown));
+      return Promise.all(sideBoxes.map(function(b){
+        return classifyCrop(canvas, b);
+      })).then(function(sides){
+        sides.filter(Boolean).forEach(function(c){
+          if (c.best.cos >= SIDE_MIN_COS && c.best.margin >= SIDE_MIN_MARGIN &&
+              !comps.some(function(x){ return x.id === c.best.id; })){
+            comps.push({id:c.best.id, conf:c.best.cos,
+                        margin:c.best.margin, box:c.box});
+          }
+        });
+        return finish(comps, unknown);
+      });
+    }
+    // 1) one centre crop first — confident means done, right now
+    return classifyCrop(canvas, mainBox).then(function(first){
+      if (first && first.best.cos >= INSTANT_COS &&
+          first.best.margin >= INSTANT_MARGIN){
+        return withSides([{id:first.best.id, conf:first.best.cos,
+          margin:first.best.margin, box:mainBox}], null);
+      }
+      // 2) borderline: confirm across the other centre crops
+      return Promise.all(otherBoxes.map(function(b){
+        return classifyCrop(canvas, b);
+      })).then(function(rest){
+        var center = [first].concat(rest).filter(Boolean);
+        var votes = {};
+        center.forEach(function(c){
+          if (c.best.cos >= CROP_MIN_COS && c.best.margin >= CROP_MIN_MARGIN){
+            if (!votes[c.best.id]) votes[c.best.id] = [];
+            votes[c.best.id].push(c);
+          }
+        });
+        var winner = null;
+        Object.keys(votes).forEach(function(id){
+          var vs = votes[id];
+          if (vs.length < 2) return;
+          var meanCos = vs.reduce(function(a,c){ return a + c.best.cos; },0)/vs.length;
+          var meanMargin = vs.reduce(function(a,c){ return a + c.best.margin; },0)/vs.length;
+          if (meanCos >= CENTER_MIN_COS && meanMargin >= CENTER_MIN_MARGIN){
+            if (!winner || meanCos > winner.conf){
+              winner = {id:id, conf:meanCos, margin:meanMargin, box:mainBox};
+            }
+          }
+        });
+        if (winner) return withSides([winner], null);
+        var unknown = null;
+        if (center.length){
+          var guess = center.slice().sort(function(a,b){
+            return b.best.cos - a.best.cos;
+          })[0];
+          unknown = {id:guess.best.id, cos:guess.best.cos,
+                     margin:guess.best.margin};
+        }
+        return withSides([], unknown);
+      });
     });
   }
   function countComponents(comps){
@@ -1103,7 +1122,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     var started = performance.now();
     var frame;
     try{
-      var scale = Math.min(1, 512 / video.videoWidth);
+      var scale = Math.min(1, 384 / video.videoWidth);
       frame = document.createElement('canvas');
       frame.width = Math.max(2, Math.round(video.videoWidth * scale));
       frame.height = Math.max(2, Math.round(video.videoHeight * scale));
@@ -1116,7 +1135,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     framesChecked++;
     lastCheckedAt = Date.now();
     updateLiveDebug('در حال بررسی فریم…');
-    var analysisPromise = Promise.resolve().then(function(){ return analyzeCanvas(frame); });
+    var analysisPromise = Promise.resolve().then(function(){ return analyzeCanvas(frame, true); });
     var timeoutPromise = new Promise(function(_, reject){
       setTimeout(function(){ reject(new Error('frame timeout')); }, 6000);
     });
@@ -1129,7 +1148,12 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
         liveFps = liveFps ? liveFps*0.7 + inst*0.3 : inst;
       }
       lastFrameAt = now;
-      updateLiveDebug(analysis.result.length ? 'محصول با اطمینان بالا دیده شد؛ منتظر ثبات در چند فریم…' : 'نامشخص؛ در حال جست‌وجو…');
+      var topConf = analysis.result.length ? analysis.result[0].conf : 0;
+      updateLiveDebug(analysis.result.length
+        ? (topConf >= INSTANT_COS
+            ? 'شناسایی شد و همان لحظه اعلام شد (شباهت ' + fmt(Math.round(topConf*100)) + '٪)'
+            : 'محصول با شباهت مرزی دیده شد؛ یک فریم دیگر برای تأیید…')
+        : 'نامشخص؛ در حال جست‌وجو…');
       if (now - lastStatusAt > 4000){
         lastStatusAt = now;
         setStatus('شناسایی زنده در حال اجراست (' + fmt(framesChecked) +
@@ -1143,22 +1167,28 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
         liveBusy = false;
         if (liveActive()){
           var spent = performance.now() - started;
-          scheduleLive(Math.max(100, 360 - spent));
+          scheduleLive(Math.max(30, 130 - spent));
         }
       }
     });
   }
   function presentLive(result, unknown){
-    // Temporal stability, precision first: a result (or «نامشخص») is
-    // shown and announced only when the same answer appears in at
-    // least 4 of the last 5 analyses. One flickering frame can
-    // neither invent a product nor wipe a confirmed one.
+    // Instant announce: similarity >= 80% is shown and spoken from
+    // this very frame — no stability wait (that wait is what kept an
+    // 83% Coca Zero unannounced for over a minute). Only borderline
+    // results (< 80%) need the same answer in 2 of the last 3
+    // analyses, and «نامشخص» needs 3 in a row so one flickering
+    // frame cannot wipe a confirmed product.
     var sig = signature(result);
+    var instant = !!(result && result.length &&
+      result.every(function(e){ return e.conf >= INSTANT_COS; }));
     recentSigs.push(sig);
     if (recentSigs.length > 5) recentSigs.shift();
     if (sig === displayedSig && sig !== 'none') return;
-    var hits = recentSigs.filter(function(x){ return x === sig; }).length;
-    if (hits < 4) return;
+    if (!instant){
+      var hits = recentSigs.filter(function(x){ return x === sig; }).length;
+      if (sig === 'none' ? hits < 3 : hits < 2) return;
+    }
     displayedSig = sig;
     if (sig === 'none'){
       lastResult = null;
@@ -1421,13 +1451,16 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       var d = document.createElement('div');
       d.className = 'item';
       d.innerHTML =
-        '<img src="' + p.imgs[0] + '" alt="عکس ' + esc(p.name) + '" loading="lazy">' +
+        '<img src="' + esc(p.imgs[0]) + '" alt="عکس ' + esc(p.name) + '" loading="lazy">' +
         '<div class="meta"><div class="name">' + esc(p.name) + '</div>' +
         '<div class="price-label">' + fmt(p.price) + ' تومان' +
         (p.imgs.length > 1 ? ' <span class="badge">' + fmt(p.imgs.length) + ' عکس</span>' : '') +
         (p.source === 'catalog' ? ' <span class="badge">کاتالوگ</span>' : ' <span class="badge">محصول شما</span>') +
+        (p.online ? ' <span class="badge trained">آنلاین اضافه شد</span>' : '') +
+        (p.priceEdited ? ' <span class="badge">قیمت دستی شما</span>' : '') +
         (trained ? ' <span class="badge trained">آموزش دیده ✓</span>' : '') +
-        (p.url ? '<br><a class="src-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">منبع قیمت: دیجی‌کالا، ۷ دی ۱۴۰۵</a>' : '') +
+        (p.url ? '<br><a class="src-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">منبع قیمت: دیجی‌کالا' +
+          (p.priceUpdatedAt ? '، به‌روز شده در ' + esc(p.priceUpdatedAt) : '، ۷ دی ۱۴۰۵') + '</a>' : '') +
         '</div></div>';
       var edit = document.createElement('div');
       edit.className = 'price-edit';
@@ -1437,6 +1470,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       inp.setAttribute('aria-label', 'قیمت ' + p.name + ' به تومان');
       inp.onchange = function(){
         p.price = Math.max(0, Number(inp.value) || 0);
+        p.priceEdited = true;   // online updates must not overwrite this
         inp.value = p.price;
         renderList();
         if (lastResult) renderResult(false);
@@ -1485,7 +1519,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     }
   };
   $('reset').onclick = function(){
-    var userProducts = products.filter(function(p){ return p.source !== 'catalog'; });
+    var userProducts = products.filter(function(p){ return p.source !== 'catalog' || p.online; });
     products = JSON.parse(JSON.stringify(CATALOG)).concat(userProducts);
     lastResult = null;
     displayedSig = null; announcedSig = null;
@@ -1640,6 +1674,246 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     });
   };
 
+
+  /* ---------- online catalog update (Digikala) ----------
+     Every time the page opens online (and on the update button):
+       1. data:application/json;base64,ewogInVwZGF0ZWRBdCI6ICIyMDI2LTEyLTI4IiwKICJzb3VyY2UiOiAiRGlnaWthbGEgcHJpY2VzIG9ic2VydmVkIDcgRGV5IDE0MDU7IHRoZSBwYWdlIHJlZnJlc2hlcyBsaXZlIHByaWNlcyBmcm9tIERpZ2lrYWxhIG9uIGV2ZXJ5IG9ubGluZSBvcGVuIGFuZCBtZXJnZXMgdGhpcyBmaWxlIGZpcnN0LCBzbyByZXB1Ymxpc2hpbmcgdGhpcyBmaWxlIHVwZGF0ZXMgdGhlIGNhdGFsb2cgd2l0aG91dCBhIGNvZGUgY2hhbmdlLiIsCiAicHJvZHVjdHMiOiBbCiAgewogICAiaWQiOiAibWlsay1wZWdhaCIsCiAgICJka0lkIjogNzI2NTE3MCwKICAgIm5hbWUiOiAi2LTbjNixINm+2LHahtix2Kgg2b7ar9in2Ycg27Eg2YTbjNiq2LEiLAogICAicHJpY2UiOiAxODkwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTcyNjUxNzAvJUQ4JUI0JURCJThDJUQ4JUIxLSVEOSVCRSVEOCVCMS0lREElODYlRDglQjElRDglQTgtJUQ5JUJFJURBJUFGJUQ4JUE3JUQ5JTg3LTEtJUQ5JTg0JURCJThDJUQ4JUFBJUQ4JUIxLz9wcm9kdWN0X2lkPTcyNjUxNzAmdmFyaWFudF9pZD0yNTA1OTA4NiIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL21pbGstcGVnYWgtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL21pbGstcGVnYWgtMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImNva2UtemVybyIsCiAgICJka0lkIjogNDc3ODM5LAogICAibmFtZSI6ICLZhtmI2LTYp9io2Ycg2qnZiNqp2KfaqdmI2YTYpyDYstuM2LHZiCDbs9uz27Ag2YXbjNmE24zigIzZhNuM2KrYsSIsCiAgICJwcmljZSI6IDkyNTUwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC00Nzc4MzkvJUQ5JTg2JUQ5JTg4JUQ4JUI0JUQ4JUE3JUQ4JUE4JUQ5JTg3LSVEQSVBOSVEOSU4OCVEOSU4NCVEOCVBNyVEOCVCMiVEQiU4QyVEOCVCMSVEOSU4OC0lREElQTklRDklODglREElQTklRDglQTclREElQTklRDklODglRDklODQlRDglQTctMzMwLSVEOSU4NSVEQiU4QyVEOSU4NCVEQiU4Qy0lRDklODQlREIlOEMlRDglQUElRDglQjEvP3Byb2R1Y3RfaWQ9NDc3ODM5JnZhcmlhbnRfaWQ9NzUzNDQxIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvY29rZS16ZXJvLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9jb2tlLXplcm8tMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtemVyby0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiY29rZSIsCiAgICJka0lkIjogNDc3ODA3LAogICAibmFtZSI6ICLZhtmI2LTYp9io2Ycg2qnZiNqp2KfaqdmI2YTYpyDbs9uz27Ag2YXbjNmE24zigIzZhNuM2KrYsSIsCiAgICJwcmljZSI6IDEwNzAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtNDc3ODA3LyVEOSU4NiVEOSU4OCVEOCVCNCVEOCVBNyVEOCVBOCVEOSU4Ny0lREElQTklRDklODglRDklODQlRDglQTctJURBJUE5JUQ5JTg4JURBJUE5JUQ4JUE3JURBJUE5JUQ5JTg4JUQ5JTg0JUQ4JUE3LTMzMC0lRDklODUlREIlOEMlRDklODQlREIlOEMtJUQ5JTg0JURCJThDJUQ4JUFBJUQ4JUIxLz9wcm9kdWN0X2lkPTQ3NzgwNyZ2YXJpYW50X2lkPTc1MzQzNSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImNoaXBzLW1hem1heiIsCiAgICJka0lkIjogMjIwOTU5NywKICAgIm5hbWUiOiAi2obbjNm+2LMg2K/ZhOKAjNmF2LLZhyDZhtmF2qnbjCDZhdiy2YXYsiDbuduwINqv2LHZhSIsCiAgICJwcmljZSI6IDE0MDAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtMjIwOTU5Ny8lREElODYlREIlOEMlRDklQkUlRDglQjMtJUQ4JUFGJUQ5JTg0LSVEOSU4NSVEOCVCMiVEOSU4Ny0lRDklODYlRDklODUlREElQTklREIlOEMtJUQ5JTg1JUQ4JUIyJUQ5JTg1JUQ4JUIyLTkwLSVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD0yMjA5NTk3JnZhcmlhbnRfaWQ9Njk3ODg3MSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL2NoaXBzLW1hem1hei0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hpcHMtbWF6bWF6LTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9jaGlwcy1tYXptYXotMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInB1ZmFrLW1pbm9vIiwKICAgImRrSWQiOiAxMTYxMDUxLAogICAibmFtZSI6ICLZvtmB2qkg2YbZhdqp24wg2YXbjNmG2Ygg27bbsCDar9ix2YUiLAogICAicHJpY2UiOiA4MDAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtMTE2MTA1MS8lRDklQkUlRDklODElREElQTktJUQ5JTg2JUQ5JTg1JURBJUE5JURCJThDLSVEOSU4NSVEQiU4QyVEOSU4NiVEOSU4OC02MC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9MTE2MTA1MSZ2YXJpYW50X2lkPTM5MzU5ODkiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9wdWZhay1taW5vby0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvcHVmYWstbWlub28tMi5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInlvZ3VydC1rYWxsZWgiLAogICAiZGtJZCI6IDg1NjY1NCwKICAgIm5hbWUiOiAi2YXYp9iz2Kog2LPZiNmGINm+2LHahtix2Kgg2qnYp9mE2Ycg27nbsNuwINqv2LHZhSIsCiAgICJwcmljZSI6IDI0OTAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtODU2NjU0LyVEOSU4NSVEOCVBNyVEOCVCMyVEOCVBQS0lRDglQjMlRDklODglRDklODYtJUQ5JUJFJUQ4JUIxLSVEQSU4NiVEOCVCMSVEOCVBOC0lREElQTklRDglQTclRDklODQlRDklODctJUQ5JTg1JUQ5JTgyJUQ4JUFGJUQ4JUE3JUQ4JUIxLTkwMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9ODU2NjU0JnZhcmlhbnRfaWQ9MTY5MTYwOSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3lvZ3VydC1rYWxsZWgtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL3lvZ3VydC1rYWxsZWgtMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInRlYS1nb2xlc3RhbiIsCiAgICJka0lkIjogNTgxMTc1LAogICAibmFtZSI6ICLahtin24wg2LPbjNin2Ycg2YXZhdiq2KfYsiDZh9mG2K/ZiNiz2KrYp9mGINqv2YTYs9iq2KfZhiDbtduw27Ag2q/YsdmFIiwKICAgInByaWNlIjogMTQ1MDAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtNTgxMTc1LyVEQSU4NiVEOCVBNyVEQiU4Qy0lRDglQjMlREIlOEMlRDglQTclRDklODctJURBJUFGJUQ5JTg0JUQ4JUIzJUQ4JUFBJUQ4JUE3JUQ5JTg2LSVEOSU4NSVEOCVBRiVEOSU4NC0lRDklODUlRDklODUlRDglQUElRDglQTclRDglQjItJUQ5JTg3JUQ5JTg2JUQ4JUFGJUQ5JTg4JUQ4JUIzJUQ4JUFBJUQ4JUE3JUQ5JTg2LTUwMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9NTgxMTc1JnZhcmlhbnRfaWQ9MTAzNTUyNSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3RlYS1nb2xlc3Rhbi0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvdGVhLWdvbGVzdGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90ZWEtZ29sZXN0YW4tMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogIm9pbC1sYWRhbiIsCiAgICJka0lkIjogODYxNzEyNiwKICAgIm5hbWUiOiAi2LHZiNi62YYg2YXYp9uM2Lkg2KLZgdiq2KfYqNqv2LHYr9in2YYg2YTYp9iv2YYg27HZq9uz27Ug2qnbjNmE2Yjar9ix2YUiLAogICAicHJpY2UiOiA1NDMwOTAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTg2MTcxMjYvJUQ4JUIxJUQ5JTg4JUQ4JUJBJUQ5JTg2LSVEOSU4NSVEOCVBNyVEQiU4QyVEOCVCOS0lRDglQTIlRDklODElRDglQUElRDglQTclRDglQTglREElQUYlRDglQjElRDglQUYlRDglQTclRDklODYtJUQ4JUFEJUQ4JUE3JUQ5JTg4JURCJThDLSVEOSU4OCVEQiU4QyVEOCVBQSVEOCVBNyVEOSU4NSVEQiU4QyVEOSU4Ni0lRDglQUYlREIlOEMtJUQ5JTg4LSVEOCVBNyVEQiU4Qy0lRDklODQlRDglQTclRDglQUYlRDklODYtMTM1LSVEQSVBOSVEQiU4QyVEOSU4NCVEOSU4OCVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD04NjE3MTI2JnZhcmlhbnRfaWQ9MzA0ODk1ODYiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9vaWwtbGFkYW4tMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL29pbC1sYWRhbi0yLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAicGFzdGUtbWFocmFtIiwKICAgImRrSWQiOiA1MDg3Nzc1LAogICAibmFtZSI6ICLYsdioINqv2YjYrNmH4oCM2YHYsdmG2q/bjCDZhdmH2LHYp9mFINu327DbsCDar9ix2YUiLAogICAicHJpY2UiOiAzMjkwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTUwODc3NzUvJURBJUE5JUQ5JTg2JUQ4JUIzJUQ4JUIxJUQ5JTg4LSVEOCVCMSVEOCVBOC0lREElQUYlRDklODglRDglQUMlRDklODctJUQ5JTgxJUQ4JUIxJUQ5JTg2JURBJUFGJURCJThDLSVEOSU4NSVEOSU4NyVEOCVCMSVEOCVBNyVEOSU4NS03MDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTUwODc3NzUmdmFyaWFudF9pZD0yMjA1NTM4OCIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3Bhc3RlLW1haHJhbS0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvcGFzdGUtbWFocmFtLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9wYXN0ZS1tYWhyYW0tMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImtldGNodXAtbWFocmFtIiwKICAgImRrSWQiOiAxODE1Mjc4LAogICAibmFtZSI6ICLYs9izINqv2YjYrNmH4oCM2YHYsdmG2q/bjCDZhdmH2LHYp9mFINu027DbsCDar9ix2YUiLAogICAicHJpY2UiOiAxNTAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTE4MTUyNzgvJUQ4JUIzJUQ4JUIzLSVEQSVBRiVEOSU4OCVEOCVBQyVEOSU4Ny0lRDklODElRDglQjElRDklODYlREElQUYlREIlOEMtJUQ5JTg1JUQ5JTg3JUQ4JUIxJUQ4JUE3JUQ5JTg1LTQwMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9MTgxNTI3OCZ2YXJpYW50X2lkPTQ5MDk5NzMiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9rZXRjaHVwLW1haHJhbS0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cva2V0Y2h1cC1tYWhyYW0tMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2tldGNodXAtbWFocmFtLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJtYXlvLW1haHJhbSIsCiAgICJka0lkIjogNjI0MjY4MiwKICAgIm5hbWUiOiAi2LPYsyDZhdin24zZiNmG2LIg2YXZh9ix2KfZhSDbttuz27Ag2q/YsdmFIiwKICAgInByaWNlIjogNDgwMDAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC02MjQyNjgyLyVEOCVCMyVEOCVCMy0lRDklODUlRDglQTclREIlOEMlRDklODglRDklODYlRDglQjItJUQ5JTg1JUQ5JTg3JUQ4JUIxJUQ4JUE3JUQ5JTg1LTYzMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9NjI0MjY4MiZ2YXJpYW50X2lkPTIxMDY1NzUzIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvbWF5by1tYWhyYW0tMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL21heW8tbWFocmFtLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJ0dW5hLWxhZGFuIiwKICAgImRrSWQiOiA3MTcwODY4LAogICAibmFtZSI6ICLaqdmG2LPYsdmIINmF2KfZh9uMINiq2YjZhiDYr9ixINix2YjYutmGINmE2KfYr9mGINux27jbsCDar9ix2YUiLAogICAicHJpY2UiOiAyOTAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTcxNzA4NjgvJURBJUE5JUQ5JTg2JUQ4JUIzJUQ4JUIxJUQ5JTg4LSVEOSU4NSVEOCVBNyVEOSU4NyVEQiU4Qy0lRDglQUElRDklODglRDklODYtJUQ4JUFGJUQ4JUIxLSVEOCVCMSVEOSU4OCVEOCVCQSVEOSU4Ni0lRDklODQlRDglQTclRDglQUYlRDklODYtMTgwLSVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD03MTcwODY4JnZhcmlhbnRfaWQ9MjQ1OTY1MDciLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy90dW5hLWxhZGFuLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90dW5hLWxhZGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90dW5hLWxhZGFuLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJyaWNlLWdvbGVzdGFuIiwKICAgImRrSWQiOiA1ODE1MzYsCiAgICJuYW1lIjogItio2LHZhtisINi32KfYsdmFINmF2YXYqtin2LIg2q/ZhNiz2KrYp9mGINu02avbtSDaqduM2YTZiNqv2LHZhSIsCiAgICJwcmljZSI6IDI2NzczMzAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTU4MTUzNi8lRDglQTglRDglQjElRDklODYlRDglQUMtJUQ4JUI3JUQ4JUE3JUQ4JUIxJUQ5JTg1LSVEOSU4NSVEOSU4NSVEOCVBQSVEOCVBNyVEOCVCMi0lREElQUYlRDklODQlRDglQjMlRDglQUElRDglQTclRDklODYtNDUtJURBJUE5JURCJThDJUQ5JTg0JUQ5JTg4JURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTU4MTUzNiZ2YXJpYW50X2lkPTEwMzU0MDAiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9yaWNlLWdvbGVzdGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9yaWNlLWdvbGVzdGFuLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJzdWdhci1hbG1hcyIsCiAgICJka0lkIjogMTU3NzU2MzQsCiAgICJuYW1lIjogIti02qnYsSDYs9mB24zYryDYp9mE2YXYp9izINiv2KfZhtmHINuxINqp24zZhNmI2q/YsdmFIiwKICAgInByaWNlIjogMTI1MDAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC0xNTc3NTYzNC8lRDglQjQlREElQTklRDglQjEtJUQ4JUIzJUQ5JTgxJURCJThDJUQ4JUFGLSVEOCVBNyVEOSU4NCVEOSU4NSVEOCVBNyVEOCVCMy0lRDglQUYlRDglQTclRDklODYlRDklODctMS0lREElQTklREIlOEMlRDklODQlRDklODglREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9MTU3NzU2MzQmdmFyaWFudF9pZD01NDI0MTIwMiIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3N1Z2FyLWFsbWFzLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9zdWdhci1hbG1hcy0yLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAic3BhZ2hldHRpLXphciIsCiAgICJka0lkIjogNjMzMzY5LAogICAibmFtZSI6ICLYp9iz2b7Yp9qv2KrbjCDZgti32LEg27HZq9u1INiy2LEg2YXYp9qp2KfYsdmI2YYg27fbsNuwINqv2LHZhSIsCiAgICJwcmljZSI6IDE1OTUwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtNjMzMzY5LyVEOCVBNyVEOCVCMyVEOSVCRSVEOCVBNyVEQSVBRiVEOCVBQSVEQiU4Qy0lRDklODIlRDglQjclRDglQjEtMTUtJUQ4JUIyJUQ4JUIxLSVEOSU4NSVEOCVBNyVEQSVBOSVEOCVBNyVEOCVCMSVEOSU4OCVEOSU4Ni0lRDklODUlRDklODIlRDglQUYlRDglQTclRDglQjEtNzAwLSVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD02MzMzNjkmdmFyaWFudF9pZD0xMTczNTM4IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvc3BhZ2hldHRpLXphci0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvc3BhZ2hldHRpLXphci0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvc3BhZ2hldHRpLXphci0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiYmlzY3VpdC1taW5vbyIsCiAgICJka0lkIjogMTE2NjYzNCwKICAgIm5hbWUiOiAi2KjbjNiz2qnZiNim24zYqiDaqdix2YXYr9in2LEg2LPYp9mC2Ycg2LfZhNin24zbjCDZhduM2YbZiCDbsdu527Ig2q/YsdmFIiwKICAgInByaWNlIjogNjgwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTExNjY2MzQvJUQ4JUE4JURCJThDJUQ4JUIzJURBJUE5JUQ5JTg4JUQ4JUE2JURCJThDJUQ4JUFBLSVEQSVBOSVEOCVCMSVEOSU4NSVEOCVBRiVEOCVBNyVEOCVCMS0lRDglQjMlRDglQTclRDklODIlRDklODctJUQ4JUI3JUQ5JTg0JUQ4JUE3JURCJThDJURCJThDLSVEOSU4NSVEQiU4QyVEOSU4NiVEOSU4OC0xOTItJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTExNjY2MzQmdmFyaWFudF9pZD0zOTM1ODQ4IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvYmlzY3VpdC1taW5vby0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvYmlzY3VpdC1taW5vby0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvYmlzY3VpdC1taW5vby0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiY2hvY29sYXRlLXNob25peiIsCiAgICJka0lkIjogMzMzOTUyNSwKICAgIm5hbWUiOiAi2LTaqdmE2KfYqiDZhdi62LLYr9in2LEg2LTZiNmG24zYsiDYt9mE2KfbjNuMINuy27DbsCDar9ix2YUiLAogICAicHJpY2UiOiA3MDAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTMzMzk1MjUvJUQ4JUI0JURBJUE5JUQ5JTg0JUQ4JUE3JUQ4JUFBLSVEOSU4NSVEOCVCQSVEOCVCMiVEOCVBRiVEOCVBNyVEOCVCMS0lRDglQjQlRDklODglRDklODYlREIlOEMlRDglQjItJUQ4JUI3JUQ5JTg0JUQ4JUE3JURCJThDJURCJThDLTIwMC0lREElQUYlRDglQjElRDklODUlREIlOEMvP3Byb2R1Y3RfaWQ9MzMzOTUyNSZ2YXJpYW50X2lkPTcyOTc3NDIyIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0wLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAianVpY2Utc3VuaWNoIiwKICAgImRrSWQiOiA4OTM2OTgsCiAgICJuYW1lIjogItii2KjZhduM2YjZhyDYs9uM2Kgg2LPZhuKAjNin24zahiDbsSDZhNuM2KrYsSIsCiAgICJwcmljZSI6IDI2NTAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtODkzNjk4LyVEOCVBMiVEOCVBOCVEOSU4NSVEQiU4QyVEOSU4OCVEOSU4Ny0lRDglQjMlREIlOEMlRDglQTgtJUQ4JUIzJUQ5JTg2LSVEOCVBNyVEQiU4QyVEQSU4Ni0xLSVEOSU4NCVEQiU4QyVEOCVBQSVEOCVCMS8/cHJvZHVjdF9pZD04OTM2OTgmdmFyaWFudF9pZD0xOTMxODg2IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvanVpY2Utc3VuaWNoLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9qdWljZS1zdW5pY2gtMi5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImRvb2doLWthbGxlaCIsCiAgICJka0lkIjogNjk5NjgwLAogICAibmFtZSI6ICLYr9mI2Log2q/Yp9iy2K/Yp9ixINiq2K7ZhduM2LHbjCDaqdin2YTZhyDbsdmr27Ug2YTbjNiq2LEiLAogICAicHJpY2UiOiAyMTAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTY5OTY4MC8lRDglQUYlRDklODglRDglQkEtJURBJUFGJUQ4JUE3JUQ4JUIyJUQ4JUFGJUQ4JUE3JUQ4JUIxLSVEOCVBQSVEOCVBRSVEOSU4NSVEQiU4QyVEOCVCMSVEQiU4Qy0lREElQTklRDglQTclRDklODQlRDklODctJUQ5JTg1JUQ5JTgyJUQ4JUFGJUQ4JUE3JUQ4JUIxLTE1LSVEOSU4NCVEQiU4QyVEOCVBQSVEOCVCMS8/cHJvZHVjdF9pZD02OTk2ODAmdmFyaWFudF9pZD0xNjcyMTQwIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvZG9vZ2gta2FsbGVoLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9kb29naC1rYWxsZWgtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Rvb2doLWthbGxlaC0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiY2hlZXNlLWthbGxlaCIsCiAgICJka0lkIjogMTA1NTQzNSwKICAgIm5hbWUiOiAi2b7ZhtuM2LEg2LPZgduM2K8g2KrYp9iy2Ycg2KrbjOKAjNmB2KrYpyDaqdin2YTZhyDbtNuw27Ag2q/YsdmFIiwKICAgInByaWNlIjogMTUyMjAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC0xMDU1NDM1LyVEOSVCRSVEOSU4NiVEQiU4QyVEOCVCMS0lRDglQjMlRDklODElREIlOEMlRDglQUYtJUQ4JUFBJUQ4JUE3JUQ4JUIyJUQ5JTg3LSVEQSVBOSVEOCVBNyVEOSU4NCVEOSU4Ny00MDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTEwNTU0MzUmdmFyaWFudF9pZD0yMjQwMzQ0IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hlZXNlLWthbGxlaC0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hlZXNlLWthbGxlaC0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hlZXNlLWthbGxlaC0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiYnV0dGVyLXBlZ2FoIiwKICAgImRrSWQiOiAxMzYwMzAwMywKICAgIm5hbWUiOiAi2qnYsdmHINio2K/ZiNmGINmG2YXaqSDZvtqv2KfZhyDbsduw27Ag2q/YsdmFIiwKICAgInByaWNlIjogMTE5OTAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC0xMzYwMzAwMy8lREElQTklRDglQjElRDklODctJUQ4JUJBJURCJThDJUQ4JUIxLSVEOSU4NCVEOCVBNyVEQSVBOSVEOCVBQSVEQiU4QyVEQSVBOSVEQiU4Qy0lRDglQTglRDglQUYlRDklODglRDklODYtJUQ5JTg2JUQ5JTg1JURBJUE5LSVEOSVCRSVEQSVBRiVEOCVBNyVEOSU4Ny0xMDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTEzNjAzMDAzJnZhcmlhbnRfaWQ9NDY5OTQyMTUiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9idXR0ZXItcGVnYWgtMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2J1dHRlci1wZWdhaC0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvYnV0dGVyLXBlZ2FoLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJkaXNoLWdvbHJhbmciLAogICAiZGtJZCI6IDUyMzE0MywKICAgIm5hbWUiOiAi2YXYp9uM2Lkg2LjYsdmB2LTZiNuM24wg2q/ZhNix2YbaryDZhNuM2YXZiCDbsduw27DbsCDar9ix2YUiLAogICAicHJpY2UiOiAxOTc3NDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTUyMzE0My8lRDklODUlRDglQTclREIlOEMlRDglQjktJUQ4JUI4JUQ4JUIxJUQ5JTgxJUQ4JUI0JUQ5JTg4JURCJThDJURCJThDLSVEQSVBRiVEOSU4NCVEOCVCMSVEOSU4NiVEQSVBRi0lRDklODUlRDglQUYlRDklODQtbGVtb24tJUQ5JTg1JUQ5JTgyJUQ4JUFGJUQ4JUE3JUQ4JUIxLTEwMDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTUyMzE0MyZ2YXJpYW50X2lkPTg4NTcwNyIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL2Rpc2gtZ29scmFuZy0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvZGlzaC1nb2xyYW5nLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9kaXNoLWdvbHJhbmctMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInRpc3N1ZS1zb2Z0bGFuIiwKICAgImRrSWQiOiA0MTc5NzU1LAogICAibmFtZSI6ICLYr9iz2KrZhdin2YQg2qnYp9i62LDbjCDYs9in2YHYqtmE2YYg2LPbjNmE2YjYsSDbsdu127Ag2KjYsdqvIiwKICAgInByaWNlIjogMjc5MjQwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC00MTc5NzU1LyVEOCVBRiVEOCVCMyVEOCVBQSVEOSU4NSVEOCVBNyVEOSU4NC0lREElQTklRDglQTclRDglQkElRDglQjAlREIlOEMtJUQ4JUIzJUQ4JUE3JUQ5JTgxJUQ4JUFBJUQ5JTg0JUQ5JTg2LSVEOSU4NSVEOCVBRiVEOSU4NC1zaWx2ZXIvP3Byb2R1Y3RfaWQ9NDE3OTc1NSZ2YXJpYW50X2lkPTY4MDExNzUwIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvdGlzc3VlLXNvZnRsYW4tMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL3Rpc3N1ZS1zb2Z0bGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90aXNzdWUtc29mdGxhbi0zLmpwZyIKICAgXQogIH0KIF0KfQ== from this same site is merged first, so a
+          republished catalog reaches the page without a code change.
+       2. Each catalog product's live price is fetched from Digikala's
+          public product API (the same one digikala.com uses; it sends
+          CORS headers). Prices there are in Rial, shown here in Toman.
+       3. New supermarket products are fetched from Digikala's
+          food-beverage category (falling back to staple searches),
+          merged in, and trained from their photos.
+     A price the user typed by hand (priceEdited) is never overwritten,
+     a product the user deleted is never re-added, and user products
+     are untouched. If Digikala is unreachable the status line says so
+     plainly and the previous prices stay. */
+  var onlineBusy = false;
+  function dkIdOf(p){
+    if (p.dkId) return p.dkId;
+    var m = /dkp-(\d+)/.exec(p.url || '');
+    return m ? Number(m[1]) : null;
+  }
+  function faDateTime(d){
+    try{
+      return d.toLocaleString('fa-IR', {dateStyle:'medium', timeStyle:'short'});
+    }catch(e){ return d.toLocaleString('fa-IR'); }
+  }
+  function setOnlineStatus(text, kind){
+    var el = $('onlineStatus');
+    if (el) el.textContent = text;
+    var dot = $('onlineDot');
+    if (dot) dot.className = 'dot' + (kind ? ' ' + kind : '');
+  }
+  function fetchJSON(url, timeoutMs){
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 7000) : null;
+    return fetch(url, ctrl ? {signal:ctrl.signal} : undefined).then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function dkPriceToman(item){
+    if (!item) return 0;
+    var v = item.default_variant || item.variant || {};
+    var price = v.price || item.price || {};
+    var rial = Number(price.selling_price || price.rrp_price || 0);
+    return rial > 0 ? Math.round(rial / 10) : 0;
+  }
+  function dkImage(item){
+    var imgs = item.images || {};
+    var main = imgs.main || imgs.list && imgs.list[0] || null;
+    var url = main && (Array.isArray(main.url) ? main.url[0] : main.url);
+    url = url || item.image || '';
+    // only plain https image URLs from the API are ever rendered/trained
+    return /^https:\/\/[A-Za-z0-9.-]+\//.test(url) ? url : '';
+  }
+  function mergeCatalogItems(items, stamp){
+    // items: [{dkId,id,name,price,url,imgs}] — returns {updated, added}
+    var updated = 0, added = 0;
+    items.forEach(function(it){
+      if (!it || !it.name || !(it.price > 0)) return;
+      var existing = products.find(function(p){
+        return (it.dkId && dkIdOf(p) === it.dkId) || (it.id && p.id === it.id);
+      });
+      if (existing){
+        if (existing.removed || existing.priceEdited) return;
+        if (existing.price !== it.price){
+          existing.price = it.price;
+          updated++;
+        }
+        if (stamp) existing.priceUpdatedAt = stamp;
+        if (it.url && !existing.url) existing.url = it.url;
+        return;
+      }
+      if (added >= 12) return;               // cap new training per update
+      if (!it.imgs || !it.imgs.length) return; // no photo, cannot train
+      products.push({
+        id: it.id || ('dk-' + it.dkId), dkId: it.dkId || null,
+        name: it.name, price: it.price, source: 'catalog', online: true,
+        url: it.url || '', imgs: it.imgs.slice(0, 3),
+        priceUpdatedAt: stamp || undefined
+      });
+      added++;
+    });
+    return {updated:updated, added:added};
+  }
+  function dkItemToCatalog(item){
+    if (!item || !item.id) return null;
+    var uri = item.url && item.url.uri ? item.url.uri : '';
+    return {
+      dkId: Number(item.id),
+      id: 'dk-' + item.id,
+      name: item.title_fa || item.title || '',
+      price: dkPriceToman(item),
+      url: /^\/product\/dkp-\d+\//.test(uri) ? ('https://www.digikala.com' + uri) :
+        ('https://www.digikala.com/product/dkp-' + item.id + '/'),
+      imgs: dkImage(item) ? [dkImage(item)] : []
+    };
+  }
+  function updateCatalogOnline(manual){
+    if (onlineBusy) return Promise.resolve();
+    if (!navigator.onLine){
+      setOnlineStatus('آفلاین هستید؛ به‌روزرسانی آنلاین قیمت‌ها انجام نشد و قیمت‌های قبلی سر جایشان ماندند.', 'err');
+      return Promise.resolve();
+    }
+    onlineBusy = true;
+    var btn = $('updateOnline');
+    if (btn){ btn.disabled = true; btn.textContent = '⏳ در حال به‌روزرسانی آنلاین…'; }
+    setOnlineStatus('در حال گرفتن قیمت‌های تازه و محصول‌های جدید از دیجی‌کالا…');
+    var stamp = faDateTime(new Date());
+    var totals = {updated:0, added:0, fileUpdated:0, fileAdded:0};
+    var reached = false;
+
+    // 1) same-site catalog.json (republished catalog, no code change)
+    var step1 = fetchJSON('data:application/json;base64,ewogInVwZGF0ZWRBdCI6ICIyMDI2LTEyLTI4IiwKICJzb3VyY2UiOiAiRGlnaWthbGEgcHJpY2VzIG9ic2VydmVkIDcgRGV5IDE0MDU7IHRoZSBwYWdlIHJlZnJlc2hlcyBsaXZlIHByaWNlcyBmcm9tIERpZ2lrYWxhIG9uIGV2ZXJ5IG9ubGluZSBvcGVuIGFuZCBtZXJnZXMgdGhpcyBmaWxlIGZpcnN0LCBzbyByZXB1Ymxpc2hpbmcgdGhpcyBmaWxlIHVwZGF0ZXMgdGhlIGNhdGFsb2cgd2l0aG91dCBhIGNvZGUgY2hhbmdlLiIsCiAicHJvZHVjdHMiOiBbCiAgewogICAiaWQiOiAibWlsay1wZWdhaCIsCiAgICJka0lkIjogNzI2NTE3MCwKICAgIm5hbWUiOiAi2LTbjNixINm+2LHahtix2Kgg2b7ar9in2Ycg27Eg2YTbjNiq2LEiLAogICAicHJpY2UiOiAxODkwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTcyNjUxNzAvJUQ4JUI0JURCJThDJUQ4JUIxLSVEOSVCRSVEOCVCMS0lREElODYlRDglQjElRDglQTgtJUQ5JUJFJURBJUFGJUQ4JUE3JUQ5JTg3LTEtJUQ5JTg0JURCJThDJUQ4JUFBJUQ4JUIxLz9wcm9kdWN0X2lkPTcyNjUxNzAmdmFyaWFudF9pZD0yNTA1OTA4NiIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL21pbGstcGVnYWgtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL21pbGstcGVnYWgtMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImNva2UtemVybyIsCiAgICJka0lkIjogNDc3ODM5LAogICAibmFtZSI6ICLZhtmI2LTYp9io2Ycg2qnZiNqp2KfaqdmI2YTYpyDYstuM2LHZiCDbs9uz27Ag2YXbjNmE24zigIzZhNuM2KrYsSIsCiAgICJwcmljZSI6IDkyNTUwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC00Nzc4MzkvJUQ5JTg2JUQ5JTg4JUQ4JUI0JUQ4JUE3JUQ4JUE4JUQ5JTg3LSVEQSVBOSVEOSU4OCVEOSU4NCVEOCVBNyVEOCVCMiVEQiU4QyVEOCVCMSVEOSU4OC0lREElQTklRDklODglREElQTklRDglQTclREElQTklRDklODglRDklODQlRDglQTctMzMwLSVEOSU4NSVEQiU4QyVEOSU4NCVEQiU4Qy0lRDklODQlREIlOEMlRDglQUElRDglQjEvP3Byb2R1Y3RfaWQ9NDc3ODM5JnZhcmlhbnRfaWQ9NzUzNDQxIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvY29rZS16ZXJvLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9jb2tlLXplcm8tMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtemVyby0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiY29rZSIsCiAgICJka0lkIjogNDc3ODA3LAogICAibmFtZSI6ICLZhtmI2LTYp9io2Ycg2qnZiNqp2KfaqdmI2YTYpyDbs9uz27Ag2YXbjNmE24zigIzZhNuM2KrYsSIsCiAgICJwcmljZSI6IDEwNzAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtNDc3ODA3LyVEOSU4NiVEOSU4OCVEOCVCNCVEOCVBNyVEOCVBOCVEOSU4Ny0lREElQTklRDklODglRDklODQlRDglQTctJURBJUE5JUQ5JTg4JURBJUE5JUQ4JUE3JURBJUE5JUQ5JTg4JUQ5JTg0JUQ4JUE3LTMzMC0lRDklODUlREIlOEMlRDklODQlREIlOEMtJUQ5JTg0JURCJThDJUQ4JUFBJUQ4JUIxLz9wcm9kdWN0X2lkPTQ3NzgwNyZ2YXJpYW50X2lkPTc1MzQzNSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Nva2UtMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImNoaXBzLW1hem1heiIsCiAgICJka0lkIjogMjIwOTU5NywKICAgIm5hbWUiOiAi2obbjNm+2LMg2K/ZhOKAjNmF2LLZhyDZhtmF2qnbjCDZhdiy2YXYsiDbuduwINqv2LHZhSIsCiAgICJwcmljZSI6IDE0MDAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtMjIwOTU5Ny8lREElODYlREIlOEMlRDklQkUlRDglQjMtJUQ4JUFGJUQ5JTg0LSVEOSU4NSVEOCVCMiVEOSU4Ny0lRDklODYlRDklODUlREElQTklREIlOEMtJUQ5JTg1JUQ4JUIyJUQ5JTg1JUQ4JUIyLTkwLSVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD0yMjA5NTk3JnZhcmlhbnRfaWQ9Njk3ODg3MSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL2NoaXBzLW1hem1hei0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hpcHMtbWF6bWF6LTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9jaGlwcy1tYXptYXotMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInB1ZmFrLW1pbm9vIiwKICAgImRrSWQiOiAxMTYxMDUxLAogICAibmFtZSI6ICLZvtmB2qkg2YbZhdqp24wg2YXbjNmG2Ygg27bbsCDar9ix2YUiLAogICAicHJpY2UiOiA4MDAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtMTE2MTA1MS8lRDklQkUlRDklODElREElQTktJUQ5JTg2JUQ5JTg1JURBJUE5JURCJThDLSVEOSU4NSVEQiU4QyVEOSU4NiVEOSU4OC02MC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9MTE2MTA1MSZ2YXJpYW50X2lkPTM5MzU5ODkiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9wdWZhay1taW5vby0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvcHVmYWstbWlub28tMi5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInlvZ3VydC1rYWxsZWgiLAogICAiZGtJZCI6IDg1NjY1NCwKICAgIm5hbWUiOiAi2YXYp9iz2Kog2LPZiNmGINm+2LHahtix2Kgg2qnYp9mE2Ycg27nbsNuwINqv2LHZhSIsCiAgICJwcmljZSI6IDI0OTAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtODU2NjU0LyVEOSU4NSVEOCVBNyVEOCVCMyVEOCVBQS0lRDglQjMlRDklODglRDklODYtJUQ5JUJFJUQ4JUIxLSVEQSU4NiVEOCVCMSVEOCVBOC0lREElQTklRDglQTclRDklODQlRDklODctJUQ5JTg1JUQ5JTgyJUQ4JUFGJUQ4JUE3JUQ4JUIxLTkwMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9ODU2NjU0JnZhcmlhbnRfaWQ9MTY5MTYwOSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3lvZ3VydC1rYWxsZWgtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL3lvZ3VydC1rYWxsZWgtMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInRlYS1nb2xlc3RhbiIsCiAgICJka0lkIjogNTgxMTc1LAogICAibmFtZSI6ICLahtin24wg2LPbjNin2Ycg2YXZhdiq2KfYsiDZh9mG2K/ZiNiz2KrYp9mGINqv2YTYs9iq2KfZhiDbtduw27Ag2q/YsdmFIiwKICAgInByaWNlIjogMTQ1MDAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtNTgxMTc1LyVEQSU4NiVEOCVBNyVEQiU4Qy0lRDglQjMlREIlOEMlRDglQTclRDklODctJURBJUFGJUQ5JTg0JUQ4JUIzJUQ4JUFBJUQ4JUE3JUQ5JTg2LSVEOSU4NSVEOCVBRiVEOSU4NC0lRDklODUlRDklODUlRDglQUElRDglQTclRDglQjItJUQ5JTg3JUQ5JTg2JUQ4JUFGJUQ5JTg4JUQ4JUIzJUQ4JUFBJUQ4JUE3JUQ5JTg2LTUwMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9NTgxMTc1JnZhcmlhbnRfaWQ9MTAzNTUyNSIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3RlYS1nb2xlc3Rhbi0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvdGVhLWdvbGVzdGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90ZWEtZ29sZXN0YW4tMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogIm9pbC1sYWRhbiIsCiAgICJka0lkIjogODYxNzEyNiwKICAgIm5hbWUiOiAi2LHZiNi62YYg2YXYp9uM2Lkg2KLZgdiq2KfYqNqv2LHYr9in2YYg2YTYp9iv2YYg27HZq9uz27Ug2qnbjNmE2Yjar9ix2YUiLAogICAicHJpY2UiOiA1NDMwOTAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTg2MTcxMjYvJUQ4JUIxJUQ5JTg4JUQ4JUJBJUQ5JTg2LSVEOSU4NSVEOCVBNyVEQiU4QyVEOCVCOS0lRDglQTIlRDklODElRDglQUElRDglQTclRDglQTglREElQUYlRDglQjElRDglQUYlRDglQTclRDklODYtJUQ4JUFEJUQ4JUE3JUQ5JTg4JURCJThDLSVEOSU4OCVEQiU4QyVEOCVBQSVEOCVBNyVEOSU4NSVEQiU4QyVEOSU4Ni0lRDglQUYlREIlOEMtJUQ5JTg4LSVEOCVBNyVEQiU4Qy0lRDklODQlRDglQTclRDglQUYlRDklODYtMTM1LSVEQSVBOSVEQiU4QyVEOSU4NCVEOSU4OCVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD04NjE3MTI2JnZhcmlhbnRfaWQ9MzA0ODk1ODYiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9vaWwtbGFkYW4tMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL29pbC1sYWRhbi0yLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAicGFzdGUtbWFocmFtIiwKICAgImRrSWQiOiA1MDg3Nzc1LAogICAibmFtZSI6ICLYsdioINqv2YjYrNmH4oCM2YHYsdmG2q/bjCDZhdmH2LHYp9mFINu327DbsCDar9ix2YUiLAogICAicHJpY2UiOiAzMjkwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTUwODc3NzUvJURBJUE5JUQ5JTg2JUQ4JUIzJUQ4JUIxJUQ5JTg4LSVEOCVCMSVEOCVBOC0lREElQUYlRDklODglRDglQUMlRDklODctJUQ5JTgxJUQ4JUIxJUQ5JTg2JURBJUFGJURCJThDLSVEOSU4NSVEOSU4NyVEOCVCMSVEOCVBNyVEOSU4NS03MDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTUwODc3NzUmdmFyaWFudF9pZD0yMjA1NTM4OCIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3Bhc3RlLW1haHJhbS0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvcGFzdGUtbWFocmFtLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9wYXN0ZS1tYWhyYW0tMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImtldGNodXAtbWFocmFtIiwKICAgImRrSWQiOiAxODE1Mjc4LAogICAibmFtZSI6ICLYs9izINqv2YjYrNmH4oCM2YHYsdmG2q/bjCDZhdmH2LHYp9mFINu027DbsCDar9ix2YUiLAogICAicHJpY2UiOiAxNTAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTE4MTUyNzgvJUQ4JUIzJUQ4JUIzLSVEQSVBRiVEOSU4OCVEOCVBQyVEOSU4Ny0lRDklODElRDglQjElRDklODYlREElQUYlREIlOEMtJUQ5JTg1JUQ5JTg3JUQ4JUIxJUQ4JUE3JUQ5JTg1LTQwMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9MTgxNTI3OCZ2YXJpYW50X2lkPTQ5MDk5NzMiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9rZXRjaHVwLW1haHJhbS0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cva2V0Y2h1cC1tYWhyYW0tMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2tldGNodXAtbWFocmFtLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJtYXlvLW1haHJhbSIsCiAgICJka0lkIjogNjI0MjY4MiwKICAgIm5hbWUiOiAi2LPYsyDZhdin24zZiNmG2LIg2YXZh9ix2KfZhSDbttuz27Ag2q/YsdmFIiwKICAgInByaWNlIjogNDgwMDAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC02MjQyNjgyLyVEOCVCMyVEOCVCMy0lRDklODUlRDglQTclREIlOEMlRDklODglRDklODYlRDglQjItJUQ5JTg1JUQ5JTg3JUQ4JUIxJUQ4JUE3JUQ5JTg1LTYzMC0lREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9NjI0MjY4MiZ2YXJpYW50X2lkPTIxMDY1NzUzIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvbWF5by1tYWhyYW0tMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL21heW8tbWFocmFtLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJ0dW5hLWxhZGFuIiwKICAgImRrSWQiOiA3MTcwODY4LAogICAibmFtZSI6ICLaqdmG2LPYsdmIINmF2KfZh9uMINiq2YjZhiDYr9ixINix2YjYutmGINmE2KfYr9mGINux27jbsCDar9ix2YUiLAogICAicHJpY2UiOiAyOTAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTcxNzA4NjgvJURBJUE5JUQ5JTg2JUQ4JUIzJUQ4JUIxJUQ5JTg4LSVEOSU4NSVEOCVBNyVEOSU4NyVEQiU4Qy0lRDglQUElRDklODglRDklODYtJUQ4JUFGJUQ4JUIxLSVEOCVCMSVEOSU4OCVEOCVCQSVEOSU4Ni0lRDklODQlRDglQTclRDglQUYlRDklODYtMTgwLSVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD03MTcwODY4JnZhcmlhbnRfaWQ9MjQ1OTY1MDciLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy90dW5hLWxhZGFuLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90dW5hLWxhZGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90dW5hLWxhZGFuLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJyaWNlLWdvbGVzdGFuIiwKICAgImRrSWQiOiA1ODE1MzYsCiAgICJuYW1lIjogItio2LHZhtisINi32KfYsdmFINmF2YXYqtin2LIg2q/ZhNiz2KrYp9mGINu02avbtSDaqduM2YTZiNqv2LHZhSIsCiAgICJwcmljZSI6IDI2NzczMzAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTU4MTUzNi8lRDglQTglRDglQjElRDklODYlRDglQUMtJUQ4JUI3JUQ4JUE3JUQ4JUIxJUQ5JTg1LSVEOSU4NSVEOSU4NSVEOCVBQSVEOCVBNyVEOCVCMi0lREElQUYlRDklODQlRDglQjMlRDglQUElRDglQTclRDklODYtNDUtJURBJUE5JURCJThDJUQ5JTg0JUQ5JTg4JURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTU4MTUzNiZ2YXJpYW50X2lkPTEwMzU0MDAiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9yaWNlLWdvbGVzdGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9yaWNlLWdvbGVzdGFuLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJzdWdhci1hbG1hcyIsCiAgICJka0lkIjogMTU3NzU2MzQsCiAgICJuYW1lIjogIti02qnYsSDYs9mB24zYryDYp9mE2YXYp9izINiv2KfZhtmHINuxINqp24zZhNmI2q/YsdmFIiwKICAgInByaWNlIjogMTI1MDAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC0xNTc3NTYzNC8lRDglQjQlREElQTklRDglQjEtJUQ4JUIzJUQ5JTgxJURCJThDJUQ4JUFGLSVEOCVBNyVEOSU4NCVEOSU4NSVEOCVBNyVEOCVCMy0lRDglQUYlRDglQTclRDklODYlRDklODctMS0lREElQTklREIlOEMlRDklODQlRDklODglREElQUYlRDglQjElRDklODUvP3Byb2R1Y3RfaWQ9MTU3NzU2MzQmdmFyaWFudF9pZD01NDI0MTIwMiIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL3N1Z2FyLWFsbWFzLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9zdWdhci1hbG1hcy0yLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAic3BhZ2hldHRpLXphciIsCiAgICJka0lkIjogNjMzMzY5LAogICAibmFtZSI6ICLYp9iz2b7Yp9qv2KrbjCDZgti32LEg27HZq9u1INiy2LEg2YXYp9qp2KfYsdmI2YYg27fbsNuwINqv2LHZhSIsCiAgICJwcmljZSI6IDE1OTUwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtNjMzMzY5LyVEOCVBNyVEOCVCMyVEOSVCRSVEOCVBNyVEQSVBRiVEOCVBQSVEQiU4Qy0lRDklODIlRDglQjclRDglQjEtMTUtJUQ4JUIyJUQ4JUIxLSVEOSU4NSVEOCVBNyVEQSVBOSVEOCVBNyVEOCVCMSVEOSU4OCVEOSU4Ni0lRDklODUlRDklODIlRDglQUYlRDglQTclRDglQjEtNzAwLSVEQSVBRiVEOCVCMSVEOSU4NS8/cHJvZHVjdF9pZD02MzMzNjkmdmFyaWFudF9pZD0xMTczNTM4IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvc3BhZ2hldHRpLXphci0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvc3BhZ2hldHRpLXphci0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvc3BhZ2hldHRpLXphci0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiYmlzY3VpdC1taW5vbyIsCiAgICJka0lkIjogMTE2NjYzNCwKICAgIm5hbWUiOiAi2KjbjNiz2qnZiNim24zYqiDaqdix2YXYr9in2LEg2LPYp9mC2Ycg2LfZhNin24zbjCDZhduM2YbZiCDbsdu527Ig2q/YsdmFIiwKICAgInByaWNlIjogNjgwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTExNjY2MzQvJUQ4JUE4JURCJThDJUQ4JUIzJURBJUE5JUQ5JTg4JUQ4JUE2JURCJThDJUQ4JUFBLSVEQSVBOSVEOCVCMSVEOSU4NSVEOCVBRiVEOCVBNyVEOCVCMS0lRDglQjMlRDglQTclRDklODIlRDklODctJUQ4JUI3JUQ5JTg0JUQ4JUE3JURCJThDJURCJThDLSVEOSU4NSVEQiU4QyVEOSU4NiVEOSU4OC0xOTItJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTExNjY2MzQmdmFyaWFudF9pZD0zOTM1ODQ4IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvYmlzY3VpdC1taW5vby0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvYmlzY3VpdC1taW5vby0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvYmlzY3VpdC1taW5vby0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiY2hvY29sYXRlLXNob25peiIsCiAgICJka0lkIjogMzMzOTUyNSwKICAgIm5hbWUiOiAi2LTaqdmE2KfYqiDZhdi62LLYr9in2LEg2LTZiNmG24zYsiDYt9mE2KfbjNuMINuy27DbsCDar9ix2YUiLAogICAicHJpY2UiOiA3MDAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTMzMzk1MjUvJUQ4JUI0JURBJUE5JUQ5JTg0JUQ4JUE3JUQ4JUFBLSVEOSU4NSVEOCVCQSVEOCVCMiVEOCVBRiVEOCVBNyVEOCVCMS0lRDglQjQlRDklODglRDklODYlREIlOEMlRDglQjItJUQ4JUI3JUQ5JTg0JUQ4JUE3JURCJThDJURCJThDLTIwMC0lREElQUYlRDglQjElRDklODUlREIlOEMvP3Byb2R1Y3RfaWQ9MzMzOTUyNSZ2YXJpYW50X2lkPTcyOTc3NDIyIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0wLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hvY29sYXRlLXNob25pei0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAianVpY2Utc3VuaWNoIiwKICAgImRrSWQiOiA4OTM2OTgsCiAgICJuYW1lIjogItii2KjZhduM2YjZhyDYs9uM2Kgg2LPZhuKAjNin24zahiDbsSDZhNuM2KrYsSIsCiAgICJwcmljZSI6IDI2NTAwMCwKICAgInVybCI6ICJodHRwczovL3d3dy5kaWdpa2FsYS5jb20vcHJvZHVjdC9ka3AtODkzNjk4LyVEOCVBMiVEOCVBOCVEOSU4NSVEQiU4QyVEOSU4OCVEOSU4Ny0lRDglQjMlREIlOEMlRDglQTgtJUQ4JUIzJUQ5JTg2LSVEOCVBNyVEQiU4QyVEQSU4Ni0xLSVEOSU4NCVEQiU4QyVEOCVBQSVEOCVCMS8/cHJvZHVjdF9pZD04OTM2OTgmdmFyaWFudF9pZD0xOTMxODg2IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvanVpY2Utc3VuaWNoLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9qdWljZS1zdW5pY2gtMi5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogImRvb2doLWthbGxlaCIsCiAgICJka0lkIjogNjk5NjgwLAogICAibmFtZSI6ICLYr9mI2Log2q/Yp9iy2K/Yp9ixINiq2K7ZhduM2LHbjCDaqdin2YTZhyDbsdmr27Ug2YTbjNiq2LEiLAogICAicHJpY2UiOiAyMTAwMDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTY5OTY4MC8lRDglQUYlRDklODglRDglQkEtJURBJUFGJUQ4JUE3JUQ4JUIyJUQ4JUFGJUQ4JUE3JUQ4JUIxLSVEOCVBQSVEOCVBRSVEOSU4NSVEQiU4QyVEOCVCMSVEQiU4Qy0lREElQTklRDglQTclRDklODQlRDklODctJUQ5JTg1JUQ5JTgyJUQ4JUFGJUQ4JUE3JUQ4JUIxLTE1LSVEOSU4NCVEQiU4QyVEOCVBQSVEOCVCMS8/cHJvZHVjdF9pZD02OTk2ODAmdmFyaWFudF9pZD0xNjcyMTQwIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvZG9vZ2gta2FsbGVoLTEuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9kb29naC1rYWxsZWgtMi5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2Rvb2doLWthbGxlaC0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiY2hlZXNlLWthbGxlaCIsCiAgICJka0lkIjogMTA1NTQzNSwKICAgIm5hbWUiOiAi2b7ZhtuM2LEg2LPZgduM2K8g2KrYp9iy2Ycg2KrbjOKAjNmB2KrYpyDaqdin2YTZhyDbtNuw27Ag2q/YsdmFIiwKICAgInByaWNlIjogMTUyMjAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC0xMDU1NDM1LyVEOSVCRSVEOSU4NiVEQiU4QyVEOCVCMS0lRDglQjMlRDklODElREIlOEMlRDglQUYtJUQ4JUFBJUQ4JUE3JUQ4JUIyJUQ5JTg3LSVEQSVBOSVEOCVBNyVEOSU4NCVEOSU4Ny00MDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTEwNTU0MzUmdmFyaWFudF9pZD0yMjQwMzQ0IiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hlZXNlLWthbGxlaC0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hlZXNlLWthbGxlaC0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvY2hlZXNlLWthbGxlaC0zLmpwZyIKICAgXQogIH0sCiAgewogICAiaWQiOiAiYnV0dGVyLXBlZ2FoIiwKICAgImRrSWQiOiAxMzYwMzAwMywKICAgIm5hbWUiOiAi2qnYsdmHINio2K/ZiNmGINmG2YXaqSDZvtqv2KfZhyDbsduw27Ag2q/YsdmFIiwKICAgInByaWNlIjogMTE5OTAwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC0xMzYwMzAwMy8lREElQTklRDglQjElRDklODctJUQ4JUJBJURCJThDJUQ4JUIxLSVEOSU4NCVEOCVBNyVEQSVBOSVEOCVBQSVEQiU4QyVEQSVBOSVEQiU4Qy0lRDglQTglRDglQUYlRDklODglRDklODYtJUQ5JTg2JUQ5JTg1JURBJUE5LSVEOSVCRSVEQSVBRiVEOCVBNyVEOSU4Ny0xMDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTEzNjAzMDAzJnZhcmlhbnRfaWQ9NDY5OTQyMTUiLAogICAiaW1ncyI6IFsKICAgICJhc3NldHMvY2F0YWxvZy9idXR0ZXItcGVnYWgtMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL2J1dHRlci1wZWdhaC0yLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvYnV0dGVyLXBlZ2FoLTMuanBnIgogICBdCiAgfSwKICB7CiAgICJpZCI6ICJkaXNoLWdvbHJhbmciLAogICAiZGtJZCI6IDUyMzE0MywKICAgIm5hbWUiOiAi2YXYp9uM2Lkg2LjYsdmB2LTZiNuM24wg2q/ZhNix2YbaryDZhNuM2YXZiCDbsduw27DbsCDar9ix2YUiLAogICAicHJpY2UiOiAxOTc3NDAsCiAgICJ1cmwiOiAiaHR0cHM6Ly93d3cuZGlnaWthbGEuY29tL3Byb2R1Y3QvZGtwLTUyMzE0My8lRDklODUlRDglQTclREIlOEMlRDglQjktJUQ4JUI4JUQ4JUIxJUQ5JTgxJUQ4JUI0JUQ5JTg4JURCJThDJURCJThDLSVEQSVBRiVEOSU4NCVEOCVCMSVEOSU4NiVEQSVBRi0lRDklODUlRDglQUYlRDklODQtbGVtb24tJUQ5JTg1JUQ5JTgyJUQ4JUFGJUQ4JUE3JUQ4JUIxLTEwMDAtJURBJUFGJUQ4JUIxJUQ5JTg1Lz9wcm9kdWN0X2lkPTUyMzE0MyZ2YXJpYW50X2lkPTg4NTcwNyIsCiAgICJpbWdzIjogWwogICAgImFzc2V0cy9jYXRhbG9nL2Rpc2gtZ29scmFuZy0xLmpwZyIsCiAgICAiYXNzZXRzL2NhdGFsb2cvZGlzaC1nb2xyYW5nLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy9kaXNoLWdvbHJhbmctMy5qcGciCiAgIF0KICB9LAogIHsKICAgImlkIjogInRpc3N1ZS1zb2Z0bGFuIiwKICAgImRrSWQiOiA0MTc5NzU1LAogICAibmFtZSI6ICLYr9iz2KrZhdin2YQg2qnYp9i62LDbjCDYs9in2YHYqtmE2YYg2LPbjNmE2YjYsSDbsdu127Ag2KjYsdqvIiwKICAgInByaWNlIjogMjc5MjQwLAogICAidXJsIjogImh0dHBzOi8vd3d3LmRpZ2lrYWxhLmNvbS9wcm9kdWN0L2RrcC00MTc5NzU1LyVEOCVBRiVEOCVCMyVEOCVBQSVEOSU4NSVEOCVBNyVEOSU4NC0lREElQTklRDglQTclRDglQkElRDglQjAlREIlOEMtJUQ4JUIzJUQ4JUE3JUQ5JTgxJUQ4JUFBJUQ5JTg0JUQ5JTg2LSVEOSU4NSVEOCVBRiVEOSU4NC1zaWx2ZXIvP3Byb2R1Y3RfaWQ9NDE3OTc1NSZ2YXJpYW50X2lkPTY4MDExNzUwIiwKICAgImltZ3MiOiBbCiAgICAiYXNzZXRzL2NhdGFsb2cvdGlzc3VlLXNvZnRsYW4tMS5qcGciLAogICAgImFzc2V0cy9jYXRhbG9nL3Rpc3N1ZS1zb2Z0bGFuLTIuanBnIiwKICAgICJhc3NldHMvY2F0YWxvZy90aXNzdWUtc29mdGxhbi0zLmpwZyIKICAgXQogIH0KIF0KfQ==' + Date.now(), 6000)
+      .then(function(data){
+        var items = (data && data.products) || [];
+        // no live stamp here: this file alone must not masquerade as a
+        // fresh Digikala fetch when Digikala itself is unreachable
+        var r = mergeCatalogItems(items, null);
+        totals.fileUpdated += r.updated; totals.fileAdded += r.added;
+      }).catch(function(){ /* embedded catalog is the fallback */ });
+
+    // 2) live Digikala price for every catalog product we know
+    var step2 = step1.then(function(){
+      var targets = products.filter(function(p){
+        return p.source === 'catalog' && !p.removed && dkIdOf(p);
+      });
+      var i = 0;
+      function worker(){
+        if (i >= targets.length) return Promise.resolve();
+        var p = targets[i++];
+        return fetchJSON('https://api.digikala.com/v1/product/' + dkIdOf(p) + '/')
+          .then(function(data){
+            var prod = data && data.data && data.data.product;
+            var price = dkPriceToman(prod);
+            if (price > 0){
+              reached = true;
+              if (!p.priceEdited && p.price !== price){
+                p.price = price;
+                totals.updated++;
+              }
+              p.priceUpdatedAt = stamp;
+            }
+          }).catch(function(){})
+          .then(worker);
+      }
+      return Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+    });
+
+    // 3) new supermarket products from the food-beverage category;
+    //    the page rotates by day so different products surface, and
+    //    staple searches are the fallback if the category is empty
+    var step3 = step2.then(function(){
+      var dayPage = (Math.floor(Date.now() / 86400000) % 5) + 1;
+      var urls = [
+        'https://api.digikala.com/v1/categories/food-beverage/search/?page=1',
+        'https://api.digikala.com/v1/categories/food-beverage/search/?page=' + dayPage
+      ];
+      return Promise.all(urls.map(function(u){
+        return fetchJSON(u).catch(function(){ return null; });
+      })).then(function(responses){
+        var items = [];
+        responses.forEach(function(data){
+          var list = data && data.data && (data.data.products || data.data.items) || [];
+          list.forEach(function(item){
+            var c = dkItemToCatalog(item);
+            if (c && c.price > 0 && c.imgs.length) items.push(c);
+          });
+        });
+        if (items.length){
+          reached = true;
+          var r = mergeCatalogItems(items, stamp);
+          totals.updated += r.updated; totals.added += r.added;
+          return null;
+        }
+        var queries = ['نوشابه', 'شیر', 'چیپس', 'شکلات', 'ماست', 'بیسکویت'];
+        return Promise.all(queries.map(function(q){
+          return fetchJSON('https://api.digikala.com/v1/search/?q=' +
+            encodeURIComponent(q)).catch(function(){ return null; });
+        })).then(function(searchResponses){
+          var found = [];
+          searchResponses.forEach(function(data){
+            var list = data && data.data && (data.data.products || data.data.items) || [];
+            list.slice(0, 6).forEach(function(item){
+              var c = dkItemToCatalog(item);
+              if (c && c.price > 0 && c.imgs.length) found.push(c);
+            });
+          });
+          if (found.length){
+            reached = true;
+            var r2 = mergeCatalogItems(found, stamp);
+            totals.updated += r2.updated; totals.added += r2.added;
+          }
+        });
+      });
+    });
+
+    return step3.then(function(){
+      onlineBusy = false;
+      if (btn){
+        btn.disabled = false;
+        btn.textContent = '🔄 به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید';
+      }
+      if (reached){
+        $('lastUpdate').textContent =
+          'آخرین به‌روزرسانی آنلاین قیمت‌ها: ' + stamp + ' (منبع: دیجی‌کالا)';
+        setOnlineStatus('به‌روزرسانی آنلاین انجام شد: ' +
+          fmt(totals.updated) + ' قیمت عوض شد و ' + fmt(totals.added) +
+          ' محصول جدید اضافه شد' +
+          (totals.added ? ' و آموزششان شروع شد.' : '.') +
+          ' قیمتی که دستی تغییر داده باشید عوض نشد.', 'on');
+        renderList();
+        if (lastResult) renderResult(false);
+        if (totals.added) trainAll().then(function(){ updateModelStatus(); renderList(); });
+      } else if (totals.fileUpdated || totals.fileAdded) {
+        setOnlineStatus('کاتالوگ منتشرشده‌ی سایت اعمال شد (' +
+          fmt(totals.fileUpdated) + ' قیمت و ' + fmt(totals.fileAdded) +
+          ' محصول جدید)، ولی دیجی‌کالا برای قیمت زنده پاسخ نداد؛ با دکمه‌ی زیر دوباره تلاش کنید.', 'err');
+        renderList();
+        if (lastResult) renderResult(false);
+        if (totals.fileAdded) trainAll().then(function(){ updateModelStatus(); renderList(); });
+      } else {
+        setOnlineStatus('دیجی‌کالا پاسخ نداد (ممکن است اینترنت یا خود سایت در دسترس نباشد)؛ قیمت‌های قبلی سر جایشان ماندند و محصول جدیدی اضافه نشد. با دکمه‌ی زیر دوباره تلاش کنید.', 'err');
+      }
+    }).catch(function(){
+      onlineBusy = false;
+      if (btn){
+        btn.disabled = false;
+        btn.textContent = '🔄 به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید';
+      }
+      setOnlineStatus('به‌روزرسانی آنلاین انجام نشد؛ قیمت‌های قبلی سر جایشان ماندند. با دکمه‌ی زیر دوباره تلاش کنید.', 'err');
+    });
+  }
+  $('updateOnline').onclick = function(){ updateCatalogOnline(true); };
+  window.addEventListener('online', function(){ updateCatalogOnline(false); });
+
   renderList();
   renderNewThumbs();
   updateLiveDebug();
@@ -1647,6 +1921,8 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   trainAll();            // no-op until the AI model is ready; no colour guessing
   // auto-start attempt; the button above is the explicit activation/retry
   setTimeout(function(){ activateAI(); }, 400);
+  // prices + new products refresh online on every open
+  setTimeout(function(){ updateCatalogOnline(false); }, 1200);
 })();
 </script>
 </body>
