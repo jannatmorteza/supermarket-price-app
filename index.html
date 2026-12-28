@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="icon" href="data:,">
 <title>قیمت‌یاب سوپرمارکت</title>
 <style>
@@ -34,6 +37,8 @@
   h2{font-size:19px; font-weight:800; margin:0 0 10px}
   p{margin:6px 0}
   .lead{color:var(--muted); margin-top:0}
+  .version-stamp{display:inline-block; background:var(--green); color:#fff; border-radius:999px; padding:2px 14px; font-weight:800; font-size:15px; margin:2px 0 8px}
+  @media (prefers-color-scheme: dark){ .version-stamp{color:#08130c} }
   .hint{color:var(--muted); font-size:14px}
   button, .file-btn{
     font:inherit; font-weight:700; border:0; border-radius:14px; cursor:pointer;
@@ -182,7 +187,8 @@
 
   <section class="card" aria-labelledby="scanTitle">
     <h1 id="scanTitle">دوربین را روی محصول بگیرید؛ خودش شناسایی می‌کند</h1>
-    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ اگر شباهت محصول <strong>۸۰٪ یا بیشتر</strong> باشد، همان لحظه و زیر یک ثانیه اسم و قیمتش اعلام می‌شود و منتظر فریم‌های بعدی نمی‌ماند. فقط وقتی شباهت مرزی باشد چند فریم دیگر بررسی می‌شود؛ اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به جمع اضافه نمی‌کند.</p>
+    <span class="version-stamp" id="versionStamp">نسخه ۲ • شناسایی فوری، بدون انتظار</span>
+    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ هوش مصنوعی با خود دوربین هماهنگ است و همیشه تازه‌ترین فریم را بررسی می‌کند؛ فریم‌های قدیمی دور ریخته می‌شوند. اگر شباهت محصول <strong>۷۰٪ یا بیشتر</strong> باشد و از محصول دوم فاصله‌ی کافی داشته باشد، <strong>همان فریم، همان لحظه</strong> اسم و قیمتش روی صفحه و با صدا اعلام می‌شود؛ هیچ انتظار برای ثبات و هیچ فریم تأییدی در کار نیست. اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به جمع اضافه نمی‌کند.</p>
 
     <div class="cam-wrap" id="camWrap">
       <video id="cam" autoplay playsinline muted></video>
@@ -257,7 +263,7 @@
     <ol class="steps">
       <li>صبر کنید تا هوش مصنوعی داخلی فعال و محصول‌ها آموزش ببینند؛ اگر فعال نشد «فعال‌سازی هوش مصنوعی» را بزنید.</li>
       <li>دوربین را روشن کنید و اجازه بدهید؛ شناسایی زنده خودش و بدون گرفتن عکس شروع می‌شود و شمارنده‌ی فریم بالای صفحه بالا می‌رود.</li>
-      <li>یک محصول را وسط قاب خط‌چین، نزدیک و روبه‌روی دوربین با نور خوب ثابت نگه دارید. پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند؛ شباهت ۸۰٪ یا بیشتر همان لحظه اعلام می‌شود و در تردید نتیجه «نامشخص» است.</li>
+      <li>یک محصول را وسط قاب خط‌چین، نزدیک و روبه‌روی دوربین با نور خوب ثابت نگه دارید. پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند؛ شباهت ۷۰٪ یا بیشتر همان فریم و همان لحظه با اسم و قیمت اعلام می‌شود؛ منتظر هیچ فریم دیگری نمی‌ماند و در تردید نتیجه «نامشخص» است.</li>
     </ol>
 
     <div id="previewWrap">
@@ -317,9 +323,9 @@
     <h2 id="limitTitle">محدودیت‌ها و نکته‌ها</h2>
     <ul class="limits">
       <li>هوش مصنوعی (MobileNet) داخل خود همین صفحه قرار گرفته است (کتابخانه و مدل، بدون هیچ فایل جداگانه) و روی خود گوشی اجرا می‌شود؛ برای فعال‌سازی هیچ دانلود و اینترنتی لازم نیست. پیشرفت فعال‌سازی و خطا، اگر پیش بیاید، در بخش «هوش مصنوعی شناسایی» بالای صفحه دیده می‌شود و با همان دکمه می‌توانید دوباره تلاش کنید. تا وقتی مدل آماده و محصول‌ها آموزش ندیده‌اند، شناسایی حدسی انجام نمی‌شود و نتیجه «نامشخص» می‌ماند.</li>
-      <li>شناسایی زنده بدون گرفتن عکس کار می‌کند، به شرطی که مرورگر اجازه‌ی دوربین بدهد؛ داخل قاب برنامه‌ی Muse روی آیفون ممکن است اجازه داده نشود و در آن صورت صفحه را باید در Safari باز کرد (راهنمای بالای صفحه). وقتی دوربین باز شود، تصویرش پیوسته بررسی می‌شود و شمارنده‌ی «فریم بررسی‌شده» بالای صفحه نشان می‌دهد حلقه‌ی شناسایی واقعاً در حال اجراست. اگر شباهت ۸۰٪ یا بیشتر باشد نتیجه همان فریم اول و زیر یک ثانیه اعلام می‌شود؛ بررسی چند فریم فقط برای شباهت‌های مرزی (کمتر از ۸۰٪) است.</li>
+      <li>شناسایی زنده بدون گرفتن عکس کار می‌کند، به شرطی که مرورگر اجازه‌ی دوربین بدهد؛ داخل قاب برنامه‌ی Muse روی آیفون ممکن است اجازه داده نشود و در آن صورت صفحه را باید در Safari باز کرد (راهنمای بالای صفحه). وقتی دوربین باز شود، تصویرش پیوسته بررسی می‌شود و شمارنده‌ی «فریم بررسی‌شده» بالای صفحه نشان می‌دهد حلقه‌ی شناسایی واقعاً در حال اجراست. هوش مصنوعی با دوربین هماهنگ است: همیشه تازه‌ترین فریم دوربین بررسی می‌شود و فریم‌های قدیمی دور ریخته می‌شوند تا نتیجه عقب نماند. اگر شباهت ۷۰٪ یا بیشتر باشد و از محصول دوم فاصله‌ی کافی داشته باشد، نتیجه همان فریم، همان لحظه و زیر یک ثانیه با اسم و قیمت و صدا اعلام می‌شود؛ هیچ انتظار برای ثبات در چند فریم وجود ندارد.</li>
       <li>قیمت‌های اولیه‌ی کاتالوگ از دیجی‌کالا در ۷ دی ۱۴۰۵ گرفته شده‌اند؛ هر بار که صفحه آنلاین باز شود، قیمت محصول‌های کاتالوگ از دیجی‌کالا تازه می‌شود و محصول‌های سوپرمارکتی جدید هم اضافه و آموزش داده می‌شوند و تاریخ آخرین به‌روزرسانی بالای فهرست نوشته می‌شود. اگر دیجی‌کالا در دسترس نباشد یا پاسخ ندهد، همان‌جا صادقانه گفته می‌شود و قیمت‌های قبلی سر جایشان می‌مانند. قیمتی که دستی تغییر داده باشید با به‌روزرسانی آنلاین عوض نمی‌شود و محصول حذف‌شده دوباره اضافه نمی‌شود. با کلید «استفاده از کاتالوگ» می‌توانید کل کاتالوگ را خاموش کنید.</li>
-      <li>برای سرعت و دقت، اول فقط برش وسط قاب بررسی می‌شود: اگر شباهت ۸۰٪ یا بیشتر و فاصله‌اش از محصول دوم کافی باشد، همان لحظه اعلام می‌شود و برش‌های دیگر اصلاً بررسی نمی‌شوند. فقط در شباهت مرزی، برش‌های دیگر همان محصول و چند فریم پیاپی برای تأیید به کار می‌روند. محصول‌های لبه و پس‌زمینه در شناسایی زنده شمرده نمی‌شوند؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
+      <li>برای سرعت و دقت، اول فقط برش وسط قاب بررسی می‌شود: اگر شباهت ۷۰٪ یا بیشتر و فاصله‌اش از محصول دوم کافی باشد، همان لحظه اعلام می‌شود و برش‌های دیگر اصلاً بررسی نمی‌شوند. فقط وقتی همان یک برش به ۷۰٪ نرسد، دو برش دیگرِ همان فریم بررسی می‌شوند و تصمیم باز هم در همان فریم گرفته می‌شود، نه فریم‌های بعدی. اثر انگشت همه‌ی محصول‌ها از قبل ساخته و آماده نگه داشته می‌شود و مدل روی موتور WebGL گوشی اجرا می‌شود تا هر فریم سریع تصمیم بگیرد. محصول‌های لبه و پس‌زمینه در شناسایی زنده شمرده نمی‌شوند؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
       <li>صدای فارسی به صداهای نصب‌شده روی گوشی بستگی دارد؛ اگر صدا پخش نشد، دکمه‌ی «خواندن نتیجه» را بزنید.</li>
     </ul>
   </section>
@@ -500,24 +506,28 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
 
   function embedCanvas(canvas){
     if (!aiModel || !window.tf) return Promise.resolve(null);
-    return Promise.resolve().then(function(){
+    var out;
+    try{
       var tf = window.tf;
-      var out = tf.tidy(function(){
+      // pixels are read synchronously (fromPixels copies them into a
+      // tensor at once), so callers may reuse one shared 224 canvas
+      out = tf.tidy(function(){
         // Keras MobileNet preprocessing: pixels to [-1, 1]
         var img = tf.browser.fromPixels(canvas).toFloat().div(127.5).sub(1);
-        var resized = tf.image.resizeBilinear(img, [224,224], true);
+        var resized = (canvas.width === 224 && canvas.height === 224)
+          ? img : tf.image.resizeBilinear(img, [224,224], true);
         var batch = resized.reshape([1,224,224,3]);
         var y = aiModel.predict(batch);
         if (Array.isArray(y)) y = y[0];
         return tf.squeeze(y);
       });
-      // async readback: dataSync() would freeze the page (and its buttons)
-      // for the whole training run on a slow GPU/CPU backend
-      return out.data().then(function(data){
-        out.dispose();
-        return new Float32Array(data);
-      });
-    }).catch(function(){ return null; });
+    }catch(e){ return Promise.resolve(null); }
+    // async readback: dataSync() would freeze the page (and its buttons)
+    // for the whole training run on a slow GPU/CPU backend
+    return out.data().then(function(data){
+      out.dispose();
+      return new Float32Array(data);
+    }).catch(function(){ try{ out.dispose(); }catch(e){} return null; });
   }
   function normalizedCopy(v, mean){
     var out = new Float32Array(v.length), norm = 0, i, x;
@@ -626,6 +636,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
         });
       }, Promise.resolve());
     }).then(function(){
+      buildEmbRefCache();   // precompute normalized fingerprints once
       renderList();
     }).catch(function(){});
     return aiTrainQueue;
@@ -691,7 +702,9 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       setAIProgress(20, 'مرحله‌ی ۲ از ۳: خواندن مدل داخلی شناسایی (حدود نیم مگابایت، داخل اپ)');
       setModelStatus('کتابخانه آماده شد؛ حالا مدل داخلی شناسایی خوانده می‌شود…');
       var tf = window.tf;
-      // pick a backend that actually works on this phone
+      // pick a backend that actually works on this phone (WebGL first:
+      // the camera loop needs GPU inference to decide within one frame)
+      try{ tf.env().set('WEBGL_PACK', true); }catch(e){}
       return Promise.resolve()
         .then(function(){ return tf.setBackend('webgl'); })
         .catch(function(){ return tf.setBackend('cpu'); })
@@ -771,14 +784,14 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
      centre product is announced from the FIRST crop of the FIRST
      frame, in well under a second. Concretely:
        1. Only ONE centre crop is classified first. If its similarity
-          is >= 0.80 with a clear margin over the 2nd product, that is
+          is >= 0.70 with a clear margin over the 2nd product, that is
           the answer immediately — the other crops are never run.
-       2. Only a borderline first crop (< 0.80) runs the wide/tall
+       2. Only a first crop below 0.70 runs the wide/tall (same frame)
           centre crops; the same product must then win at least 2 of
           the 3 crops with mean similarity >= 0.70 and mean margin
-          >= 0.06. If that mean reaches >= 0.80 it is also announced
-          at once (see presentLive); below that, a couple of frames
-          must agree.
+          >= 0.06. The decision is always made inside this one
+          frame and announced at once (see presentLive): there is
+          NO stability wait across frames, at any similarity.
        3. Side windows are not classified in live mode at all: they
           were the phantom-product source and cost two extra
           inferences per frame. A still photo keeps the side check at
@@ -788,14 +801,22 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   var CENTER_MIN_COS = 0.70, CENTER_MIN_MARGIN = 0.06;
   var CROP_MIN_COS = 0.62, CROP_MIN_MARGIN = 0.04;
   var SIDE_MIN_COS = 0.78, SIDE_MIN_MARGIN = 0.12;
-  var INSTANT_COS = 0.80, INSTANT_MARGIN = 0.05;
+  var INSTANT_COS = 0.70, INSTANT_MARGIN = 0.04;
 
   function fracCrop(canvas, x, y, w, h){
     return cropCanvas(canvas, canvas.width*x, canvas.height*y,
                       canvas.width*w, canvas.height*h);
   }
+  var crop224 = document.createElement('canvas');
+  crop224.width = 224; crop224.height = 224;
   function classifyCrop(canvas, box){
-    return embedCanvas(fracCrop(canvas, box.x, box.y, box.w, box.h))
+    // draw the region straight into a reusable 224x224 canvas (the model's
+    // input size): no intermediate crop canvas, no extra resize pass, and
+    // the same square-stretch the training photos went through
+    var ctx = crop224.getContext('2d');
+    ctx.drawImage(canvas, canvas.width*box.x, canvas.height*box.y,
+                  canvas.width*box.w, canvas.height*box.h, 0, 0, 224, 224);
+    return embedCanvas(crop224)
       .then(function(emb){
         if (!emb) return null;
         var scored = classifyEmbedding(emb);
@@ -805,7 +826,8 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       });
   }
   function analyzeCanvas(source, live){
-    var canvas = imageToCanvas(source, live ? 448 : 720);
+    var canvas = (live && source && source.tagName === 'CANVAS')
+      ? source : imageToCanvas(source, 720);
     var empty = {canvas:canvas, comps:[], result:[], unknown:null};
     if (aiState !== 'ready' || !aiTrainingDone){
       empty.unknown = {reason:'ai-not-ready'};
@@ -1037,12 +1059,12 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
 
   /* ---------- live continuous recognition ---------- */
   var video = $('cam');
-  var liveTimer = null, liveBusy = false, liveBusySince = 0, liveToken = 0;
-  var candidateSig = null, candidateHits = 0;
+  var liveTimer = null, liveRVFC = null, liveBusy = false, liveBusySince = 0, liveToken = 0;
   var displayedSig = null, announcedSig = null;
   var liveFps = 0, lastFrameAt = 0, lastStatusAt = 0;
   var framesChecked = 0, lastCheckedAt = 0;
-  var recentSigs = [], camStartedAt = 0, lastPlayTryAt = 0;
+  var camStartedAt = 0, lastPlayTryAt = 0;
+  var frameCanvas = document.createElement('canvas');  // reused every frame
 
   function liveActive(){
     return !!(stream && $('liveToggle').checked);
@@ -1054,7 +1076,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       : !$('liveToggle').checked ? 'خاموش (با کلید زیر روشنش کنید)'
       : !video.videoWidth ? 'دوربین روشن است، منتظر رسیدن تصویر…'
       : 'در حال اجرا، بدون گرفتن عکس';
-    el.innerHTML = 'شناسایی زنده: <b>' + state + '</b> • فریم بررسی‌شده: <b>' +
+    el.innerHTML = '<b>نسخه ۲</b> • شناسایی زنده: <b>' + state + '</b> • فریم بررسی‌شده: <b>' +
       fmt(framesChecked) + '</b>' +
       (liveFps ? ' • حدود <b>' + fmt(Math.max(1, Math.round(liveFps))) + '</b> بررسی در ثانیه' : '') +
       (extra ? ' • ' + extra : '');
@@ -1076,7 +1098,6 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   }
   function startLive(){
     stopLive();
-    candidateSig = null; candidateHits = 0; recentSigs = [];
     lastFrameAt = 0;
     $('camWrap').classList.toggle('scanning', liveActive());
     updateLiveDebug();
@@ -1086,17 +1107,50 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   }
   function stopLive(){
     if (liveTimer){ clearTimeout(liveTimer); liveTimer = null; }
+    if (liveRVFC !== null && video.cancelVideoFrameCallback){
+      try{ video.cancelVideoFrameCallback(liveRVFC); }catch(e){}
+    }
+    liveRVFC = null;
     liveToken++;
     liveBusy = false;
     $('camWrap').classList.remove('scanning');
     updateLiveDebug();
   }
   function scheduleLive(delay){
-    if (liveTimer) clearTimeout(liveTimer);
-    liveTimer = setTimeout(liveTick, delay);
+    // Camera-synced scheduling: when the browser offers
+    // requestVideoFrameCallback, the next analysis starts on the next
+    // frame the camera actually presents, so we always analyse the
+    // LATEST frame and stale frames are simply dropped (never queued).
+    // While an analysis is running nothing is scheduled at all.
+    if (liveTimer){ clearTimeout(liveTimer); liveTimer = null; }
+    if (liveRVFC !== null && video.cancelVideoFrameCallback){
+      try{ video.cancelVideoFrameCallback(liveRVFC); }catch(e){}
+      liveRVFC = null;
+    }
+    if (!delay && video.requestVideoFrameCallback){
+      liveRVFC = video.requestVideoFrameCallback(function(){
+        liveRVFC = null;
+        liveTick();
+      });
+      // safety net if the callback never fires (stalled stream)
+      liveTimer = setTimeout(function(){
+        liveTimer = null;
+        if (liveRVFC !== null && video.cancelVideoFrameCallback){
+          try{ video.cancelVideoFrameCallback(liveRVFC); }catch(e){}
+          liveRVFC = null;
+        }
+        liveTick();
+      }, 700);
+    } else {
+      liveTimer = setTimeout(liveTick, delay || 0);
+    }
   }
   function liveTick(){
-    liveTimer = null;
+    if (liveTimer){ clearTimeout(liveTimer); liveTimer = null; }
+    if (liveRVFC !== null && video.cancelVideoFrameCallback){
+      try{ video.cancelVideoFrameCallback(liveRVFC); }catch(e){}
+    }
+    liveRVFC = null;
     if (!liveActive()){ $('camWrap').classList.remove('scanning'); updateLiveDebug(); return; }
     // watchdog: a stuck analysis must never freeze the live loop
     if (liveBusy && performance.now() - liveBusySince > 6000){
@@ -1104,7 +1158,9 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       liveToken++;
     }
     if (liveBusy){
-      scheduleLive(200);
+      // an analysis is still running: drop this frame entirely instead
+      // of queueing it, so the next check uses the newest camera frame
+      scheduleLive(60);
       return;
     }
     if (!video.videoWidth || video.readyState < 2){
@@ -1123,10 +1179,13 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     var frame;
     try{
       var scale = Math.min(1, 384 / video.videoWidth);
-      frame = document.createElement('canvas');
-      frame.width = Math.max(2, Math.round(video.videoWidth * scale));
-      frame.height = Math.max(2, Math.round(video.videoHeight * scale));
-      frame.getContext('2d').drawImage(video, 0, 0, frame.width, frame.height);
+      frame = frameCanvas;
+      var fw = Math.max(2, Math.round(video.videoWidth * scale));
+      var fh = Math.max(2, Math.round(video.videoHeight * scale));
+      if (frame.width !== fw || frame.height !== fh){
+        frame.width = fw; frame.height = fh;
+      }
+      frame.getContext('2d').drawImage(video, 0, 0, fw, fh);
     }catch(e){
       liveBusy = false;
       scheduleLive(300);
@@ -1135,9 +1194,9 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     framesChecked++;
     lastCheckedAt = Date.now();
     updateLiveDebug('در حال بررسی فریم…');
-    var analysisPromise = Promise.resolve().then(function(){ return analyzeCanvas(frame, true); });
+    var analysisPromise = analyzeCanvas(frame, true);
     var timeoutPromise = new Promise(function(_, reject){
-      setTimeout(function(){ reject(new Error('frame timeout')); }, 6000);
+      setTimeout(function(){ reject(new Error('frame timeout')); }, 4000);
     });
     Promise.race([analysisPromise, timeoutPromise]).then(function(analysis){
       if (token !== liveToken) return;
@@ -1150,9 +1209,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       lastFrameAt = now;
       var topConf = analysis.result.length ? analysis.result[0].conf : 0;
       updateLiveDebug(analysis.result.length
-        ? (topConf >= INSTANT_COS
-            ? 'شناسایی شد و همان لحظه اعلام شد (شباهت ' + fmt(Math.round(topConf*100)) + '٪)'
-            : 'محصول با شباهت مرزی دیده شد؛ یک فریم دیگر برای تأیید…')
+        ? 'شناسایی شد و همان فریم اعلام شد (شباهت ' + fmt(Math.round(topConf*100)) + '٪)'
         : 'نامشخص؛ در حال جست‌وجو…');
       if (now - lastStatusAt > 4000){
         lastStatusAt = now;
@@ -1166,28 +1223,23 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       if (token === liveToken){
         liveBusy = false;
         if (liveActive()){
-          var spent = performance.now() - started;
-          scheduleLive(Math.max(30, 130 - spent));
+          // next presented camera frame, immediately: no artificial
+          // pacing delay between analyses
+          scheduleLive(0);
         }
       }
     });
   }
   function presentLive(result, unknown){
-    // Instant announce: similarity >= 80% is shown and spoken from
-    // this very frame — no stability wait (that wait is what kept an
-    // 83% Coca Zero unannounced for over a minute). Only borderline
-    // results (< 80%) need the same answer in 2 of the last 3
-    // analyses, and «نامشخص» needs 3 in a row so one flickering
-    // frame cannot wipe a confirmed product.
+    // NO stability waiting, at any similarity: a detection made in this
+    // frame (>= 70% with margin, decided inside analyzeCanvas) is shown
+    // and spoken from this very frame. «نامشخص» is shown at once too.
+    // The only de-duplication is not re-speaking the same product while
+    // it stays in front of the camera.
     var sig = signature(result);
-    var instant = !!(result && result.length &&
-      result.every(function(e){ return e.conf >= INSTANT_COS; }));
-    recentSigs.push(sig);
-    if (recentSigs.length > 5) recentSigs.shift();
-    if (sig === displayedSig && sig !== 'none') return;
-    if (!instant){
-      var hits = recentSigs.filter(function(x){ return x === sig; }).length;
-      if (sig === 'none' ? hits < 3 : hits < 2) return;
+    if (sig === displayedSig && sig !== 'none'){
+      lastResult = result;   // keep confidence/price fresh, no re-speak
+      return;
     }
     displayedSig = sig;
     if (sig === 'none'){
@@ -1260,14 +1312,14 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   ['loadedmetadata','canplay','playing'].forEach(function(ev){
     video.addEventListener(ev, function(){
       tryPlayVideo();
-      if (liveActive() && !liveTimer && !liveBusy) startLive();
+      if (liveActive() && !liveTimer && liveRVFC === null && !liveBusy) startLive();
       updateLiveDebug();
     });
   });
   $('camWrap').addEventListener('click', function(){
     if (!stream) return;
     tryPlayVideo();
-    if (liveActive() && !liveTimer && !liveBusy) startLive();
+    if (liveActive() && !liveTimer && liveRVFC === null && !liveBusy) startLive();
   });
 
   /* ---------- camera ---------- */
@@ -1317,6 +1369,16 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     return chain;
   }
   $('startCam').onclick = function(){
+    // prime speech inside this tap: iOS only lets speechSynthesis speak
+    // later (async, when a product is recognised) if it was unlocked by
+    // a user gesture first
+    try{
+      if ('speechSynthesis' in window && $('voiceToggle').checked){
+        var prime = new SpeechSynthesisUtterance(' ');
+        prime.volume = 0; prime.lang = 'fa-IR';
+        speechSynthesis.speak(prime);
+      }
+    }catch(e){}
     if (stream){
       // already on: this tap is a fresh user gesture, ideal for reviving
       // a stalled iOS video and the live loop
@@ -1508,7 +1570,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   $('searchBox').oninput = renderList;
   $('catalogToggle').onchange = function(){
     catalogEnabled = $('catalogToggle').checked;
-    displayedSig = null; announcedSig = null; candidateSig = null; candidateHits = 0;
+    displayedSig = null; announcedSig = null;
     renderList();
     if (catalogEnabled){
       setStatus('کاتالوگ محصولات ایرانی روشن شد؛ محصول‌های کاتالوگ هم شناسایی می‌شوند.', 'on');
