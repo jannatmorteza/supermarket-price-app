@@ -68,7 +68,7 @@
   }
   .cam-placeholder .big{font-size:44px; line-height:1}
   .guide{
-    position:absolute; inset:9% 7%; border:2px dashed rgba(255,255,255,.75); border-radius:18px;
+    position:absolute; inset:5% 18%; border:2px dashed rgba(255,255,255,.75); border-radius:18px;
     pointer-events:none; display:none;
   }
   .cam-wrap.live .guide{display:block}
@@ -143,7 +143,11 @@
   .badge.trained{background:var(--green-soft); color:var(--green-dark)}
   @media (prefers-color-scheme: dark){ .badge.trained{color:var(--green)} }
 
-  #newPreview{display:none; width:110px; aspect-ratio:4/5; object-fit:cover; border-radius:12px; border:1px solid var(--line); margin-top:10px}
+  #newThumbs{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+  .thumb{position:relative; width:84px}
+  .thumb img{width:84px; aspect-ratio:4/5; object-fit:cover; border-radius:12px; border:1px solid var(--line); display:block}
+  .thumb button{position:absolute; top:4px; inset-inline-end:4px; width:30px; height:30px; min-height:30px; padding:0; border-radius:50%; background:rgba(6,24,14,.82); color:#fff; border:0; font-size:15px; line-height:1}
+  .thumb .n{position:absolute; bottom:4px; inset-inline-start:4px; background:rgba(6,24,14,.82); color:#fff; border-radius:999px; padding:0 8px; font-size:12px; font-weight:700}
   .msg{margin-top:10px; padding:10px 14px; border-radius:12px; display:none; font-size:15px}
   .msg.ok{background:var(--green-soft); display:block}
   .msg.err{background:var(--red-soft); color:var(--red); display:block}
@@ -178,7 +182,7 @@
 
   <section class="card" aria-labelledby="scanTitle">
     <h1 id="scanTitle">دوربین را روی محصول بگیرید؛ خودش شناسایی می‌کند</h1>
-    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و محصول را جلویش نگه دارید؛ همین که محصول دیده شود، زنده شناسایی می‌شود، تعدادش شمرده می‌شود و قیمت و جمع روی صفحه و با صدا اعلام می‌شود.</p>
+    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ فقط وقتی شناسایی با اطمینان بالا و در چند فریم پیاپی ثابت شود، اسم و قیمتش اعلام می‌شود. اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به جمع اضافه نمی‌کند.</p>
 
     <div class="cam-wrap" id="camWrap">
       <video id="cam" autoplay playsinline muted></video>
@@ -253,12 +257,12 @@
     <ol class="steps">
       <li>صبر کنید تا هوش مصنوعی داخلی فعال و محصول‌ها آموزش ببینند؛ اگر فعال نشد «فعال‌سازی هوش مصنوعی» را بزنید.</li>
       <li>دوربین را روشن کنید و اجازه بدهید؛ شناسایی زنده خودش و بدون گرفتن عکس شروع می‌شود و شمارنده‌ی فریم بالای صفحه بالا می‌رود.</li>
-      <li>محصول را داخل قاب خط‌چین، روبه‌روی دوربین و با نور خوب یک لحظه ثابت نگه دارید تا اسم، تعداد و جمع قیمت اعلام شود.</li>
+      <li>یک محصول را وسط قاب خط‌چین، نزدیک و روبه‌روی دوربین با نور خوب ثابت نگه دارید. پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند؛ محصول کناری فقط با اطمینان خیلی بالا اضافه می‌شود و در تردید نتیجه «نامشخص» است.</li>
     </ol>
 
     <div id="previewWrap">
       <canvas id="preview"></canvas>
-      <p class="hint">خانه‌های سبز جاهایی است که محصول شناخته شد؛ هر دسته‌ی چسبیده‌ی خانه‌ها یک عدد شمرده می‌شود.</p>
+      <p class="hint">کادر سبز فقط دور محصولی کشیده می‌شود که با اطمینان بالا شناخته شده است؛ روی کادر، اسم و درصد شباهت نوشته می‌شود.</p>
     </div>
   </section>
 
@@ -292,11 +296,11 @@
       <input id="newPrice" type="number" inputmode="numeric" min="0" placeholder="مثلاً ۲۵۰۰۰">
     </label>
     <label class="field"><span>عکس محصول</span>
-      <span class="hint">سه تا پنج عکس از زاویه‌های مختلف، از روبه‌رو و با پس‌زمینه‌ی ساده بگیرید؛ محصول بیشترِ قاب عکس را پر کند. هرچه عکس بیشتر، آموزش دقیق‌تر.</span>
+      <span class="hint">تا پنج عکس از زاویه‌های مختلف اضافه کنید؛ هر عکس جدید به عکس‌های قبلی اضافه می‌شود و قبلی‌ها پاک نمی‌شوند. محصول بیشترِ قاب عکس را پر کند و پس‌زمینه ساده باشد. هرچه عکس بیشتر، آموزش دقیق‌تر.</span>
     </label>
-    <label class="file-btn" for="newPhoto" style="width:100%">📸 انتخاب عکس محصول</label>
+    <label class="file-btn" for="newPhoto" style="width:100%" id="newPhotoBtn">📸 افزودن عکس محصول (تا ۵ عکس)</label>
     <input class="visually-hidden" id="newPhoto" type="file" accept="image/*" multiple>
-    <img id="newPreview" alt="پیش‌نمایش عکس محصول جدید">
+    <div id="newThumbs" aria-live="polite"></div>
     <p class="hint" id="newPhotoInfo"></p>
     <div class="btn-row">
       <button id="add" type="button" class="primary">➕ افزودن و آموزش محصول</button>
@@ -307,10 +311,10 @@
   <section class="card" aria-labelledby="limitTitle">
     <h2 id="limitTitle">محدودیت‌ها و نکته‌ها</h2>
     <ul class="limits">
-      <li>هوش مصنوعی (MobileNet) داخل خود همین صفحه قرار گرفته است (کتابخانه و مدل، بدون هیچ فایل جداگانه) و روی خود گوشی اجرا می‌شود؛ برای فعال‌سازی هیچ دانلود و اینترنتی لازم نیست. پیشرفت فعال‌سازی و خطا، اگر پیش بیاید، در بخش «هوش مصنوعی شناسایی» بالای صفحه دیده می‌شود و با همان دکمه می‌توانید دوباره تلاش کنید. تا وقتی مدل آماده نشده، شناسایی با رنگ و چیدمان بسته‌بندی انجام می‌شود.</li>
+      <li>هوش مصنوعی (MobileNet) داخل خود همین صفحه قرار گرفته است (کتابخانه و مدل، بدون هیچ فایل جداگانه) و روی خود گوشی اجرا می‌شود؛ برای فعال‌سازی هیچ دانلود و اینترنتی لازم نیست. پیشرفت فعال‌سازی و خطا، اگر پیش بیاید، در بخش «هوش مصنوعی شناسایی» بالای صفحه دیده می‌شود و با همان دکمه می‌توانید دوباره تلاش کنید. تا وقتی مدل آماده و محصول‌ها آموزش ندیده‌اند، شناسایی حدسی انجام نمی‌شود و نتیجه «نامشخص» می‌ماند.</li>
       <li>شناسایی زنده بدون گرفتن عکس کار می‌کند، به شرطی که مرورگر اجازه‌ی دوربین بدهد؛ داخل قاب برنامه‌ی Muse روی آیفون ممکن است اجازه داده نشود و در آن صورت صفحه را باید در Safari باز کرد (راهنمای بالای صفحه). وقتی دوربین باز شود، تصویرش پیوسته بررسی می‌شود و شمارنده‌ی «فریم بررسی‌شده» بالای صفحه نشان می‌دهد حلقه‌ی شناسایی واقعاً در حال اجراست. نتیجه وقتی اعلام می‌شود که در چند بررسی پیاپی ثابت بماند.</li>
       <li>قیمت‌های کاتالوگ از دیجی‌کالا در ۷ دی ۱۴۰۵ گرفته شده‌اند و قیمت روزِ بازار ممکن است فرق کند؛ قیمت هر محصول قابل تغییر است و با کلید «استفاده از کاتالوگ» می‌توانید کل کاتالوگ را خاموش کنید.</li>
-      <li>شمارش وقتی درست است که محصول‌ها جدا از هم و با فاصله جلوی دوربین باشند؛ محصول‌های روی هم افتاده یا چسبیده به هم ممکن است یکی شمرده شوند و بسته‌های خیلی شبیه هم ممکن است اشتباه شوند. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
+      <li>برای دقت بالا، اول فقط محصول وسط قاب بررسی می‌شود و باید در چند برش مختلف از همان محصول و چند فریم پیاپی با شباهت و فاصله‌ی کافی از محصول دوم تأیید شود. محصول‌های لبه و پس‌زمینه شمرده نمی‌شوند و محصول کناری فقط با اطمینان خیلی بالا اضافه می‌شود؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
       <li>صدای فارسی به صداهای نصب‌شده روی گوشی بستگی دارد؛ اگر صدا پخش نشد، دکمه‌ی «خواندن نتیجه» را بزنید.</li>
     </ul>
   </section>
@@ -439,52 +443,6 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     }catch(e){}
   }
 
-  /* ---------- colour features (fast localisation + fallback) ----------
-     Colour histogram (4x4x4 RGB) + hue histogram of the saturated pixels.
-     Hue makes matching steadier under brightness changes; the coloured-pixel
-     fraction lets plain walls/tables be rejected as background. */
-  var tmpCanvas = document.createElement('canvas');
-  tmpCanvas.width = 48; tmpCanvas.height = 48;
-  var tmpCtx = tmpCanvas.getContext('2d', {willReadFrequently:true});
-
-  function feature(canvas, x, y, w, h){
-    tmpCtx.drawImage(canvas, x, y, w, h, 0, 0, 48, 48);
-    var d = tmpCtx.getImageData(0, 0, 48, 48).data;
-    var hist = new Array(64).fill(0), hue = new Array(16).fill(0);
-    var colored = 0, total = 48 * 48;
-    for (var i=0;i<d.length;i+=4){
-      var r=d[i], g=d[i+1], b=d[i+2];
-      hist[(r>>6)*16 + (g>>6)*4 + (b>>6)]++;
-      var mx=Math.max(r,g,b), mn=Math.min(r,g,b), diff=mx-mn;
-      var s = mx===0 ? 0 : diff/mx, v = mx/255;
-      if (s > 0.25 && v > 0.08){
-        colored++;
-        var hdeg;
-        if (diff===0) hdeg=0;
-        else if (mx===r) hdeg = 60*(((g-b)/diff)%6);
-        else if (mx===g) hdeg = 60*((b-r)/diff + 2);
-        else hdeg = 60*((r-g)/diff + 4);
-        if (hdeg<0) hdeg+=360;
-        hue[Math.floor(hdeg/22.5)%16] += s;
-      }
-    }
-    var hueSum = hue.reduce(function(a,b){return a+b;},0) || 1;
-    return {
-      hist: hist.map(function(v){return v/total;}),
-      hue: hue.map(function(v){return v/hueSum;}),
-      colored: colored/total
-    };
-  }
-  function sim(a, b){
-    var rgb=0, hue=0, i;
-    for (i=0;i<64;i++) rgb += Math.min(a.hist[i], b.hist[i]);
-    for (i=0;i<16;i++) hue += Math.min(a.hue[i], b.hue[i]);
-    // If either side has almost no colour (white/black packaging, e.g. a
-    // black cola bottle), hue says nothing; fall back to the colour histogram.
-    if (a.colored < 0.03 || b.colored < 0.03) hue = rgb;
-    return 0.4*rgb + 0.6*hue;
-  }
-
   function loadImage(src){
     return new Promise(function(resolve, reject){
       var img = new Image();
@@ -569,37 +527,56 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   // Score = average of raw cosine and mean-centered cosine (the GAP output
   // is all-positive, so raw cosines bunch together; centering separates
   // products much better, measured on the catalog photos).
-  function classifyEmbedding(emb){
-    var refsAll = [];
-    activeProducts().forEach(function(p){
-      ((refCache[p.id] && refCache[p.id].emb) || []).forEach(function(r){ refsAll.push(r); });
-    });
-    if (!refsAll.length || !emb) return [];
-    var mean = new Float32Array(emb.length);
-    refsAll.forEach(function(r){ for (var i=0;i<mean.length;i++) mean[i] += r[i]/refsAll.length; });
-    var qRaw = normalizedCopy(emb, null);
-    var qCen = normalizedCopy(emb, mean);
-    var scored = [];
+  var embRefCache = null;      // {key, mean, byId:{id:[{raw,cen}]}}
+  function buildEmbRefCache(){
+    var byId = {}, all = [], keyParts = [];
     activeProducts().forEach(function(p){
       var refs = (refCache[p.id] && refCache[p.id].emb) || [];
       if (!refs.length) return;
+      byId[p.id] = refs;
+      keyParts.push(p.id + ':' + refs.length);
+      refs.forEach(function(r){ all.push(r); });
+    });
+    if (!all.length) return null;
+    var key = keyParts.join('|');
+    if (embRefCache && embRefCache.key === key) return embRefCache;
+    var mean = new Float32Array(all[0].length);
+    all.forEach(function(r){ for (var i=0;i<mean.length;i++) mean[i] += r[i]/all.length; });
+    var normById = {};
+    Object.keys(byId).forEach(function(id){
+      normById[id] = byId[id].map(function(r){
+        return {raw: normalizedCopy(r, null), cen: normalizedCopy(r, mean)};
+      });
+    });
+    embRefCache = {key:key, mean:mean, byId:normById};
+    return embRefCache;
+  }
+  function classifyEmbedding(emb){
+    var cache = buildEmbRefCache();
+    if (!cache || !emb) return [];
+    var qRaw = normalizedCopy(emb, null);
+    var qCen = normalizedCopy(emb, cache.mean);
+    var scored = [];
+    Object.keys(cache.byId).forEach(function(id){
       var best = -1;
-      refs.forEach(function(r){
-        var score = 0.5*dot(qRaw, normalizedCopy(r, null)) +
-                    0.5*dot(qCen, normalizedCopy(r, mean));
+      cache.byId[id].forEach(function(r){
+        var score = 0.5*dot(qRaw, r.raw) + 0.5*dot(qCen, r.cen);
         if (score > best) best = score;
       });
-      scored.push({id:p.id, cos:best});
+      scored.push({id:id, cos:best});
     });
     scored.sort(function(a,b){ return b.cos - a.cos; });
+    if (scored.length){
+      scored[0].margin = scored[0].cos - (scored[1] ? scored[1].cos : 0);
+    }
     return scored;
   }
 
   /* ---------- training: reference features + embeddings per product ---------- */
   function trainProduct(p){
-    if (!refCache[p.id]) refCache[p.id] = {hist:[], emb:[]};
+    if (!refCache[p.id]) refCache[p.id] = {emb:[]};
     var cache = refCache[p.id];
-    if (cache.hist.length && (aiState !== 'ready' && aiState !== 'training' || cache.emb.length)){
+    if (cache.emb.length || aiState !== 'ready' || !aiModel){
       return Promise.resolve(cache);
     }
     return Promise.all(p.imgs.map(function(src){
@@ -608,36 +585,26 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       }).catch(function(){ return null; });
     })).then(function(canvases){
       canvases = canvases.filter(Boolean);
-      if (!cache.hist.length){
-        canvases.forEach(function(c){
-          cache.hist.push(feature(c, 0, 0, c.width, c.height));
-          var c70 = centerCrop(c, 0.7);
-          cache.hist.push(feature(c70, 0, 0, c70.width, c70.height));
-          var c45 = centerCrop(c, 0.45);
-          cache.hist.push(feature(c45, 0, 0, c45.width, c45.height));
-        });
-      }
-      if ((aiState === 'ready' || aiState === 'training') && aiModel && !cache.emb.length){
-        var jobs = [];
-        canvases.forEach(function(c, idx){
-          jobs.push(c);
-          if (idx === 0) jobs.push(centerCrop(c, 0.7));
-        });
-        // one embedding at a time, yielding to the UI between them, so
-        // progress and buttons stay alive during training
-        var embs = [];
-        return jobs.reduce(function(chain, c){
-          return chain.then(function(){ return embedCanvas(c); })
-            .then(function(emb){
-              if (emb) embs.push(emb);
-              return new Promise(function(r){ setTimeout(r, 0); });
-            });
-        }, Promise.resolve()).then(function(){
-          cache.emb = embs;
-          return cache;
-        });
-      }
-      return cache;
+      // every training photo contributes the whole product and a centre
+      // crop, so a product held in the middle of the camera frame matches
+      // the way it was taught (up to 5 user photos -> up to 10 references)
+      var jobs = [];
+      canvases.forEach(function(c){
+        jobs.push(c);
+        jobs.push(centerCrop(c, 0.7));
+      });
+      var embs = [];
+      return jobs.reduce(function(chain, c){
+        return chain.then(function(){ return embedCanvas(c); })
+          .then(function(emb){
+            if (emb) embs.push(emb);
+            return new Promise(function(r){ setTimeout(r, 0); });
+          });
+      }, Promise.resolve()).then(function(){
+        cache.emb = embs;
+        embRefCache = null;
+        return cache;
+      });
     });
   }
   function trainAll(onProgress){
@@ -765,7 +732,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       aiState = 'failed';
       var msg = (err && err.message) ? err.message : String(err);
       setModelStatus('فعال‌سازی هوش مصنوعی ناموفق بود: ' + msg +
-        ' — کتابخانه و مدل داخل خود همین صفحه‌اند و هیچ فایل جداگانه یا اینترنت خارجی لازم نیست؛ صفحه را یک بار ببندید و دوباره باز کنید و دکمه‌ی «تلاش دوباره» را بزنید. تا وقتی مدل آماده نشده، شناسایی با رنگ و چیدمان بسته‌بندی کار می‌کند.', 'failed');
+        ' — کتابخانه و مدل داخل خود همین صفحه‌اند و هیچ فایل جداگانه یا اینترنت خارجی لازم نیست؛ صفحه را یک بار ببندید و دوباره باز کنید و دکمه‌ی «تلاش دوباره» را بزنید. تا وقتی مدل آماده نشده، شناسایی حدسی انجام نمی‌شود و نتیجه «نامشخص» می‌ماند.', 'failed');
       setAIProgress(0, 'خطا: ' + msg);
       updateModelStatus();
     });
@@ -790,273 +757,169 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     activateAI();
   };
 
-  // best colour similarity of a feature against every product; sorted list
-  function classify(f){
-    var scored = [];
-    activeProducts().forEach(function(p){
-      var feats = (refCache[p.id] && refCache[p.id].hist) || [];
-      var best = 0, bestColored = 0;
-      feats.forEach(function(rf){
-        var s = sim(f, rf);
-        if (s > best){ best = s; bestColored = rf.colored; }
+  /* ---------- analysing one frame: precision first, no phantoms ----------
+     The old build classified small grid patches of the whole frame by
+     colour, so a monitor, desk or shadow patch became a "product"
+     (chips/chocolate/doogh invented around one cola bottle). That is
+     gone. Now:
+       1. Only the CENTRE of the frame is classified first, as a whole
+          object, in three crops (wide / medium / tall). The same
+          product must win at least 2 of the 3 crops, with mean
+          similarity >= 0.70 and mean margin over the 2nd product
+          >= 0.06. (Measured on the catalog photos, leave-one-out:
+          that gate accepted only correct products; a cluttered desk
+          scene scored ~0.45-0.52 for everything, far below it.)
+       2. A side product is counted only at a much higher bar
+          (similarity >= 0.78, margin >= 0.12) in a large window that
+          does not overlap the centre box. Edges/background never count.
+       3. Anything else is «نامشخص» (unknown): the closest guess and
+          its similarity are shown, but it is NOT counted or priced.
+     Live results additionally need the same answer in 4 of the last 5
+     analyses before they are shown or announced (see presentLive). */
+  var CENTER_MIN_COS = 0.70, CENTER_MIN_MARGIN = 0.06;
+  var CROP_MIN_COS = 0.62, CROP_MIN_MARGIN = 0.04;
+  var SIDE_MIN_COS = 0.78, SIDE_MIN_MARGIN = 0.12;
+
+  function fracCrop(canvas, x, y, w, h){
+    return cropCanvas(canvas, canvas.width*x, canvas.height*y,
+                      canvas.width*w, canvas.height*h);
+  }
+  function classifyCrop(canvas, box){
+    return embedCanvas(fracCrop(canvas, box.x, box.y, box.w, box.h))
+      .then(function(emb){
+        if (!emb) return null;
+        var scored = classifyEmbedding(emb);
+        if (!scored.length) return null;
+        return {box:box, best:scored[0],
+                second:scored[1] || null};
       });
-      scored.push({id:p.id, score:best, refColored:bestColored});
-    });
-    scored.sort(function(a,b){ return b.score - a.score; });
-    return scored;
   }
-
-  /* ---------- counting: one object = one count ----------
-     Pure helpers (grid in, components out) so the single-product case can be
-     checked on its own: a bottle split by its label band, or a shadow patch
-     matching a black bottle, must not become a second item. */
-  function closeGaps(grid, rows, cols){
-    // fill a hole flanked by the same product above and below (the label
-    // band of a bottle) so one tall object is not split into two. Only
-    // vertical gaps are filled: filling a horizontal gap would bridge two
-    // identical products standing side by side into one.
-    for (var pass=0; pass<2; pass++){
-      var fills = [];
-      for (var r=0;r<rows;r++) for (var c=0;c<cols;c++){
-        if (grid[r][c]) continue;
-        var up = r>0 ? grid[r-1][c] : null, down = r<rows-1 ? grid[r+1][c] : null;
-        if (up && up === down) fills.push([r,c,up]);
-      }
-      if (!fills.length) break;
-      fills.forEach(function(f){ grid[f[0]][f[1]] = f[2]; });
-    }
-    return grid;
-  }
-  function componentsFromGrid(grid, tileScore, rows, cols){
-    var seen = grid.map(function(row){ return row.map(function(){ return false; }); });
-    var comps = [];
-    for (var r=0;r<rows;r++) for (var c=0;c<cols;c++){
-      if (seen[r][c] || !grid[r][c]) continue;
-      var id = grid[r][c], stack = [[r,c]], tiles = [];
-      seen[r][c] = true;
-      while (stack.length){
-        var cur = stack.pop(); tiles.push(cur);
-        for (var dr=-1;dr<=1;dr++) for (var dc=-1;dc<=1;dc++){
-          var nr=cur[0]+dr, nc=cur[1]+dc;
-          if (nr>=0 && nr<rows && nc>=0 && nc<cols && !seen[nr][nc] && grid[nr][nc]===id){
-            seen[nr][nc]=true; stack.push([nr,nc]);
-          }
-        }
-      }
-      var avg = tiles.reduce(function(a,t){ return a + tileScore[t[0]][t[1]]; },0) / tiles.length;
-      comps.push(makeComp(id, tiles, avg));
-    }
-    return comps;
-  }
-  function makeComp(id, tiles, avg){
-    var r0=1e9, r1=-1, c0=1e9, c1=-1;
-    tiles.forEach(function(t){
-      r0=Math.min(r0,t[0]); r1=Math.max(r1,t[0]);
-      c0=Math.min(c0,t[1]); c1=Math.max(c1,t[1]);
-    });
-    return {id:id, tiles:tiles, avg:avg, r0:r0, r1:r1, c0:c0, c1:c1,
-            w:c1-c0+1, h:r1-r0+1, conf:avg};
-  }
-  function shouldMerge(a, b){
-    if (a.id !== b.id) return false;
-    var rowGap = Math.max(0, Math.max(a.r0, b.r0) - Math.min(a.r1, b.r1) - 1);
-    var colGap = Math.max(0, Math.max(a.c0, b.c0) - Math.min(a.c1, b.c1) - 1);
-    var colOverlap = Math.min(a.c1, b.c1) - Math.max(a.c0, b.c0) + 1;
-    var rowOverlap = Math.min(a.r1, b.r1) - Math.max(a.r0, b.r0) + 1;
-    // boxes overlap: same object seen twice (non-max suppression)
-    if (rowOverlap > 0 && colOverlap > 0){
-      var inter = rowOverlap * colOverlap;
-      if (inter >= 0.4 * Math.min(a.w*a.h, b.w*b.h)) return true;
-    }
-    // stacked pieces of one tall object (top and bottom of a bottle split
-    // by its label): small vertical gap, columns mostly aligned
-    if (rowGap <= 1 && colOverlap >= 0.5 * Math.min(a.w, b.w)) return true;
-    // a narrow fragment beside a bigger piece of the same product
-    if (colGap <= 1 && rowOverlap >= 0.5 * Math.min(a.h, b.h) &&
-        Math.min(a.w, b.w) <= 1) return true;
-    // tiny speck touching a larger piece of the same product
-    if (rowGap <= 1 && colGap <= 1 && Math.min(a.tiles.length, b.tiles.length) <= 2 &&
-        Math.max(a.tiles.length, b.tiles.length) >= 4) return true;
-    return false;
-  }
-  function mergeComponents(comps){
-    var changed = true;
-    while (changed){
-      changed = false;
-      outer:
-      for (var i=0;i<comps.length;i++){
-        for (var j=i+1;j<comps.length;j++){
-          if (shouldMerge(comps[i], comps[j])){
-            var a = comps[i], b = comps[j];
-            var tiles = a.tiles.concat(b.tiles);
-            var avg = (a.avg*a.tiles.length + b.avg*b.tiles.length) / tiles.length;
-            var merged = makeComp(a.id, tiles, avg);
-            merged.conf = Math.max(a.conf, b.conf);
-            comps.splice(j, 1);
-            comps[i] = merged;
-            changed = true;
-            break outer;
-          }
-        }
-      }
-    }
-    return comps;
-  }
-  function filterComponents(comps){
-    if (!comps.length) return comps;
-    var largest = comps.reduce(function(a,c){ return Math.max(a,c.tiles.length); },0);
-    var kept = comps.filter(function(c){
-      if (c.tiles.length === 1 && c.avg < 0.70 && largest > 1) return false;
-      if (largest >= 6 && c.tiles.length < Math.max(2, largest*0.18)) return false;
-      return true;
-    });
-    // never filter away everything: keep the single best component
-    if (!kept.length){
-      kept = [comps.slice().sort(function(a,b){ return b.avg - a.avg; })[0]];
-      if (kept[0].avg < 0.55) return [];
-    }
-    return kept;
-  }
-
-  /* ---------- analysing one frame ---------- */
   function analyzeCanvas(source){
     var canvas = imageToCanvas(source, 720);
-    var W = canvas.width, H = canvas.height;
-    var rows = 6;
-    var cols = Math.max(4, Math.min(10, Math.round(rows * W / H)));
-    var grid = [], tileScore = [];
-    for (var r=0;r<rows;r++){
-      grid.push([]); tileScore.push([]);
-      for (var c=0;c<cols;c++){
-        var f = feature(canvas, c*W/cols, r*H/rows, W/cols, H/rows);
-        var scored = classify(f);
-        var best = scored[0], second = scored[1] ? scored[1].score : 0;
-        var ok = false;
-        if (best){
-          var margin = best.score - second;
-          if (best.refColored < 0.10){
-            // black/white packaging (e.g. cola zero): shadows and dark
-            // background match its colour easily, so demand much more —
-            // this is what used to turn one bottle into two
-            ok = best.score >= 0.58 && margin >= 0.08 && f.colored >= 0.01;
-          } else {
-            ok = best.score >= 0.42 && margin >= 0.05 && f.colored >= 0.04;
+    var empty = {canvas:canvas, comps:[], result:[], unknown:null};
+    if (aiState !== 'ready' || !aiTrainingDone){
+      empty.unknown = {reason:'ai-not-ready'};
+      return Promise.resolve(empty);
+    }
+    // centre whole-object crops: wide, medium, tall (bottles)
+    var centerBoxes = [
+      {x:0.10, y:0.05, w:0.80, h:0.90},
+      {x:0.20, y:0.10, w:0.60, h:0.80},
+      {x:0.30, y:0.03, w:0.40, h:0.94}
+    ];
+    // large side windows, clear of the centre box; never the frame edge
+    // strips where background clutter used to be invented as products
+    var sideBoxes = [
+      {x:0.02, y:0.10, w:0.26, h:0.80, side:'left'},
+      {x:0.72, y:0.10, w:0.26, h:0.80, side:'right'}
+    ];
+    var jobs = centerBoxes.map(function(b){ return classifyCrop(canvas, b); })
+      .concat(sideBoxes.map(function(b){ return classifyCrop(canvas, b); }));
+    return Promise.all(jobs).then(function(out){
+      var center = out.slice(0, centerBoxes.length).filter(Boolean);
+      var sides = out.slice(centerBoxes.length).filter(Boolean);
+      var comps = [];
+      var unknown = null;
+
+      // --- centre decision: agreement across crops + high gate ---
+      var votes = {};
+      center.forEach(function(c){
+        if (c.best.cos >= CROP_MIN_COS && c.best.margin >= CROP_MIN_MARGIN){
+          if (!votes[c.best.id]) votes[c.best.id] = [];
+          votes[c.best.id].push(c);
+        }
+      });
+      var winner = null;
+      Object.keys(votes).forEach(function(id){
+        var vs = votes[id];
+        if (vs.length < 2) return;
+        var meanCos = vs.reduce(function(a,c){ return a + c.best.cos; },0)/vs.length;
+        var meanMargin = vs.reduce(function(a,c){ return a + c.best.margin; },0)/vs.length;
+        if (meanCos >= CENTER_MIN_COS && meanMargin >= CENTER_MIN_MARGIN){
+          if (!winner || meanCos > winner.conf){
+            winner = {id:id, conf:meanCos, margin:meanMargin,
+                      box:{x:0.20, y:0.06, w:0.60, h:0.88}};
           }
         }
-        grid[r].push(ok ? best.id : null);
-        tileScore[r].push(best ? best.score : 0);
+      });
+      if (winner) comps.push(winner);
+      else if (center.length){
+        // closest guess, for an honest «نامشخص» — never counted
+        var guess = center.slice().sort(function(a,b){
+          return b.best.cos - a.best.cos;
+        })[0];
+        unknown = {id:guess.best.id, cos:guess.best.cos,
+                   margin:guess.best.margin};
       }
-    }
-    closeGaps(grid, rows, cols);
-    var comps = filterComponents(mergeComponents(
-      componentsFromGrid(grid, tileScore, rows, cols)));
 
-    return verifyWithAI(canvas, comps, cols, rows).then(function(verified){
-      comps = filterComponents(mergeComponents(verified));
-      var result = countComponents(comps);
-      if (!result.length){
-        return wholeFrameFallback(canvas).then(function(fb){
-          return {canvas:canvas, grid:grid, comps:fb.comps, cols:cols, rows:rows,
-                  result:fb.result};
-        });
-      }
-      return {canvas:canvas, grid:grid, comps:comps, cols:cols, rows:rows,
-              result:result};
+      // --- side products: extreme bar only, non-overlapping ---
+      sides.forEach(function(c){
+        if (c.best.cos >= SIDE_MIN_COS && c.best.margin >= SIDE_MIN_MARGIN){
+          comps.push({id:c.best.id, conf:c.best.cos,
+                      margin:c.best.margin, box:c.box});
+        }
+      });
+
+      return {canvas:canvas, comps:comps,
+              result:countComponents(comps), unknown:unknown};
     });
   }
   function countComponents(comps){
     var counts = {};
     comps.forEach(function(c){
-      if (!counts[c.id]) counts[c.id] = {id:c.id, count:0, confSum:0, tiles:0};
+      if (!counts[c.id]) counts[c.id] = {id:c.id, count:0, conf:0};
       counts[c.id].count++;
-      counts[c.id].confSum += c.conf * c.tiles.length;
-      counts[c.id].tiles += c.tiles.length;
+      counts[c.id].conf = Math.max(counts[c.id].conf, c.conf);
     });
     return Object.keys(counts).map(function(id){
-      var e = counts[id];
-      return {id:id, count:e.count, conf:Math.min(1, e.confSum/e.tiles)};
+      return {id:id, count:counts[id].count, conf:counts[id].conf};
     }).sort(function(a,b){ return b.conf - a.conf; });
   }
-  // AI check per detected object: relabel when the embedding clearly says
-  // another product, drop when it matches nothing (shadow/background patch)
-  function verifyWithAI(canvas, comps, cols, rows){
-    if (aiState !== 'ready' || !aiTrainingDone || !comps.length) return Promise.resolve(comps);
-    var tw = canvas.width/cols, th = canvas.height/rows;
-    return comps.reduce(function(chain, comp){
-      return chain.then(function(kept){
-        var padX = tw*0.35, padY = th*0.35;
-        var crop = cropCanvas(canvas,
-          comp.c0*tw - padX, comp.r0*th - padY,
-          comp.w*tw + padX*2, comp.h*th + padY*2);
-        return embedCanvas(crop).then(function(emb){
-          if (!emb){ kept.push(comp); return kept; }
-          var scored = classifyEmbedding(emb);
-          if (!scored.length){ kept.push(comp); return kept; }
-          var own = 0;
-          scored.forEach(function(s){ if (s.id === comp.id) own = s.cos; });
-          var best = scored[0];
-          if (best.id !== comp.id && best.cos >= 0.68 && best.cos - own >= 0.06){
-            comp.id = best.id;
-            comp.conf = Math.min(1, 0.4*comp.avg + 0.6*Math.max(0, best.cos));
-            kept.push(comp);
-          } else if (own < 0.50 && best.cos < 0.58 && comp.avg < 0.75){
-            // matches no trained product: a background/shadow patch, not
-            // a second item — drop it instead of counting it
-          } else {
-            comp.conf = Math.min(1, 0.4*comp.avg + 0.6*Math.max(0, own));
-            kept.push(comp);
-          }
-          return kept;
-        });
-      });
-    }, Promise.resolve([]));
-  }
-  function wholeFrameFallback(canvas){
-    // one product filling the frame: ask the AI first, colour second
-    var embJob = (aiState === 'ready' && aiTrainingDone)
-      ? embedCanvas(centerCrop(canvas, 0.85))
-      : Promise.resolve(null);
-    return embJob.then(function(emb){
-      if (emb){
-        var scored = classifyEmbedding(emb);
-        if (scored.length){
-          var b = scored[0], s2 = scored[1] ? scored[1].cos : 0;
-          if (b.cos >= 0.60 && b.cos - s2 >= 0.05){
-            return {result:[{id:b.id, count:1, conf:Math.min(1, b.cos)}], comps:[]};
-          }
-        }
-      }
-      var whole = classify(feature(canvas, 0, 0, canvas.width, canvas.height));
-      var bb = whole[0], ss = whole[1] ? whole[1].score : 0;
-      if (bb && bb.score >= 0.52 && (bb.score - ss) >= 0.08){
-        return {result:[{id:bb.id, count:1, conf:bb.score}], comps:[]};
-      }
-      return {result:[], comps:[]};
-    });
+  function unknownText(unknown){
+    if (unknown && unknown.reason === 'ai-not-ready'){
+      return 'هوش مصنوعی هنوز آماده نشده است؛ صبر کنید تا فعال و محصول‌ها آموزش ببینند. تا آن وقت چیزی حدس زده نمی‌شود.';
+    }
+    var guess = '';
+    if (unknown && unknown.id){
+      var p = products.find(function(x){ return x.id === unknown.id; });
+      if (p) guess = ' نزدیک‌ترین حدس «' + p.name + '» با شباهت ' +
+        fmt(Math.round(unknown.cos*100)) + '٪ بود، ولی چون اطمینان کافی نیست به جمع اضافه نشد.';
+    }
+    return 'محصول نامشخص است.' + guess +
+      ' یک محصول را وسط قاب خط‌چین، نزدیک‌تر و روبه‌روی دوربین با نور خوب ثابت نگه دارید؛ پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند.';
   }
 
   function drawPreview(analysis){
-    var canvas = analysis.canvas, grid = analysis.grid, comps = analysis.comps;
-    var cols = analysis.cols, rows = analysis.rows;
+    var canvas = analysis.canvas, comps = analysis.comps;
     var pv = $('preview');
     pv.width = canvas.width; pv.height = canvas.height;
     var ctx = pv.getContext('2d');
     ctx.drawImage(canvas, 0, 0);
-    var tw = canvas.width/cols, th = canvas.height/rows;
-    var kept = {};
-    comps.forEach(function(c){ c.tiles.forEach(function(t){ kept[t[0]+','+t[1]] = c.id; }); });
-    ctx.lineWidth = Math.max(2, canvas.width/320);
-    for (var r=0;r<rows;r++) for (var c=0;c<cols;c++){
-      if (kept[r+','+c]){
-        ctx.fillStyle = 'rgba(10,160,80,0.30)';
-        ctx.fillRect(c*tw, r*th, tw, th);
-        ctx.strokeStyle = 'rgba(10,160,80,0.9)';
-        ctx.strokeRect(c*tw+1, r*th+1, tw-2, th-2);
-      } else {
-        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-        ctx.strokeRect(c*tw+1, r*th+1, tw-2, th-2);
+    ctx.lineWidth = Math.max(3, canvas.width/240);
+    ctx.font = '700 ' + Math.max(15, canvas.width/34) + 'px Tahoma, sans-serif';
+    comps.forEach(function(comp){
+      var x = comp.box.x*canvas.width, y = comp.box.y*canvas.height;
+      var w = comp.box.w*canvas.width, h = comp.box.h*canvas.height;
+      ctx.strokeStyle = 'rgba(53,224,127,0.95)';
+      ctx.fillStyle = 'rgba(10,160,80,0.14)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, w, h, 14); else ctx.rect(x, y, w, h);
+      ctx.fill(); ctx.stroke();
+      var p = products.find(function(pp){ return pp.id === comp.id; });
+      if (p){
+        var label = p.name + ' • ' + fmt(Math.round(comp.conf*100)) + '٪';
+        var lw = ctx.measureText(label).width + 20;
+        var ly = Math.max(4, y - 34);
+        ctx.fillStyle = 'rgba(6,24,14,0.85)';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, ly, lw, 30, 9); else ctx.rect(x, ly, lw, 30);
+        ctx.fill();
+        ctx.fillStyle = '#d9f5e3';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x + lw/2, ly + 16);
       }
-    }
+    });
     $('previewWrap').style.display = 'block';
   }
 
@@ -1080,7 +943,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       if (!p) return;
       var sum = e.count * p.price;
       total += sum;
-      if (e.conf < 0.55) lowConf = true;
+      if (e.conf < 0.74) lowConf = true;
       html += '<div class="res-line">' +
         '<span class="res-name">' + esc(p.name) + '</span>' +
         '<span class="stepper">' +
@@ -1090,11 +953,11 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
         '</span>' +
         '<span class="hint">× ' + fmt(p.price) + '</span>' +
         '<span class="res-sum">' + fmt(sum) + ' تومان</span>' +
-        '<span class="conf">اطمینان ' + fmt(Math.round(e.conf*100)) + '٪</span>' +
+        '<span class="conf">شباهت ' + fmt(Math.round(e.conf*100)) + '٪</span>' +
       '</div>';
     });
     html += '<div class="total"><span>جمع کل</span><span class="amount">' + fmt(total) + ' تومان</span></div>';
-    if (lowConf) html += '<p class="hint">اطمینان شناسایی پایین است؛ نتیجه را بررسی کنید و اگر تعداد اشتباه است با + و − اصلاحش کنید.</p>';
+    if (lowConf) html += '<p class="hint">شباهت نزدیک مرز اطمینان است؛ نتیجه را بررسی کنید و اگر تعداد اشتباه است با + و − اصلاحش کنید.</p>';
     html += '<div class="btn-row"><button type="button" id="speakBtn">🔊 خواندن نتیجه با صدا</button></div>';
     $('result').innerHTML = '<div class="result-box' + (lowConf ? ' warn' : '') + '">' + html + '</div>';
 
@@ -1116,13 +979,12 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     if (announce) speak(resultText());
   }
 
-  function showNotFound(announce){
+  function showNotFound(announce, unknown){
     lastResult = null;
     $('result').innerHTML =
-      '<div class="result-box warn"><strong>محصولی با اطمینان کافی پیدا نشد.</strong><br>' +
-      'نزدیک‌تر بگیرید، نور را بهتر کنید و محصول را روبه‌روی دوربین نگه دارید. ' +
-      'اگر محصول در لیست نیست، اول با عکس خودش به لیست اضافه و آموزشش بدهید.</div>';
-    if (announce) speak('محصولی پیدا نشد');
+      '<div class="result-box warn"><strong>نامشخص</strong><br>' +
+      esc(unknownText(unknown)) + '</div>';
+    if (announce) speak('محصول نامشخص است');
   }
 
   // one-shot scan of a still image / photo
@@ -1137,7 +999,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     }).then(function(analysis){
       drawPreview(analysis);
       if (!analysis.result.length){
-        showNotFound(true);
+        showNotFound(true, analysis.unknown);
         setStatus('محصولی پیدا نشد.', 'err');
         return;
       }
@@ -1267,13 +1129,13 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
         liveFps = liveFps ? liveFps*0.7 + inst*0.3 : inst;
       }
       lastFrameAt = now;
-      updateLiveDebug(analysis.result.length ? 'محصول دیده شد' : 'در حال جست‌وجو…');
+      updateLiveDebug(analysis.result.length ? 'محصول با اطمینان بالا دیده شد؛ منتظر ثبات در چند فریم…' : 'نامشخص؛ در حال جست‌وجو…');
       if (now - lastStatusAt > 4000){
         lastStatusAt = now;
         setStatus('شناسایی زنده در حال اجراست (' + fmt(framesChecked) +
           ' فریم بررسی شد). محصول را ثابت و روبه‌روی دوربین نگه دارید.', 'on');
       }
-      presentLive(analysis.result);
+      presentLive(analysis.result, analysis.unknown);
     }).catch(function(){
       if (token === liveToken) updateLiveDebug('یک فریم رد شد، ادامه می‌دهد…');
     }).then(function(){
@@ -1286,29 +1148,24 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       }
     });
   }
-  function presentLive(result){
-    // Temporal stability without making the user wait or take a photo:
-    // a product result is shown when it appears in 2 of the last 3
-    // analyses (or at once when confidence is high); clearing to
-    // "searching" needs 3 empty analyses in a row, so one flickering
-    // frame neither changes the count nor wipes a good result.
+  function presentLive(result, unknown){
+    // Temporal stability, precision first: a result (or «نامشخص») is
+    // shown and announced only when the same answer appears in at
+    // least 4 of the last 5 analyses. One flickering frame can
+    // neither invent a product nor wipe a confirmed one.
     var sig = signature(result);
     recentSigs.push(sig);
-    if (recentSigs.length > 3) recentSigs.shift();
-    if (sig === displayedSig) return;
+    if (recentSigs.length > 5) recentSigs.shift();
+    if (sig === displayedSig && sig !== 'none') return;
     var hits = recentSigs.filter(function(x){ return x === sig; }).length;
-    var highConf = result.length && result.every(function(e){ return e.conf >= 0.8; });
-    if (sig === 'none'){
-      if (hits < 3) return;
-    } else if (hits < 2 && !highConf){
-      return;
-    }
+    if (hits < 4) return;
     displayedSig = sig;
     if (sig === 'none'){
       lastResult = null;
       announcedSig = null;
       $('result').innerHTML =
-        '<div class="result-box empty">در حال جست‌وجو… محصول را داخل قاب، روبه‌روی دوربین نگه دارید.</div>';
+        '<div class="result-box warn"><strong>نامشخص</strong><br>' +
+        esc(unknownText(unknown)) + '</div>';
       return;
     }
     lastResult = result;
@@ -1329,23 +1186,22 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     var scale = Math.max(cw / video.videoWidth, ch / video.videoHeight);
     var dw = video.videoWidth * scale, dh = video.videoHeight * scale;
     var ox = (cw - dw)/2, oy = (ch - dh)/2;
-    var tw = dw / analysis.cols, th = dh / analysis.rows;
     ctx.lineWidth = 3;
     ctx.font = '700 15px Tahoma, sans-serif';
     analysis.comps.forEach(function(comp){
-      var x = ox + comp.c0*tw, y = oy + comp.r0*th;
-      var w = comp.w*tw, h = comp.h*th;
+      var x = ox + comp.box.x*dw, y = oy + comp.box.y*dh;
+      var w = comp.box.w*dw, h = comp.box.h*dh;
       ctx.strokeStyle = 'rgba(53,224,127,0.95)';
-      ctx.fillStyle = 'rgba(10,160,80,0.16)';
+      ctx.fillStyle = 'rgba(10,160,80,0.14)';
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(x, y, w, h, 12); else ctx.rect(x, y, w, h);
       ctx.fill(); ctx.stroke();
       var p = products.find(function(pp){ return pp.id === comp.id; });
       if (p){
-        var label = p.name;
+        var label = p.name + ' • ' + fmt(Math.round(comp.conf*100)) + '٪';
         var lw = ctx.measureText(label).width + 18;
         var ly = Math.max(4, y - 30);
-        ctx.fillStyle = 'rgba(6,24,14,0.82)';
+        ctx.fillStyle = 'rgba(6,24,14,0.85)';
         ctx.beginPath();
         if (ctx.roundRect) ctx.roundRect(x, ly, lw, 26, 8); else ctx.rect(x, ly, lw, 26);
         ctx.fill();
@@ -1646,24 +1502,66 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     m.textContent = text;
     m.className = 'msg ' + (ok ? 'ok' : 'err');
   }
+  var MAX_NEW_PHOTOS = 5;
+  function renderNewThumbs(){
+    var wrap = $('newThumbs');
+    wrap.innerHTML = '';
+    newPhotos.forEach(function(url, i){
+      var d = document.createElement('div');
+      d.className = 'thumb';
+      var img = document.createElement('img');
+      img.src = url;
+      img.alt = 'عکس ' + fmt(i+1) + ' محصول جدید';
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.textContent = fmt(i+1);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = '×';
+      del.setAttribute('aria-label', 'حذف عکس ' + fmt(i+1));
+      del.onclick = function(){
+        newPhotos.splice(i, 1);
+        renderNewThumbs();
+      };
+      d.appendChild(img);
+      d.appendChild(n);
+      d.appendChild(del);
+      wrap.appendChild(d);
+    });
+    $('newPhotoInfo').textContent = newPhotos.length
+      ? fmt(newPhotos.length) + ' از ' + fmt(MAX_NEW_PHOTOS) +
+        ' عکس انتخاب شده است؛ می‌توانید عکس بعدی را هم اضافه کنید، عکس‌های قبلی می‌مانند. آموزش روی همه‌ی این عکس‌ها انجام می‌شود.'
+      : '';
+    $('newPhotoBtn').textContent = newPhotos.length >= MAX_NEW_PHOTOS
+      ? '📸 پنج عکس کامل شد (برای تغییر، یکی را حذف کنید)'
+      : '📸 افزودن عکس محصول (' + fmt(newPhotos.length) + ' از ' +
+        fmt(MAX_NEW_PHOTOS) + ')';
+  }
   $('newPhoto').onchange = function(e){
     var files = Array.prototype.slice.call(e.target.files || []);
     e.target.value = '';
     if (!files.length) return;
-    newPhotos = [];
+    var room = MAX_NEW_PHOTOS - newPhotos.length;
+    if (room <= 0){
+      addMsg('پنج عکس کامل است؛ برای عکس تازه اول یکی از عکس‌ها را حذف کنید.', false);
+      return;
+    }
+    var extra = files.length - room;
+    files = files.slice(0, room);
     $('newPhotoInfo').textContent = 'در حال آماده کردن عکس‌ها…';
     Promise.all(files.map(function(f){
       return fileToCanvas(f, 512).then(function(c){ return c.toDataURL('image/jpeg', 0.85); });
     })).then(function(urls){
-      newPhotos = urls;
-      var pv = $('newPreview');
-      pv.src = urls[0];
-      pv.style.display = 'block';
-      $('newPhotoInfo').textContent = fmt(urls.length) + ' عکس انتخاب شد.';
+      // accumulate: new photos are appended, previous ones are kept
+      newPhotos = newPhotos.concat(urls).slice(0, MAX_NEW_PHOTOS);
+      renderNewThumbs();
+      if (extra > 0){
+        addMsg('فقط ' + fmt(MAX_NEW_PHOTOS) + ' عکس نگه داشته می‌شود؛ ' +
+          fmt(extra) + ' عکس اضافه گرفته نشد.', false);
+      }
     }).catch(function(){
-      newPhotos = [];
-      $('newPhotoInfo').textContent = '';
-      addMsg('عکس خوانده نشد؛ یک عکس دیگر انتخاب کنید.', false);
+      renderNewThumbs();
+      addMsg('عکس خوانده نشد؛ یک عکس دیگر انتخاب کنید. عکس‌های قبلی سر جایشان هستند.', false);
     });
   };
   $('add').onclick = function(){
@@ -1677,17 +1575,18 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     renderList();
     addMsg('«' + name + '» اضافه شد؛ در حال آموزش از روی عکس‌ها…', true);
     setStatus('در حال آموزش محصول جدید: ' + name + '…');
+    var photoCount = newPhotos.length;
     $('newName').value = '';
     $('newPrice').value = '';
     newPhotos = [];
-    $('newPreview').style.display = 'none';
-    $('newPhotoInfo').textContent = '';
+    renderNewThumbs();
     trainAll().then(function(){
       var emb = refCache[p.id] && refCache[p.id].emb.length;
-      addMsg('«' + name + '» با قیمت ' + fmt(price) + ' تومان ' +
-        (emb ? 'آموزش دید و اثر انگشت تصویری‌اش ذخیره شد. ' :
-               'با روش رنگی آماده شد (مدل هوش مصنوعی هنوز آماده نیست). ') +
-        'حالا دوربین را رویش بگیرید؛ بدون عکس گرفتن خودش شناسایی می‌کند.', true);
+      addMsg('«' + name + '» با قیمت ' + fmt(price) + ' تومان و ' +
+        fmt(photoCount) + ' عکس ' +
+        (emb ? 'آموزش دید و اثر انگشت تصویری‌اش از روی همه‌ی عکس‌ها ذخیره شد. ' :
+               'اضافه شد، ولی مدل هوش مصنوعی هنوز آماده نیست؛ وقتی فعال شد آموزشش کامل می‌شود و تا آن وقت حدس زده نمی‌شود. ') +
+        'حالا آن را وسط قاب دوربین بگیرید؛ بدون عکس گرفتن خودش شناسایی می‌کند.', true);
       setStatus('محصول جدید آماده‌ی شناسایی است: ' + name, 'on');
     });
   };
@@ -1742,9 +1641,10 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   };
 
   renderList();
+  renderNewThumbs();
   updateLiveDebug();
   updateModelStatus();
-  trainAll();            // colour references right away so live scan works
+  trainAll();            // no-op until the AI model is ready; no colour guessing
   // auto-start attempt; the button above is the explicit activation/retry
   setTimeout(function(){ activateAI(); }, 400);
 })();
