@@ -187,7 +187,7 @@
 
   <section class="card" aria-labelledby="scanTitle">
     <h1 id="scanTitle">دوربین را روی محصول بگیرید؛ خودش شناسایی می‌کند</h1>
-    <span class="version-stamp" id="versionStamp">نسخه ۲ • شناسایی فوری، بدون انتظار</span>
+    <span class="version-stamp" id="versionStamp">نسخه ۳ • ذخیره‌ی دائمی محصول‌ها • شناسایی فوری، بدون انتظار</span>
     <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ هوش مصنوعی با خود دوربین هماهنگ است و همیشه تازه‌ترین فریم را بررسی می‌کند؛ فریم‌های قدیمی دور ریخته می‌شوند. اگر شباهت محصول <strong>۷۰٪ یا بیشتر</strong> باشد و از محصول دوم فاصله‌ی کافی داشته باشد، <strong>همان فریم، همان لحظه</strong> اسم و قیمتش روی صفحه و با صدا اعلام می‌شود؛ هیچ انتظار برای ثبات و هیچ فریم تأییدی در کار نیست. اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به جمع اضافه نمی‌کند.</p>
 
     <div class="cam-wrap" id="camWrap">
@@ -277,6 +277,7 @@
     <p class="hint">کاتالوگ آماده‌ی محصولات سوپرمارکتی ایران با عکس‌های مختلف هر محصول در اپ ذخیره شده است. <strong>هر بار که صفحه آنلاین باز شود، قیمت‌ها خودکار از دیجی‌کالا به‌روز می‌شوند و محصول‌های سوپرمارکتی جدید هم به فهرست اضافه و آموزش داده می‌شوند</strong>؛ با دکمه‌ی زیر هم هر وقت خواستید دستی به‌روز کنید. قیمتی را که خودتان دستی تغییر داده باشید، به‌روزرسانی آنلاین عوض نمی‌کند. قیمت‌های اولیه از دیجی‌کالا در ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶) گرفته شده‌اند و کنار هر محصول لینک منبعش هست.</p>
     <div class="status" role="status"><span class="dot" id="onlineDot"></span><span id="onlineStatus">به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید، هنگام باز شدن صفحه خودکار انجام می‌شود.</span></div>
     <p class="hint" id="lastUpdate" style="margin:8px 0 0">آخرین به‌روزرسانی قیمت‌ها: ۷ دی ۱۴۰۵ (قیمت‌های اولیه‌ی کاتالوگ)</p>
+    <div class="status" role="status"><span class="dot on"></span><span id="persistStatus">💾 محصول‌هایی که خودتان اضافه می‌کنید (با نام، قیمت و عکس‌ها) و قیمت‌هایی که دستی تغییر می‌دهید روی همین گوشی ذخیره می‌شوند و با رفرش، بستن صفحه یا به‌روزرسانی اپ خودبه‌خود پاک نمی‌شوند؛ فقط خودتان با دکمه‌ی «حذف» می‌توانید حذفشان کنید.</span></div>
     <div class="btn-row">
       <button id="updateOnline" type="button" class="primary">🔄 به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید</button>
     </div>
@@ -293,13 +294,13 @@
     <p class="hint" id="listCount"></p>
     <div id="list"></div>
     <div class="btn-row">
-      <button id="reset" type="button" class="small">↩️ برگرداندن کاتالوگ و قیمت‌های اولیه</button>
+      <button id="reset" type="button" class="small">↩️ برگرداندن کاتالوگ و قیمت‌های اولیه (محصول‌های شما حذف نمی‌شوند)</button>
     </div>
   </section>
 
   <section class="card" aria-labelledby="addTitle">
     <h2 id="addTitle">افزودن محصول جدید و آموزش آن</h2>
-    <p class="hint">عکس محصول را که بدهید، مدل هوش مصنوعی روی خود گوشی از روی عکس‌ها «اثر انگشت تصویری» محصول را می‌سازد و ذخیره می‌کند؛ بعد از آن، موقع محاسبه فقط با همان اثر انگشت مقایسه می‌کند و سریع تصمیم می‌گیرد.</p>
+    <p class="hint">عکس محصول را که بدهید، مدل هوش مصنوعی روی خود گوشی از روی عکس‌ها «اثر انگشت تصویری» محصول را می‌سازد و ذخیره می‌کند؛ بعد از آن، موقع محاسبه فقط با همان اثر انگشت مقایسه می‌کند و سریع تصمیم می‌گیرد. <strong>محصولی که اضافه می‌کنید با نام، قیمت و تا پنج عکسش روی همین گوشی ذخیره می‌شود و با رفرش، بستن صفحه یا به‌روزرسانی اپ پاک نمی‌شود؛ فقط خودتان با دکمه‌ی «حذف» می‌توانید حذفش کنید.</strong> حتی فرم نیمه‌کاره (نام، قیمت و عکس‌های انتخاب‌شده) هم ذخیره می‌شود تا اگر صفحه رفرش شد، مجبور نباشید از اول وارد کنید.</p>
     <label class="field"><span>نام محصول</span>
       <input id="newName" type="text" placeholder="مثلاً نوشابه کوکا زیرو" autocomplete="off">
     </label>
@@ -326,6 +327,7 @@
       <li>شناسایی زنده بدون گرفتن عکس کار می‌کند، به شرطی که مرورگر اجازه‌ی دوربین بدهد؛ داخل قاب برنامه‌ی Muse روی آیفون ممکن است اجازه داده نشود و در آن صورت صفحه را باید در Safari باز کرد (راهنمای بالای صفحه). وقتی دوربین باز شود، تصویرش پیوسته بررسی می‌شود و شمارنده‌ی «فریم بررسی‌شده» بالای صفحه نشان می‌دهد حلقه‌ی شناسایی واقعاً در حال اجراست. هوش مصنوعی با دوربین هماهنگ است: همیشه تازه‌ترین فریم دوربین بررسی می‌شود و فریم‌های قدیمی دور ریخته می‌شوند تا نتیجه عقب نماند. اگر شباهت ۷۰٪ یا بیشتر باشد و از محصول دوم فاصله‌ی کافی داشته باشد، نتیجه همان فریم، همان لحظه و زیر یک ثانیه با اسم و قیمت و صدا اعلام می‌شود؛ هیچ انتظار برای ثبات در چند فریم وجود ندارد.</li>
       <li>قیمت‌های اولیه‌ی کاتالوگ از دیجی‌کالا در ۷ دی ۱۴۰۵ گرفته شده‌اند؛ هر بار که صفحه آنلاین باز شود، قیمت محصول‌های کاتالوگ از دیجی‌کالا تازه می‌شود و محصول‌های سوپرمارکتی جدید هم اضافه و آموزش داده می‌شوند و تاریخ آخرین به‌روزرسانی بالای فهرست نوشته می‌شود. اگر دیجی‌کالا در دسترس نباشد یا پاسخ ندهد، همان‌جا صادقانه گفته می‌شود و قیمت‌های قبلی سر جایشان می‌مانند. قیمتی که دستی تغییر داده باشید با به‌روزرسانی آنلاین عوض نمی‌شود و محصول حذف‌شده دوباره اضافه نمی‌شود. با کلید «استفاده از کاتالوگ» می‌توانید کل کاتالوگ را خاموش کنید.</li>
       <li>برای سرعت و دقت، اول فقط برش وسط قاب بررسی می‌شود: اگر شباهت ۷۰٪ یا بیشتر و فاصله‌اش از محصول دوم کافی باشد، همان لحظه اعلام می‌شود و برش‌های دیگر اصلاً بررسی نمی‌شوند. فقط وقتی همان یک برش به ۷۰٪ نرسد، دو برش دیگرِ همان فریم بررسی می‌شوند و تصمیم باز هم در همان فریم گرفته می‌شود، نه فریم‌های بعدی. اثر انگشت همه‌ی محصول‌ها از قبل ساخته و آماده نگه داشته می‌شود و مدل روی موتور WebGL گوشی اجرا می‌شود تا هر فریم سریع تصمیم بگیرد. محصول‌های لبه و پس‌زمینه در شناسایی زنده شمرده نمی‌شوند؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
+      <li>داده‌های شما روی همین گوشی و داخل همین مرورگر ذخیره می‌شوند (IndexedDB و در صورت نیاز حافظه‌ی محلی مرورگر): محصول‌هایی که خودتان اضافه کرده‌اید با نام، قیمت و تا پنج عکس، قیمت‌هایی که دستی تغییر داده‌اید، محصول‌هایی که حذف کرده‌اید (تا آنلاین دوباره اضافه نشوند) و فرم نیمه‌کاره‌ی افزودن محصول. این داده‌ها با رفرش، بستن صفحه، به‌روزرسانی اپ یا به‌روزرسانی آنلاین قیمت‌ها خودبه‌خود حذف نمی‌شوند و هر بار صفحه باز شود برمی‌گردند و اثر انگشت تصویری‌شان از روی عکس‌های ذخیره‌شده دوباره ساخته می‌شود؛ <strong>فقط خودتان با دکمه‌ی «حذف» می‌توانید محصولی را حذف کنید</strong> و همین قانون در نسخه‌ی اندروید آینده هم برقرار خواهد بود. تنها استثنا این است که اگر خودتان داده‌های سایت را از تنظیمات مرورگر پاک کنید یا مرورگر به‌علت کمبود فضا حافظه‌ی سایت را خالی کند، ذخیره‌ی این نسخه‌ی وب از بین می‌رود.</li>
       <li>صدای فارسی به صداهای نصب‌شده روی گوشی بستگی دارد؛ اگر صدا پخش نشد، دکمه‌ی «خواندن نتیجه» را بزنید.</li>
     </ul>
   </section>
@@ -402,6 +404,233 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   var lastResult = null;       // [{id, count, conf}]
   var stream = null;
   var newPhotos = [];          // dataURLs for the add form
+
+  /* ---------- persistent user data: never auto-deleted ----------
+     Rule (the same rule will hold in the future Android app): data the
+     user entered is NEVER deleted automatically — not on refresh, not
+     on close, not on an app update, not by the online price sync.
+     Only the user's own «حذف» button removes a product (the catalog
+     reset button only restores catalog prices and never touches user
+     products). Stored on this device in IndexedDB, mirrored to
+     localStorage as a fallback: user products (name, price, up to 5
+     photos), manual price edits, deletions (so online sync never
+     re-adds them), online-added products, the catalog switch, the
+     last online-update stamp, and even the half-filled add form, so
+     a refresh never forces re-typing a product like Coca Zero.
+     On load everything is restored first and the embeddings are
+     retrained from the stored photos. */
+  var STORE_KEY = 'gheymat-yab-user-data-v1';
+  var saveQueue = Promise.resolve();
+  var draftSaveTimer = null;
+
+  function setPersistStatus(ok){
+    var el = $('persistStatus');
+    if (!el) return;
+    if (!ok){
+      el.textContent = '⚠️ ذخیره روی این گوشی انجام نشد (حافظه‌ی مرورگر پر یا بسته است)؛ ' +
+        'محصول‌ها فقط تا بستن صفحه می‌مانند. فضای گوشی را خالی کنید، اجازه‌ی ذخیره‌ی سایت را ' +
+        'در مرورگر بررسی کنید و محصول را دوباره اضافه کنید.';
+      return;
+    }
+    var n = products.filter(function(p){ return p.source === 'user' && !p.removed; }).length;
+    el.textContent = '💾 روی همین گوشی ذخیره شد: ' +
+      (n ? fmt(n) + ' محصول شما (با نام، قیمت و عکس‌ها) و ' : 'محصول‌هایی که اضافه کنید و ') +
+      'قیمت‌های دستی‌تان با رفرش، بستن صفحه یا به‌روزرسانی اپ خودبه‌خود پاک نمی‌شوند؛ ' +
+      'فقط خودتان با دکمه‌ی «حذف» می‌توانید حذفشان کنید.';
+  }
+
+  function snapshotState(){
+    var overrides = {};
+    products.forEach(function(p){
+      if (p.source === 'catalog' && !p.online &&
+          (p.removed || p.priceEdited || p.priceUpdatedAt)){
+        overrides[p.id] = {
+          price: p.price, priceEdited: !!p.priceEdited,
+          removed: !!p.removed, priceUpdatedAt: p.priceUpdatedAt || null
+        };
+      }
+    });
+    return {
+      version: 1,
+      savedAt: new Date().toISOString(),
+      catalogEnabled: catalogEnabled,
+      userProducts: products
+        .filter(function(p){ return p.source === 'user' && !p.removed; })
+        .map(function(p){
+          return {id:p.id, name:p.name, price:p.price, source:'user',
+                  imgs:(p.imgs || []).slice(0, 5), priceEdited:!!p.priceEdited};
+        }),
+      onlineProducts: products
+        .filter(function(p){ return p.online; })
+        .map(function(p){
+          return {id:p.id, dkId:p.dkId || null, name:p.name, price:p.price,
+                  source:'catalog', online:true, url:p.url || '',
+                  imgs:(p.imgs || []).slice(0, 3),
+                  priceEdited:!!p.priceEdited, removed:!!p.removed,
+                  priceUpdatedAt:p.priceUpdatedAt || null};
+        }),
+      catalogOverrides: overrides,
+      draft: {
+        name: $('newName') ? $('newName').value : '',
+        price: $('newPrice') ? $('newPrice').value : '',
+        imgs: newPhotos.slice(0, 5)
+      },
+      lastUpdate: $('lastUpdate') ? $('lastUpdate').textContent : ''
+    };
+  }
+
+  function idbOpen(){
+    return new Promise(function(resolve, reject){
+      if (!window.indexedDB) return reject(new Error('no indexedDB'));
+      var req;
+      try{ req = indexedDB.open('gheymat-yab', 1); }
+      catch(e){ return reject(e); }
+      req.onupgradeneeded = function(){ req.result.createObjectStore('kv'); };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error || new Error('indexedDB error')); };
+      req.onblocked = function(){ reject(new Error('indexedDB blocked')); };
+    });
+  }
+  function idbGet(){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var req = db.transaction('kv', 'readonly').objectStore('kv').get(STORE_KEY);
+        req.onsuccess = function(){ db.close(); resolve(req.result || null); };
+        req.onerror = function(){ db.close(); reject(req.error); };
+      });
+    });
+  }
+  function idbPut(state){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(state, STORE_KEY);
+        tx.oncomplete = function(){ db.close(); resolve(true); };
+        tx.onerror = function(){ db.close(); reject(tx.error); };
+        tx.onabort = function(){ db.close(); reject(tx.error || new Error('aborted')); };
+      });
+    });
+  }
+
+  function saveState(){
+    var state;
+    try{ state = snapshotState(); }catch(e){ return Promise.resolve(false); }
+    // synchronous localStorage mirror first, so even an instant close
+    // or refresh right after adding a product cannot lose it
+    var lsOk = false;
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      lsOk = true;
+    }catch(e){ /* quota: IndexedDB below is the primary store */ }
+    saveQueue = saveQueue.then(function(){
+      return idbPut(state).then(function(){
+        if (!lsOk){
+          // drop any stale mirror so it can never resurrect old data
+          try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+        }
+        setPersistStatus(true);
+        return true;
+      }).catch(function(){
+        setPersistStatus(lsOk);
+        return lsOk;
+      });
+    });
+    return saveQueue;
+  }
+  function saveDraftSoon(){
+    if (draftSaveTimer) clearTimeout(draftSaveTimer);
+    draftSaveTimer = setTimeout(function(){ draftSaveTimer = null; saveState(); }, 400);
+  }
+
+  function loadState(){
+    var fromLS = null;
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) fromLS = JSON.parse(raw);
+    }catch(e){ fromLS = null; }
+    return idbGet().catch(function(){ return null; }).then(function(fromIDB){
+      if (fromIDB && fromLS){
+        // whichever copy was written last wins
+        return (String(fromLS.savedAt || '') > String(fromIDB.savedAt || ''))
+          ? fromLS : fromIDB;
+      }
+      return fromIDB || fromLS;
+    });
+  }
+
+  function cleanImgs(imgs, max){
+    if (!Array.isArray(imgs)) return [];
+    return imgs.filter(function(src){
+      return typeof src === 'string' &&
+        (src.indexOf('data:image/') === 0 ||
+         /^https:\/\//.test(src) ||
+         src.indexOf('assets/') === 0);
+    }).slice(0, max);
+  }
+  function cleanProduct(raw, source){
+    if (!raw || typeof raw.id !== 'string' ||
+        typeof raw.name !== 'string' || !raw.name.trim()) return null;
+    var imgs = cleanImgs(raw.imgs, source === 'user' ? 5 : 3);
+    if (!imgs.length) return null;
+    return {
+      id: raw.id, name: raw.name,
+      price: Math.max(0, Number(raw.price) || 0),
+      source: source, imgs: imgs,
+      priceEdited: !!raw.priceEdited, removed: !!raw.removed,
+      dkId: raw.dkId || null, online: source !== 'user' && !!raw.online,
+      url: (typeof raw.url === 'string' && /^https:\/\//.test(raw.url)) ? raw.url : '',
+      priceUpdatedAt: typeof raw.priceUpdatedAt === 'string' ? raw.priceUpdatedAt : undefined
+    };
+  }
+
+  // restore everything the user saved; returns how many user products came back
+  function applyState(state){
+    if (!state || typeof state !== 'object') return 0;
+    var restored = 0;
+    if (typeof state.catalogEnabled === 'boolean'){
+      catalogEnabled = state.catalogEnabled;
+      if ($('catalogToggle')) $('catalogToggle').checked = catalogEnabled;
+    }
+    (Array.isArray(state.onlineProducts) ? state.onlineProducts : []).forEach(function(raw){
+      var p = cleanProduct(raw, 'catalog');
+      if (!p) return;
+      p.online = true;
+      if (!products.some(function(x){ return x.id === p.id; })) products.push(p);
+    });
+    (Array.isArray(state.userProducts) ? state.userProducts : []).forEach(function(raw){
+      var p = cleanProduct(raw, 'user');
+      if (!p || p.removed) return;
+      if (!products.some(function(x){ return x.id === p.id; })){
+        products.push(p);
+        restored++;
+      }
+    });
+    var overrides = (state.catalogOverrides && typeof state.catalogOverrides === 'object')
+      ? state.catalogOverrides : {};
+    Object.keys(overrides).forEach(function(id){
+      var p = products.find(function(x){ return x.id === id; });
+      var o = overrides[id];
+      if (!p || !o || typeof o !== 'object') return;
+      if (typeof o.price === 'number' && o.price >= 0) p.price = o.price;
+      p.priceEdited = !!o.priceEdited;
+      p.removed = !!o.removed;
+      if (o.priceUpdatedAt) p.priceUpdatedAt = o.priceUpdatedAt;
+    });
+    // half-filled add form comes back too, unless the user already typed
+    if (state.draft && typeof state.draft === 'object'){
+      if ($('newName') && !$('newName').value && state.draft.name){
+        $('newName').value = String(state.draft.name);
+      }
+      if ($('newPrice') && !$('newPrice').value && state.draft.price){
+        $('newPrice').value = String(state.draft.price);
+      }
+      if (!newPhotos.length) newPhotos = cleanImgs(state.draft.imgs, 5);
+    }
+    if (state.lastUpdate && /آنلاین/.test(String(state.lastUpdate)) && $('lastUpdate')){
+      $('lastUpdate').textContent = String(state.lastUpdate);
+    }
+    return restored;
+  }
 
   function $(id){ return document.getElementById(id); }
   function fmt(n){ return Number(n).toLocaleString('fa-IR'); }
@@ -1076,7 +1305,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       : !$('liveToggle').checked ? 'خاموش (با کلید زیر روشنش کنید)'
       : !video.videoWidth ? 'دوربین روشن است، منتظر رسیدن تصویر…'
       : 'در حال اجرا، بدون گرفتن عکس';
-    el.innerHTML = '<b>نسخه ۲</b> • شناسایی زنده: <b>' + state + '</b> • فریم بررسی‌شده: <b>' +
+    el.innerHTML = '<b>نسخه ۳</b> • شناسایی زنده: <b>' + state + '</b> • فریم بررسی‌شده: <b>' +
       fmt(framesChecked) + '</b>' +
       (liveFps ? ' • حدود <b>' + fmt(Math.max(1, Math.round(liveFps))) + '</b> بررسی در ثانیه' : '') +
       (extra ? ' • ' + extra : '');
@@ -1534,6 +1763,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
         p.price = Math.max(0, Number(inp.value) || 0);
         p.priceEdited = true;   // online updates must not overwrite this
         inp.value = p.price;
+        saveState();            // manual price persists across reloads
         renderList();
         if (lastResult) renderResult(false);
         setStatus('قیمت ' + p.name + ' شد ' + fmt(p.price) + ' تومان.', 'on');
@@ -1547,7 +1777,15 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       del.setAttribute('aria-label', 'حذف ' + p.name);
       del.onclick = function(){
         if (del.dataset.confirm){
-          p.removed = true;
+          if (p.source === 'user'){
+            // the user's own delete button is the ONLY way a user
+            // product ever leaves the device storage
+            products = products.filter(function(x){ return x.id !== p.id; });
+            delete refCache[p.id];
+          } else {
+            p.removed = true;   // tombstone: online sync never re-adds it
+          }
+          saveState();
           if (lastResult){
             lastResult = lastResult.filter(function(e){ return e.id !== p.id; });
             if (lastResult.length) renderResult(false);
@@ -1555,7 +1793,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
           }
           renderList();
           updateModelStatus();
-          setStatus(p.name + ' از لیست حذف شد.');
+          setStatus(p.name + ' حذف شد. این تنها راه حذف است؛ هیچ‌چیز خودبه‌خود حذف نمی‌شود.');
         } else {
           del.dataset.confirm = '1';
           del.textContent = 'مطمئنید؟ حذف شود';
@@ -1570,6 +1808,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   $('searchBox').oninput = renderList;
   $('catalogToggle').onchange = function(){
     catalogEnabled = $('catalogToggle').checked;
+    saveState();
     displayedSig = null; announcedSig = null;
     renderList();
     if (catalogEnabled){
@@ -1581,15 +1820,29 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     }
   };
   $('reset').onclick = function(){
+    var btn = $('reset');
+    if (!btn.dataset.confirm){
+      btn.dataset.confirm = '1';
+      btn.textContent = 'مطمئنید؟ فقط کاتالوگ و قیمت‌های اولیه برمی‌گردد؛ محصول‌های شما حذف نمی‌شوند';
+      setTimeout(function(){
+        btn.dataset.confirm = '';
+        btn.textContent = '↩️ برگرداندن کاتالوگ و قیمت‌های اولیه (محصول‌های شما حذف نمی‌شوند)';
+      }, 4000);
+      return;
+    }
+    btn.dataset.confirm = '';
+    btn.textContent = '↩️ برگرداندن کاتالوگ و قیمت‌های اولیه (محصول‌های شما حذف نمی‌شوند)';
     var userProducts = products.filter(function(p){ return p.source !== 'catalog' || p.online; });
     products = JSON.parse(JSON.stringify(CATALOG)).concat(userProducts);
+    $('lastUpdate').textContent = 'آخرین به‌روزرسانی قیمت‌ها: ۷ دی ۱۴۰۵ (قیمت‌های اولیه‌ی کاتالوگ)';
+    saveState();
     lastResult = null;
     displayedSig = null; announcedSig = null;
     $('result').innerHTML = '<div class="result-box empty">دوربین را روشن کنید و محصول را جلویش بگیرید؛ نتیجه همین‌جا می‌آید.</div>';
     $('previewWrap').style.display = 'none';
     renderList();
     trainAll().then(function(){ updateModelStatus(); });
-    setStatus('کاتالوگ و قیمت‌های اولیه برگشت.', 'on');
+    setStatus('کاتالوگ و قیمت‌های اولیه برگشت؛ محصول‌های خودتان سر جایشان ماندند.', 'on');
   };
 
   /* ---------- add product + train it ---------- */
@@ -1618,6 +1871,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       del.onclick = function(){
         newPhotos.splice(i, 1);
         renderNewThumbs();
+        saveState();   // draft photos persist; only this × removes one
       };
       d.appendChild(img);
       d.appendChild(n);
@@ -1651,6 +1905,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       // accumulate: new photos are appended, previous ones are kept
       newPhotos = newPhotos.concat(urls).slice(0, MAX_NEW_PHOTOS);
       renderNewThumbs();
+      saveState();   // draft (name, price, photos) survives a refresh
       if (extra > 0){
         addMsg('فقط ' + fmt(MAX_NEW_PHOTOS) + ' عکس نگه داشته می‌شود؛ ' +
           fmt(extra) + ' عکس اضافه گرفته نشد.', false);
@@ -1660,6 +1915,8 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       addMsg('عکس خوانده نشد؛ یک عکس دیگر انتخاب کنید. عکس‌های قبلی سر جایشان هستند.', false);
     });
   };
+  $('newName').addEventListener('input', saveDraftSoon);
+  $('newPrice').addEventListener('input', saveDraftSoon);
   $('add').onclick = function(){
     var name = $('newName').value.trim();
     var price = Math.max(0, Number($('newPrice').value) || 0);
@@ -1668,20 +1925,24 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     if (!newPhotos.length){ addMsg('عکس محصول را انتخاب کنید؛ آموزش از روی همین عکس‌ها انجام می‌شود.', false); return; }
     var p = {id:'p' + Date.now(), name:name, price:price, source:'user', imgs:newPhotos.slice()};
     products.push(p);
-    renderList();
-    addMsg('«' + name + '» اضافه شد؛ در حال آموزش از روی عکس‌ها…', true);
-    setStatus('در حال آموزش محصول جدید: ' + name + '…');
     var photoCount = newPhotos.length;
     $('newName').value = '';
     $('newPrice').value = '';
     newPhotos = [];
     renderNewThumbs();
+    // persist first, train second: a refresh during training, a closed
+    // page or an app update can never lose this product or its photos
+    saveState();
+    renderList();
+    addMsg('«' + name + '» اضافه و روی همین گوشی ذخیره شد؛ با رفرش یا بستن صفحه پاک نمی‌شود و ' +
+           'فقط با دکمه‌ی «حذف» خودتان حذف می‌شود. در حال آموزش از روی عکس‌ها…', true);
+    setStatus('در حال آموزش محصول جدید: ' + name + '…');
     trainAll().then(function(){
       var emb = refCache[p.id] && refCache[p.id].emb.length;
       addMsg('«' + name + '» با قیمت ' + fmt(price) + ' تومان و ' +
         fmt(photoCount) + ' عکس ' +
-        (emb ? 'آموزش دید و اثر انگشت تصویری‌اش از روی همه‌ی عکس‌ها ذخیره شد. ' :
-               'اضافه شد، ولی مدل هوش مصنوعی هنوز آماده نیست؛ وقتی فعال شد آموزشش کامل می‌شود و تا آن وقت حدس زده نمی‌شود. ') +
+        (emb ? 'آموزش دید و اثر انگشت تصویری‌اش از روی همه‌ی عکس‌ها ساخته شد؛ خود محصول و عکس‌هایش روی همین گوشی ذخیره‌اند و فقط با دکمه‌ی «حذف» خودتان حذف می‌شوند. ' :
+               'روی گوشی ذخیره شد، ولی مدل هوش مصنوعی هنوز آماده نیست؛ وقتی فعال شد آموزشش از روی عکس‌های ذخیره‌شده کامل می‌شود و تا آن وقت حدس زده نمی‌شود. ') +
         'حالا آن را وسط قاب دوربین بگیرید؛ بدون عکس گرفتن خودش شناسایی می‌کند.', true);
       setStatus('محصول جدید آماده‌ی شناسایی است: ' + name, 'on');
     });
@@ -1939,6 +2200,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
 
     return step3.then(function(){
       onlineBusy = false;
+      saveState();   // online prices/products persist for the next open
       if (btn){
         btn.disabled = false;
         btn.textContent = '🔄 به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید';
@@ -1966,6 +2228,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       }
     }).catch(function(){
       onlineBusy = false;
+      saveState();
       if (btn){
         btn.disabled = false;
         btn.textContent = '🔄 به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید';
@@ -1980,11 +2243,48 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   renderNewThumbs();
   updateLiveDebug();
   updateModelStatus();
-  trainAll();            // no-op until the AI model is ready; no colour guessing
-  // auto-start attempt; the button above is the explicit activation/retry
-  setTimeout(function(){ activateAI(); }, 400);
-  // prices + new products refresh online on every open
-  setTimeout(function(){ updateCatalogOnline(false); }, 1200);
+  // ask the browser to keep this site's storage (best effort)
+  try{
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  }catch(e){}
+  // flush the draft if the page is hidden/closed mid-typing
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden') saveState();
+  });
+  window.addEventListener('pagehide', function(){ saveState(); });
+
+  var bootStarted = false;
+  function boot(){
+    if (bootStarted) return;
+    bootStarted = true;
+    trainAll();            // no-op until the AI model is ready; no colour guessing
+    // auto-start attempt; the button above is the explicit activation/retry
+    setTimeout(function(){ activateAI(); }, 200);
+    // prices + new products refresh online on every open, after restore
+    // so a deleted product is never re-added and a manual price is kept
+    setTimeout(function(){ updateCatalogOnline(false); }, 1000);
+  }
+  // restore the user's saved products/prices/draft first, then retrain
+  // their embeddings from the stored photos (trainAll in boot/activateAI)
+  loadState().then(function(state){
+    var restored = applyState(state);
+    renderList();
+    renderNewThumbs();
+    updateModelStatus();
+    setPersistStatus(true);
+    if (restored){
+      setStatus(fmt(restored) + ' محصول ذخیره‌شده‌ی شما از روی گوشی برگشت و اثر انگشت ' +
+        'تصویری‌اش از روی عکس‌های ذخیره‌شده دوباره ساخته می‌شود؛ این داده‌ها با رفرش پاک ' +
+        'نمی‌شوند و فقط با دکمه‌ی «حذف» خودتان حذف می‌شوند.', 'on');
+    }
+    if (bootStarted) trainAll();   // storage was slow; train restored now
+    boot();
+  }).catch(function(){
+    setPersistStatus(true);
+    boot();
+  });
+  // safety net: if device storage hangs, the app still starts
+  setTimeout(boot, 3500);
 })();
 </script>
 </body>
