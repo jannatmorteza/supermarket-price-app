@@ -130,6 +130,45 @@
   .total .amount{color:var(--green-dark); font-size:26px; white-space:nowrap}
   @media (prefers-color-scheme: dark){ .total .amount{color:var(--green)} }
   .conf{font-size:14px; color:var(--muted)}
+  select{
+    font:inherit; width:100%; min-height:48px; padding:10px 12px; border-radius:12px;
+    border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  }
+  select:focus{outline:2px solid var(--green); outline-offset:1px}
+
+  /* invoice / receipt of identified products */
+  .invoice{
+    margin-top:16px; padding:16px; border-radius:16px;
+    background:var(--surface-2); border:1.5px dashed var(--line);
+  }
+  .inv-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .inv-head h2{margin:0}
+  .inv-cols{
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    color:var(--muted); font-size:13.5px; font-weight:700;
+    padding:8px 2px 4px; border-bottom:2px solid var(--line);
+  }
+  .inv-line{padding:12px 8px; border-bottom:1px dashed var(--line); border-radius:10px; transition:background .4s}
+  .inv-line:last-child{border-bottom:0}
+  .inv-line.flash{background:var(--green-soft)}
+  @media (prefers-reduced-motion: reduce){ .inv-line{transition:none} }
+  .inv-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .inv-top .danger{margin-inline-start:auto}
+  .inv-change{display:block; margin:8px 0 2px}
+  .inv-change > span{display:block; color:var(--muted); font-size:13.5px; margin-bottom:3px}
+  .inv-nums{display:flex; align-items:center; gap:10px 16px; flex-wrap:wrap; margin-top:10px}
+  .inv-qty{display:inline-flex; align-items:center; gap:8px}
+  .inv-qty .stepper input{
+    width:56px; min-height:38px; padding:2px 4px; text-align:center; font-weight:800; font-size:17px;
+    border:0; background:transparent; color:var(--ink); border-radius:8px;
+  }
+  .inv-qty .stepper input:focus{outline:2px solid var(--green)}
+  .inv-add{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
+  .inv-add .grow{flex:2 1 200px}
+  .inv-add .qtybox{flex:0 1 110px}
+  .inv-add label > span{display:block; font-weight:600; margin-bottom:4px}
+  .inv-add input[type="number"]{text-align:center; font-weight:800}
+  .inv-add button{flex:1 1 170px}
   #previewWrap{margin-top:12px; display:none}
   #preview{width:100%; border-radius:14px; border:1px solid var(--line); display:block}
 
@@ -187,8 +226,8 @@
 
   <section class="card" aria-labelledby="scanTitle">
     <h1 id="scanTitle">دوربین را روی محصول بگیرید؛ خودش شناسایی می‌کند</h1>
-    <span class="version-stamp" id="versionStamp">نسخه ۳ • ذخیره‌ی دائمی محصول‌ها • شناسایی فوری، بدون انتظار</span>
-    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ هوش مصنوعی با خود دوربین هماهنگ است و همیشه تازه‌ترین فریم را بررسی می‌کند؛ فریم‌های قدیمی دور ریخته می‌شوند. اگر شباهت محصول <strong>۷۰٪ یا بیشتر</strong> باشد و از محصول دوم فاصله‌ی کافی داشته باشد، <strong>همان فریم، همان لحظه</strong> اسم و قیمتش روی صفحه و با صدا اعلام می‌شود؛ هیچ انتظار برای ثبات و هیچ فریم تأییدی در کار نیست. اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به جمع اضافه نمی‌کند.</p>
+    <span class="version-stamp" id="versionStamp">نسخه ۴ • فاکتور شناسایی با ویرایش دستی • ذخیره‌ی دائمی</span>
+    <p class="lead">لازم نیست عکس بگیرید. دوربین را روشن کنید و <strong>یک محصول را وسط قاب خط‌چین</strong> ثابت نگه دارید؛ هوش مصنوعی با خود دوربین هماهنگ است و همیشه تازه‌ترین فریم را بررسی می‌کند؛ فریم‌های قدیمی دور ریخته می‌شوند. اگر شباهت محصول <strong>۷۰٪ یا بیشتر</strong> باشد و از محصول دوم فاصله‌ی کافی داشته باشد، <strong>همان فریم، همان لحظه</strong> اسم و قیمتش روی صفحه و با صدا اعلام می‌شود؛ هیچ انتظار برای ثبات و هیچ فریم تأییدی در کار نیست. اگر مطمئن نباشد، «نامشخص» می‌گوید و برای جلوگیری از محصول خیالی، چیزی به فاکتور اضافه نمی‌کند. هر محصول شناسایی‌شده همان لحظه به <strong>فاکتور محصولات شناسایی‌شده</strong> پایین همین بخش اضافه می‌شود؛ اگر محصول یا تعدادش اشتباه بود، در همان فاکتور دستی اصلاحش کنید. ماندن محصول جلوی دوربین، تعدادش را تکراری زیاد نمی‌کند.</p>
 
     <div class="cam-wrap" id="camWrap">
       <video id="cam" autoplay playsinline muted></video>
@@ -257,13 +296,37 @@
     </div>
 
     <div id="result" aria-live="polite">
-      <div class="result-box empty">دوربین را روشن کنید و محصول را جلویش بگیرید؛ نتیجه همین‌جا می‌آید.</div>
+      <div class="result-box empty">دوربین را روشن کنید و محصول را جلویش بگیرید؛ هر محصول شناسایی‌شده به فاکتور زیر اضافه می‌شود.</div>
     </div>
+
+    <section class="invoice" id="invoiceBox" aria-labelledby="invoiceTitle">
+      <div class="inv-head">
+        <h2 id="invoiceTitle">🧾 فاکتور محصولات شناسایی‌شده</h2>
+        <span class="badge" id="invoiceCount">خالی</span>
+      </div>
+      <p class="hint">هر کالایی که شناسایی شود، مثل فاکتور اینجا ردیف می‌شود: نام محصول، تعداد شناسایی‌شده، قیمت واحد و جمع ردیف. اگر محصولی اشتباه شناسایی شده، از فهرست کشویی همان ردیف محصول درست را انتخاب کنید؛ تعداد را با + و − یا با نوشتن عدد اصلاح کنید و ردیف اشتباه را حذف کنید. فاکتور روی همین گوشی ذخیره می‌شود و با رفرش یا «نامشخص» شدن دوربین پاک نمی‌شود؛ فقط خودتان می‌توانید پاکش کنید.</p>
+      <div id="invoiceLines"></div>
+      <div id="invoiceTotal"></div>
+      <div class="msg" id="invoiceMsg" role="status"></div>
+      <div class="inv-add">
+        <label class="grow"><span>افزودن دستی محصول به فاکتور</span>
+          <select id="manualProduct" aria-label="محصول برای افزودن دستی به فاکتور"></select>
+        </label>
+        <label class="qtybox"><span>تعداد</span>
+          <input id="manualQty" type="number" inputmode="numeric" min="1" max="999" value="1" aria-label="تعداد افزودن دستی">
+        </label>
+        <button id="manualAdd" type="button">➕ افزودن دستی</button>
+      </div>
+      <div class="btn-row">
+        <button id="speakInvoice" type="button">🔊 خواندن فاکتور با صدا</button>
+        <button id="clearInvoice" type="button" class="danger">🧹 پاک کردن فاکتور</button>
+      </div>
+    </section>
 
     <ol class="steps">
       <li>صبر کنید تا هوش مصنوعی داخلی فعال و محصول‌ها آموزش ببینند؛ اگر فعال نشد «فعال‌سازی هوش مصنوعی» را بزنید.</li>
       <li>دوربین را روشن کنید و اجازه بدهید؛ شناسایی زنده خودش و بدون گرفتن عکس شروع می‌شود و شمارنده‌ی فریم بالای صفحه بالا می‌رود.</li>
-      <li>یک محصول را وسط قاب خط‌چین، نزدیک و روبه‌روی دوربین با نور خوب ثابت نگه دارید. پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند؛ شباهت ۷۰٪ یا بیشتر همان فریم و همان لحظه با اسم و قیمت اعلام می‌شود؛ منتظر هیچ فریم دیگری نمی‌ماند و در تردید نتیجه «نامشخص» است.</li>
+      <li>یک محصول را وسط قاب خط‌چین، نزدیک و روبه‌روی دوربین با نور خوب ثابت نگه دارید. پس‌زمینه و لبه‌های تصویر شمرده نمی‌شوند؛ شباهت ۷۰٪ یا بیشتر همان فریم و همان لحظه با اسم و قیمت اعلام می‌شود؛ منتظر هیچ فریم دیگری نمی‌ماند و در تردید نتیجه «نامشخص» است. محصول شناسایی‌شده به فاکتور اضافه می‌شود؛ برای شمردن دوباره‌ی همان محصول، چند ثانیه آن را از جلوی دوربین بردارید و دوباره بگیرید، یا تعدادش را در فاکتور دستی زیاد کنید.</li>
     </ol>
 
     <div id="previewWrap">
@@ -277,7 +340,7 @@
     <p class="hint">کاتالوگ آماده‌ی محصولات سوپرمارکتی ایران با عکس‌های مختلف هر محصول در اپ ذخیره شده است. <strong>هر بار که صفحه آنلاین باز شود، قیمت‌ها خودکار از دیجی‌کالا به‌روز می‌شوند و محصول‌های سوپرمارکتی جدید هم به فهرست اضافه و آموزش داده می‌شوند</strong>؛ با دکمه‌ی زیر هم هر وقت خواستید دستی به‌روز کنید. قیمتی را که خودتان دستی تغییر داده باشید، به‌روزرسانی آنلاین عوض نمی‌کند. قیمت‌های اولیه از دیجی‌کالا در ۷ دی ۱۴۰۵ (۲۸ دسامبر ۲۰۲۶) گرفته شده‌اند و کنار هر محصول لینک منبعش هست.</p>
     <div class="status" role="status"><span class="dot" id="onlineDot"></span><span id="onlineStatus">به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید، هنگام باز شدن صفحه خودکار انجام می‌شود.</span></div>
     <p class="hint" id="lastUpdate" style="margin:8px 0 0">آخرین به‌روزرسانی قیمت‌ها: ۷ دی ۱۴۰۵ (قیمت‌های اولیه‌ی کاتالوگ)</p>
-    <div class="status" role="status"><span class="dot on"></span><span id="persistStatus">💾 محصول‌هایی که خودتان اضافه می‌کنید (با نام، قیمت و عکس‌ها) و قیمت‌هایی که دستی تغییر می‌دهید روی همین گوشی ذخیره می‌شوند و با رفرش، بستن صفحه یا به‌روزرسانی اپ خودبه‌خود پاک نمی‌شوند؛ فقط خودتان با دکمه‌ی «حذف» می‌توانید حذفشان کنید.</span></div>
+    <div class="status" role="status"><span class="dot on"></span><span id="persistStatus">💾 فاکتور محصولات شناسایی‌شده، محصول‌هایی که خودتان اضافه می‌کنید (با نام، قیمت و عکس‌ها) و قیمت‌هایی که دستی تغییر می‌دهید روی همین گوشی ذخیره می‌شوند و با رفرش، بستن صفحه یا به‌روزرسانی اپ خودبه‌خود پاک نمی‌شوند؛ فقط خودتان با دکمه‌ی «حذف» می‌توانید حذفشان کنید.</span></div>
     <div class="btn-row">
       <button id="updateOnline" type="button" class="primary">🔄 به‌روزرسانی آنلاین قیمت‌ها و محصول‌های جدید</button>
     </div>
@@ -326,9 +389,10 @@
       <li>هوش مصنوعی (MobileNet) داخل خود همین صفحه قرار گرفته است (کتابخانه و مدل، بدون هیچ فایل جداگانه) و روی خود گوشی اجرا می‌شود؛ برای فعال‌سازی هیچ دانلود و اینترنتی لازم نیست. پیشرفت فعال‌سازی و خطا، اگر پیش بیاید، در بخش «هوش مصنوعی شناسایی» بالای صفحه دیده می‌شود و با همان دکمه می‌توانید دوباره تلاش کنید. تا وقتی مدل آماده و محصول‌ها آموزش ندیده‌اند، شناسایی حدسی انجام نمی‌شود و نتیجه «نامشخص» می‌ماند.</li>
       <li>شناسایی زنده بدون گرفتن عکس کار می‌کند، به شرطی که مرورگر اجازه‌ی دوربین بدهد؛ داخل قاب برنامه‌ی Muse روی آیفون ممکن است اجازه داده نشود و در آن صورت صفحه را باید در Safari باز کرد (راهنمای بالای صفحه). وقتی دوربین باز شود، تصویرش پیوسته بررسی می‌شود و شمارنده‌ی «فریم بررسی‌شده» بالای صفحه نشان می‌دهد حلقه‌ی شناسایی واقعاً در حال اجراست. هوش مصنوعی با دوربین هماهنگ است: همیشه تازه‌ترین فریم دوربین بررسی می‌شود و فریم‌های قدیمی دور ریخته می‌شوند تا نتیجه عقب نماند. اگر شباهت ۷۰٪ یا بیشتر باشد و از محصول دوم فاصله‌ی کافی داشته باشد، نتیجه همان فریم، همان لحظه و زیر یک ثانیه با اسم و قیمت و صدا اعلام می‌شود؛ هیچ انتظار برای ثبات در چند فریم وجود ندارد.</li>
       <li>قیمت‌های اولیه‌ی کاتالوگ از دیجی‌کالا در ۷ دی ۱۴۰۵ گرفته شده‌اند؛ هر بار که صفحه آنلاین باز شود، قیمت محصول‌های کاتالوگ از دیجی‌کالا تازه می‌شود و محصول‌های سوپرمارکتی جدید هم اضافه و آموزش داده می‌شوند و تاریخ آخرین به‌روزرسانی بالای فهرست نوشته می‌شود. اگر دیجی‌کالا در دسترس نباشد یا پاسخ ندهد، همان‌جا صادقانه گفته می‌شود و قیمت‌های قبلی سر جایشان می‌مانند. قیمتی که دستی تغییر داده باشید با به‌روزرسانی آنلاین عوض نمی‌شود و محصول حذف‌شده دوباره اضافه نمی‌شود. با کلید «استفاده از کاتالوگ» می‌توانید کل کاتالوگ را خاموش کنید.</li>
-      <li>برای سرعت و دقت، اول فقط برش وسط قاب بررسی می‌شود: اگر شباهت ۷۰٪ یا بیشتر و فاصله‌اش از محصول دوم کافی باشد، همان لحظه اعلام می‌شود و برش‌های دیگر اصلاً بررسی نمی‌شوند. فقط وقتی همان یک برش به ۷۰٪ نرسد، دو برش دیگرِ همان فریم بررسی می‌شوند و تصمیم باز هم در همان فریم گرفته می‌شود، نه فریم‌های بعدی. اثر انگشت همه‌ی محصول‌ها از قبل ساخته و آماده نگه داشته می‌شود و مدل روی موتور WebGL گوشی اجرا می‌شود تا هر فریم سریع تصمیم بگیرد. محصول‌های لبه و پس‌زمینه در شناسایی زنده شمرده نمی‌شوند؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. تعداد را با دکمه‌های + و − می‌توانید اصلاح کنید.</li>
-      <li>داده‌های شما روی همین گوشی و داخل همین مرورگر ذخیره می‌شوند (IndexedDB و در صورت نیاز حافظه‌ی محلی مرورگر): محصول‌هایی که خودتان اضافه کرده‌اید با نام، قیمت و تا پنج عکس، قیمت‌هایی که دستی تغییر داده‌اید، محصول‌هایی که حذف کرده‌اید (تا آنلاین دوباره اضافه نشوند) و فرم نیمه‌کاره‌ی افزودن محصول. این داده‌ها با رفرش، بستن صفحه، به‌روزرسانی اپ یا به‌روزرسانی آنلاین قیمت‌ها خودبه‌خود حذف نمی‌شوند و هر بار صفحه باز شود برمی‌گردند و اثر انگشت تصویری‌شان از روی عکس‌های ذخیره‌شده دوباره ساخته می‌شود؛ <strong>فقط خودتان با دکمه‌ی «حذف» می‌توانید محصولی را حذف کنید</strong> و همین قانون در نسخه‌ی اندروید آینده هم برقرار خواهد بود. تنها استثنا این است که اگر خودتان داده‌های سایت را از تنظیمات مرورگر پاک کنید یا مرورگر به‌علت کمبود فضا حافظه‌ی سایت را خالی کند، ذخیره‌ی این نسخه‌ی وب از بین می‌رود.</li>
-      <li>صدای فارسی به صداهای نصب‌شده روی گوشی بستگی دارد؛ اگر صدا پخش نشد، دکمه‌ی «خواندن نتیجه» را بزنید.</li>
+      <li>برای سرعت و دقت، اول فقط برش وسط قاب بررسی می‌شود: اگر شباهت ۷۰٪ یا بیشتر و فاصله‌اش از محصول دوم کافی باشد، همان لحظه اعلام می‌شود و برش‌های دیگر اصلاً بررسی نمی‌شوند. فقط وقتی همان یک برش به ۷۰٪ نرسد، دو برش دیگرِ همان فریم بررسی می‌شوند و تصمیم باز هم در همان فریم گرفته می‌شود، نه فریم‌های بعدی. اثر انگشت همه‌ی محصول‌ها از قبل ساخته و آماده نگه داشته می‌شود و مدل روی موتور WebGL گوشی اجرا می‌شود تا هر فریم سریع تصمیم بگیرد. محصول‌های لبه و پس‌زمینه در شناسایی زنده شمرده نمی‌شوند؛ پس ممکن است محصولی که دور، کج یا در پس‌زمینه‌ی شلوغ است «نامشخص» شود، ولی برای جلوگیری از محصول خیالی، در تردید نتیجه «نامشخص» است. محصول و تعداد هر ردیف فاکتور را دستی می‌توانید اصلاح کنید.</li>
+      <li>داده‌های شما روی همین گوشی و داخل همین مرورگر ذخیره می‌شوند (IndexedDB و در صورت نیاز حافظه‌ی محلی مرورگر): محصول‌هایی که خودتان اضافه کرده‌اید با نام، قیمت و تا پنج عکس، قیمت‌هایی که دستی تغییر داده‌اید، محصول‌هایی که حذف کرده‌اید (تا آنلاین دوباره اضافه نشوند)، فاکتور محصولات شناسایی‌شده با ویرایش‌های دستی‌تان و فرم نیمه‌کاره‌ی افزودن محصول. این داده‌ها با رفرش، بستن صفحه، به‌روزرسانی اپ یا به‌روزرسانی آنلاین قیمت‌ها خودبه‌خود حذف نمی‌شوند و هر بار صفحه باز شود برمی‌گردند و اثر انگشت تصویری‌شان از روی عکس‌های ذخیره‌شده دوباره ساخته می‌شود؛ <strong>فقط خودتان با دکمه‌ی «حذف» می‌توانید محصولی را حذف کنید</strong> و همین قانون در نسخه‌ی اندروید آینده هم برقرار خواهد بود. تنها استثنا این است که اگر خودتان داده‌های سایت را از تنظیمات مرورگر پاک کنید یا مرورگر به‌علت کمبود فضا حافظه‌ی سایت را خالی کند، ذخیره‌ی این نسخه‌ی وب از بین می‌رود.</li>
+      <li>فاکتور محصولات شناسایی‌شده: هر محصولی که با اطمینان شناسایی شود، با تعداد شناسایی‌شده، قیمت واحد و جمع ردیف به فاکتور اضافه می‌شود و جمع کل فاکتور پایین آن نوشته می‌شود. ماندن همان محصول جلوی دوربین یا چند فریم «نامشخص» وسط کار، تعداد را تکراری زیاد نمی‌کند؛ برای شمردن دوباره‌ی همان محصول، چند ثانیه آن را از جلوی دوربین بردارید و دوباره بگیرید. اگر محصول یا تعداد اشتباه شناسایی شد، در خود فاکتور دستی اصلاحش کنید: از فهرست کشویی ردیف محصول درست را انتخاب کنید، تعداد را با + و − یا نوشتن عدد تغییر دهید، ردیف را حذف کنید، یا محصولی را دستی به فاکتور اضافه کنید. «شناسایی همین لحظه» و اسکن عکس، هر بار که زده شوند یک بار به فاکتور اضافه می‌کنند. فاکتور روی همین گوشی ذخیره می‌شود و با رفرش، بستن صفحه، به‌روزرسانی اپ یا «نامشخص» شدن دوربین پاک نمی‌شود؛ فقط با دکمه‌ی «پاک کردن فاکتور» خودتان پاک می‌شود.</li>
+      <li>صدای فارسی به صداهای نصب‌شده روی گوشی بستگی دارد؛ اگر صدا پخش نشد، دکمه‌ی «خواندن فاکتور با صدا» را بزنید.</li>
     </ul>
   </section>
 
@@ -401,7 +465,13 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     });
   }
   var refCache = {};           // product id -> {hist:[feature], emb:[Float32Array]}
-  var lastResult = null;       // [{id, count, conf}]
+  var lastResult = null;       // [{id, count, conf}] last detection
+  var invoice = [];            // [{id, qty, conf, manual, edited}] receipt lines
+  var liveSeen = {};           // product id -> {lastSeen, episodeCount}
+  var LIVE_READD_GAP_MS = 2500; // absent this long = a new item when it returns
+  var lastInvoiceFlashId = null, lastInvoiceFlashAt = 0;
+  var invoiceRenderDeferred = false;
+  var lastRemovedLine = null;  // {line, index} for undo
   var stream = null;
   var newPhotos = [];          // dataURLs for the add form
 
@@ -434,8 +504,8 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     }
     var n = products.filter(function(p){ return p.source === 'user' && !p.removed; }).length;
     el.textContent = '💾 روی همین گوشی ذخیره شد: ' +
-      (n ? fmt(n) + ' محصول شما (با نام، قیمت و عکس‌ها) و ' : 'محصول‌هایی که اضافه کنید و ') +
-      'قیمت‌های دستی‌تان با رفرش، بستن صفحه یا به‌روزرسانی اپ خودبه‌خود پاک نمی‌شوند؛ ' +
+      (n ? fmt(n) + ' محصول شما (با نام، قیمت و عکس‌ها)، ' : 'محصول‌هایی که اضافه کنید، ') +
+      'فاکتور شناسایی‌شده و قیمت‌های دستی‌تان با رفرش، بستن صفحه یا به‌روزرسانی اپ خودبه‌خود پاک نمی‌شوند؛ ' +
       'فقط خودتان با دکمه‌ی «حذف» می‌توانید حذفشان کنید.';
   }
 
@@ -451,7 +521,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       }
     });
     return {
-      version: 1,
+      version: 2,
       savedAt: new Date().toISOString(),
       catalogEnabled: catalogEnabled,
       userProducts: products
@@ -470,6 +540,10 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
                   priceUpdatedAt:p.priceUpdatedAt || null};
         }),
       catalogOverrides: overrides,
+      invoice: invoice.map(function(line){
+        return {id:line.id, qty:line.qty, conf:line.conf || null,
+                manual:!!line.manual, edited:!!line.edited};
+      }),
       draft: {
         name: $('newName') ? $('newName').value : '',
         price: $('newPrice') ? $('newPrice').value : '',
@@ -615,6 +689,22 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       p.priceEdited = !!o.priceEdited;
       p.removed = !!o.removed;
       if (o.priceUpdatedAt) p.priceUpdatedAt = o.priceUpdatedAt;
+    });
+    // the receipt comes back too, exactly as the user left it (manual
+    // edits included); lines whose product no longer exists are dropped
+    invoice = [];
+    (Array.isArray(state.invoice) ? state.invoice : []).forEach(function(raw){
+      if (!raw || typeof raw.id !== 'string') return;
+      var p = products.find(function(x){ return x.id === raw.id; });
+      if (!p || p.removed) return;
+      var qty = Math.min(999, Math.max(1, Math.round(Number(raw.qty) || 1)));
+      var line = invoice.find(function(x){ return x.id === raw.id; });
+      if (line){ line.qty = Math.min(999, line.qty + qty); return; }
+      invoice.push({
+        id: raw.id, qty: qty,
+        conf: (typeof raw.conf === 'number' && raw.conf > 0 && raw.conf <= 1) ? raw.conf : null,
+        manual: !!raw.manual, edited: !!raw.edited
+      });
     });
     // half-filled add form comes back too, unless the user already typed
     if (state.draft && typeof state.draft === 'object'){
@@ -1193,67 +1283,322 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     $('previewWrap').style.display = 'block';
   }
 
-  function resultText(){
-    var total = 0, parts = [];
-    lastResult.forEach(function(e){
-      var p = products.find(function(x){ return x.id===e.id; });
-      if (!p) return;
-      total += e.count * p.price;
-      parts.push(p.name + '، ' + fmt(e.count) + ' عدد، ' + fmt(e.count*p.price) + ' تومان');
-    });
-    parts.push('جمع کل ' + fmt(total) + ' تومان');
-    return parts.join('. ');
+  /* ---------- invoice: identified products, manually editable ----------
+     Every confident detection lands here as a receipt line (product,
+     detected quantity, unit price, line total) with a grand total.
+     The user can fix a wrong product (dropdown), fix the quantity
+     (+ / − or typing the number), remove a line, or add a product by
+     hand. The invoice is persisted with the rest of the user data and
+     is never wiped by an «نامشخص» frame — only «پاک کردن فاکتور» clears
+     it. Live detection adds a product once per presentation: while it
+     stays in front of the camera (or flickers out for a moment) it is
+     not counted again; take it away for a few seconds and present it
+     again to count another one. */
+  function productById(id){
+    return products.find(function(p){ return p.id === id; }) || null;
   }
-
-  function renderResult(announce){
-    if (!lastResult || !lastResult.length) return;
-    var total = 0, lowConf = false, html = '';
-    lastResult.forEach(function(e, i){
-      var p = products.find(function(x){ return x.id===e.id; });
-      if (!p) return;
-      var sum = e.count * p.price;
-      total += sum;
-      if (e.conf < 0.74) lowConf = true;
-      html += '<div class="res-line">' +
-        '<span class="res-name">' + esc(p.name) + '</span>' +
-        '<span class="stepper">' +
-          '<button type="button" data-step="-1" data-i="'+i+'" aria-label="کم کردن تعداد ' + esc(p.name) + '">−</button>' +
-          '<span class="n">' + fmt(e.count) + '</span>' +
-          '<button type="button" data-step="1" data-i="'+i+'" aria-label="زیاد کردن تعداد ' + esc(p.name) + '">+</button>' +
-        '</span>' +
-        '<span class="hint">× ' + fmt(p.price) + '</span>' +
-        '<span class="res-sum">' + fmt(sum) + ' تومان</span>' +
-        '<span class="conf">شباهت ' + fmt(Math.round(e.conf*100)) + '٪</span>' +
-      '</div>';
+  function invoiceLine(id){
+    return invoice.find(function(line){ return line.id === id; }) || null;
+  }
+  function invoiceTotals(){
+    var qty = 0, total = 0;
+    invoice.forEach(function(line){
+      var p = productById(line.id);
+      if (!p || p.removed) return;
+      qty += line.qty;
+      total += line.qty * p.price;
     });
-    html += '<div class="total"><span>جمع کل</span><span class="amount">' + fmt(total) + ' تومان</span></div>';
-    if (lowConf) html += '<p class="hint">شباهت نزدیک مرز اطمینان است؛ نتیجه را بررسی کنید و اگر تعداد اشتباه است با + و − اصلاحش کنید.</p>';
-    html += '<div class="btn-row"><button type="button" id="speakBtn">🔊 خواندن نتیجه با صدا</button></div>';
-    $('result').innerHTML = '<div class="result-box' + (lowConf ? ' warn' : '') + '">' + html + '</div>';
+    return {qty:qty, total:total};
+  }
+  function invoiceText(){
+    if (!invoice.length) return 'فاکتور خالی است؛ هنوز محصولی شناسایی نشده است.';
+    var parts = [];
+    invoice.forEach(function(line){
+      var p = productById(line.id);
+      if (!p) return;
+      parts.push(p.name + '، ' + fmt(line.qty) + ' عدد، قیمت واحد ' +
+        fmt(p.price) + ' تومان، جمع ردیف ' + fmt(line.qty * p.price) + ' تومان');
+    });
+    parts.push('جمع کل فاکتور ' + fmt(invoiceTotals().total) + ' تومان');
+    return 'فاکتور محصولات شناسایی‌شده: ' + parts.join('. ');
+  }
+  function invoiceMsg(text, withUndo){
+    var m = $('invoiceMsg');
+    if (!m) return;
+    m.className = 'msg ok';
+    m.textContent = text;
+    if (withUndo && lastRemovedLine){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'small'; b.textContent = '↩️ برگرداندن ردیف';
+      b.style.marginInlineStart = '10px';
+      b.onclick = function(){
+        if (!lastRemovedLine) return;
+        var line = lastRemovedLine.line;
+        var existing = invoiceLine(line.id);
+        if (existing) existing.qty = Math.min(999, existing.qty + line.qty);
+        else invoice.splice(Math.min(lastRemovedLine.index, invoice.length), 0, line);
+        lastRemovedLine = null;
+        lastInvoiceFlashId = line.id; lastInvoiceFlashAt = Date.now();
+        saveState(); renderInvoice(true);
+        invoiceMsg('ردیف به فاکتور برگشت.', false);
+      };
+      m.appendChild(b);
+    }
+  }
+  function addToInvoice(entries, manual){
+    var added = [];
+    (entries || []).forEach(function(e){
+      var p = productById(e.id);
+      if (!p || p.removed) return;
+      var n = Math.min(999, Math.max(1, Math.round(e.count || 1)));
+      var line = invoiceLine(e.id);
+      if (line){
+        line.qty = Math.min(999, line.qty + n);
+        if (manual) line.edited = true;
+        if (e.conf) line.conf = Math.max(line.conf || 0, e.conf);
+      } else {
+        line = {id:e.id, qty:n, conf:e.conf || null, manual:!!manual, edited:false};
+        invoice.push(line);
+      }
+      lastInvoiceFlashId = e.id; lastInvoiceFlashAt = Date.now();
+      added.push({id:e.id, count:n, conf:e.conf || null});
+    });
+    if (added.length){ saveState(); renderInvoice(); }
+    return added;
+  }
+  function productOptions(selectedId){
+    return products.filter(function(p){ return !p.removed; }).map(function(p){
+      return '<option value="' + esc(p.id) + '"' +
+        (p.id === selectedId ? ' selected' : '') + '>' +
+        esc(p.name) + ' — ' + fmt(p.price) + ' تومان</option>';
+    }).join('');
+  }
+  function renderManualOptions(){
+    var sel = $('manualProduct');
+    if (!sel || document.activeElement === sel) return;
+    var cur = sel.value;
+    sel.innerHTML = productOptions(cur || null);
+    if (cur && productById(cur) && !productById(cur).removed) sel.value = cur;
+    $('manualAdd').disabled = !sel.options.length;
+  }
+  function invoiceEditing(){
+    var a = document.activeElement;
+    return !!(a && $('invoiceBox') && $('invoiceBox').contains(a) &&
+      (a.tagName === 'SELECT' || a.tagName === 'INPUT'));
+  }
+  function renderInvoice(force){
+    var box = $('invoiceLines');
+    if (!box) return;
+    var t = invoiceTotals();
+    $('invoiceCount').textContent = invoice.length
+      ? fmt(t.qty) + ' کالا • ' + fmt(invoice.length) + ' ردیف' : 'خالی';
+    $('invoiceTotal').innerHTML =
+      '<div class="total"><span>جمع کل فاکتور</span><span class="amount">' +
+      fmt(t.total) + ' تومان</span></div>';
+    $('clearInvoice').disabled = !invoice.length;
+    $('speakInvoice').disabled = !invoice.length;
+    renderManualOptions();
+    // never rebuild the lines under the user's finger while they are
+    // editing a dropdown/quantity; totals above still update live
+    if (!force && invoiceEditing()){ invoiceRenderDeferred = true; return; }
+    invoiceRenderDeferred = false;
+    if (!invoice.length){
+      box.innerHTML = '<div class="result-box empty">هنوز محصولی به فاکتور اضافه نشده است؛ ' +
+        'محصول را جلوی دوربین بگیرید تا خودش شناسایی و اینجا ردیف شود، یا از پایین دستی اضافه کنید.</div>';
+      return;
+    }
+    var html = '<div class="inv-cols" aria-hidden="true"><span>محصول</span>' +
+      '<span>تعداد</span><span>قیمت واحد</span><span>جمع ردیف</span></div>';
+    invoice.forEach(function(line){
+      var p = productById(line.id);
+      if (!p) return;
+      var flash = line.id === lastInvoiceFlashId &&
+        Date.now() - lastInvoiceFlashAt < 4000;
+      html += '<div class="inv-line' + (flash ? ' flash' : '') + '">' +
+        '<div class="inv-top"><span class="res-name">' + esc(p.name) + '</span>' +
+        (line.manual ? '<span class="badge">دستی اضافه شد</span>'
+          : (line.conf ? '<span class="badge trained">شناسایی‌شده • شباهت ' +
+              fmt(Math.round(line.conf * 100)) + '٪</span>'
+            : '<span class="badge trained">شناسایی‌شده</span>')) +
+        (line.edited ? '<span class="badge">دستی ویرایش شد</span>' : '') +
+        '<button type="button" class="small danger" data-inv-remove="' + esc(line.id) +
+          '" aria-label="حذف ردیف ' + esc(p.name) + ' از فاکتور">🗑️ حذف ردیف</button></div>' +
+        '<label class="inv-change"><span>اگر محصول اشتباه شناسایی شده، محصول درست را انتخاب کنید:</span>' +
+        '<select data-inv-change="' + esc(line.id) +
+          '" aria-label="تغییر محصول ردیف ' + esc(p.name) + '">' +
+          productOptions(line.id) + '</select></label>' +
+        '<div class="inv-nums">' +
+        '<span class="inv-qty"><span class="hint">تعداد</span><span class="stepper">' +
+          '<button type="button" data-inv-step="-1" data-inv-id="' + esc(line.id) +
+            '" aria-label="کم کردن تعداد ' + esc(p.name) + '"' +
+            (line.qty <= 1 ? ' disabled' : '') + '>−</button>' +
+          '<input type="number" inputmode="numeric" min="1" max="999" value="' + line.qty +
+            '" data-inv-qty="' + esc(line.id) +
+            '" aria-label="تعداد ' + esc(p.name) + ' در فاکتور">' +
+          '<button type="button" data-inv-step="1" data-inv-id="' + esc(line.id) +
+            '" aria-label="زیاد کردن تعداد ' + esc(p.name) + '">+</button>' +
+        '</span></span>' +
+        '<span class="hint">قیمت واحد: ' + fmt(p.price) + ' تومان</span>' +
+        '<span class="res-sum">جمع ردیف: ' + fmt(line.qty * p.price) + ' تومان</span>' +
+        '</div></div>';
+    });
+    box.innerHTML = html;
 
-    Array.prototype.forEach.call($('result').querySelectorAll('[data-step]'), function(btn){
+    Array.prototype.forEach.call(box.querySelectorAll('[data-inv-step]'), function(btn){
       btn.onclick = function(){
-        var e = lastResult[Number(btn.getAttribute('data-i'))];
-        e.count = Math.max(0, e.count + Number(btn.getAttribute('data-step')));
-        lastResult = lastResult.filter(function(x){ return x.count > 0; });
-        if (!lastResult.length){
-          $('result').innerHTML = '<div class="result-box empty">نتیجه پاک شد؛ محصول را دوباره جلوی دوربین بگیرید.</div>';
-          lastResult = null;
-          displayedSig = null;
-          return;
-        }
-        renderResult(false);
+        var line = invoiceLine(btn.getAttribute('data-inv-id'));
+        if (!line) return;
+        line.qty = Math.min(999, Math.max(1,
+          line.qty + Number(btn.getAttribute('data-inv-step'))));
+        line.edited = true;
+        lastInvoiceFlashId = line.id; lastInvoiceFlashAt = Date.now();
+        saveState(); renderInvoice(true);
       };
     });
-    $('speakBtn').onclick = function(){ speak(resultText()); };
-    if (announce) speak(resultText());
+    Array.prototype.forEach.call(box.querySelectorAll('[data-inv-qty]'), function(inp){
+      inp.onchange = function(){
+        var line = invoiceLine(inp.getAttribute('data-inv-qty'));
+        if (!line) return;
+        line.qty = Math.min(999, Math.max(1, Math.round(Number(inp.value) || 1)));
+        line.edited = true;
+        lastInvoiceFlashId = line.id; lastInvoiceFlashAt = Date.now();
+        saveState(); renderInvoice(true);
+        invoiceMsg('تعداد «' + productById(line.id).name + '» در فاکتور شد ' +
+          fmt(line.qty) + ' عدد.', false);
+      };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-inv-change]'), function(sel){
+      sel.onchange = function(){
+        var oldId = sel.getAttribute('data-inv-change');
+        var newId = sel.value;
+        var line = invoiceLine(oldId);
+        var newP = productById(newId);
+        if (!line || !newP || newId === oldId){ renderInvoice(true); return; }
+        var oldName = productById(oldId) ? productById(oldId).name : oldId;
+        var target = invoiceLine(newId);
+        if (target){
+          target.qty = Math.min(999, target.qty + line.qty);
+          target.edited = true;
+          invoice = invoice.filter(function(x){ return x.id !== oldId; });
+        } else {
+          line.id = newId;
+          line.conf = null;      // the detection confidence was for the old product
+          line.edited = true;
+          target = line;
+        }
+        lastInvoiceFlashId = newId; lastInvoiceFlashAt = Date.now();
+        saveState(); renderInvoice(true);
+        invoiceMsg('ردیف فاکتور دستی از «' + oldName + '» به «' + newP.name +
+          '» تغییر کرد؛ جمع فاکتور ' + fmt(invoiceTotals().total) + ' تومان شد.', false);
+      };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-inv-remove]'), function(btn){
+      btn.onclick = function(){
+        var id = btn.getAttribute('data-inv-remove');
+        var idx = invoice.findIndex(function(x){ return x.id === id; });
+        if (idx < 0) return;
+        var name = productById(id) ? productById(id).name : id;
+        lastRemovedLine = {line:invoice[idx], index:idx};
+        invoice.splice(idx, 1);
+        saveState(); renderInvoice(true);
+        invoiceMsg('ردیف «' + name + '» از فاکتور حذف شد؛ جمع فاکتور ' +
+          fmt(invoiceTotals().total) + ' تومان شد.', true);
+      };
+    });
+  }
+  $('manualAdd').onclick = function(){
+    var id = $('manualProduct').value;
+    var p = productById(id);
+    if (!p){ invoiceMsg('اول یک محصول انتخاب کنید.', false); return; }
+    var qty = Math.min(999, Math.max(1, Math.round(Number($('manualQty').value) || 1)));
+    addToInvoice([{id:id, count:qty, conf:null}], true);
+    renderInvoice(true);
+    invoiceMsg('«' + p.name + '» به تعداد ' + fmt(qty) +
+      ' عدد دستی به فاکتور اضافه شد؛ جمع فاکتور ' +
+      fmt(invoiceTotals().total) + ' تومان شد.', false);
+  };
+  $('speakInvoice').onclick = function(){ speak(invoiceText()); };
+  $('clearInvoice').onclick = function(){
+    var btn = $('clearInvoice');
+    if (!invoice.length) return;
+    if (!btn.dataset.confirm){
+      btn.dataset.confirm = '1';
+      btn.textContent = 'مطمئنید؟ کل فاکتور پاک شود';
+      setTimeout(function(){
+        btn.dataset.confirm = '';
+        btn.textContent = '🧹 پاک کردن فاکتور';
+      }, 4000);
+      return;
+    }
+    btn.dataset.confirm = '';
+    btn.textContent = '🧹 پاک کردن فاکتور';
+    invoice = [];
+    lastRemovedLine = null;
+    saveState(); renderInvoice(true);
+    invoiceMsg('فاکتور پاک شد؛ محصول بعدی که شناسایی شود فاکتور تازه‌ای شروع می‌کند.', false);
+  };
+  $('invoiceBox').addEventListener('focusout', function(){
+    setTimeout(function(){
+      if (invoiceRenderDeferred && !invoiceEditing()) renderInvoice(true);
+    }, 60);
+  });
+
+  function showDetected(added, announce){
+    var t = invoiceTotals();
+    var lines = added.map(function(e){
+      var p = productById(e.id);
+      var line = invoiceLine(e.id);
+      return '<div class="res-line"><span class="res-name">' + esc(p.name) + '</span>' +
+        '<span>' + fmt(e.count) + ' عدد به فاکتور اضافه شد</span>' +
+        '<span class="hint">قیمت واحد ' + fmt(p.price) + ' تومان</span>' +
+        (line ? '<span class="res-sum">تعداد در فاکتور: ' + fmt(line.qty) +
+          ' • جمع ردیف ' + fmt(line.qty * p.price) + ' تومان</span>' : '') +
+        (e.conf ? '<span class="conf">شباهت ' + fmt(Math.round(e.conf * 100)) + '٪</span>' : '') +
+        '</div>';
+    }).join('');
+    $('result').innerHTML = '<div class="result-box"><strong>✅ شناسایی شد و به فاکتور اضافه شد</strong>' +
+      lines +
+      '<div class="total"><span>جمع کل فاکتور</span><span class="amount">' +
+      fmt(t.total) + ' تومان</span></div>' +
+      '<p class="hint">اگر محصول یا تعداد اشتباه است، در فاکتور زیر دستی اصلاحش کنید.</p>' +
+      '<div class="btn-row"><button type="button" id="gotoInvoice">🧾 مشاهده و ویرایش فاکتور</button>' +
+      '<button type="button" id="speakBtn">🔊 خواندن فاکتور با صدا</button></div></div>';
+    $('gotoInvoice').onclick = function(){
+      var reduce = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('invoiceBox').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    };
+    $('speakBtn').onclick = function(){ speak(invoiceText()); };
+    if (announce){
+      var parts = added.map(function(e){
+        var p = productById(e.id);
+        return p.name + '، ' + fmt(e.count) + ' عدد، قیمت واحد ' + fmt(p.price) + ' تومان';
+      });
+      speak(parts.join('. ') + '. به فاکتور اضافه شد. جمع کل فاکتور ' +
+        fmt(t.total) + ' تومان.');
+    }
+  }
+  function showStillPresent(result){
+    var names = result.map(function(e){
+      var p = productById(e.id);
+      var line = invoiceLine(e.id);
+      return '«' + p.name + '»' + (line ? ' (تعداد در فاکتور: ' + fmt(line.qty) + ')' : '');
+    }).join('، ');
+    $('result').innerHTML = '<div class="result-box"><strong>شناسایی شد:</strong> ' +
+      esc(names) + '<br><span class="hint">این محصول قبلاً به فاکتور اضافه شده و برای ' +
+      'جلوگیری از شمارش تکراری دوباره شمرده نشد. برای شمردن یکی دیگر، چند ثانیه آن را ' +
+      'از جلوی دوربین بردارید و دوباره بگیرید، یا تعدادش را در فاکتور دستی زیاد کنید. ' +
+      'جمع کل فاکتور: ' + fmt(invoiceTotals().total) + ' تومان.</span></div>';
   }
 
   function showNotFound(announce, unknown){
     lastResult = null;
     $('result').innerHTML =
       '<div class="result-box warn"><strong>نامشخص</strong><br>' +
-      esc(unknownText(unknown)) + '</div>';
+      esc(unknownText(unknown)) +
+      (invoice.length ? '<br><span class="hint">فاکتور دست‌نخورده ماند: ' +
+        fmt(invoiceTotals().qty) + ' کالا، جمع کل ' +
+        fmt(invoiceTotals().total) + ' تومان.</span>' : '') + '</div>';
     if (announce) speak('محصول نامشخص است');
   }
 
@@ -1275,8 +1620,14 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       }
       lastResult = analysis.result;
       displayedSig = signature(analysis.result);
-      renderResult(true);
-      setStatus('شناسایی انجام شد.', 'on');
+      // seed the live de-duplication so the live loop does not count
+      // this same presentation a second time right after a manual scan
+      analysis.result.forEach(function(e){
+        liveSeen[e.id] = {lastSeen:Date.now(), episodeCount:e.count};
+      });
+      var added = addToInvoice(analysis.result, false);
+      showDetected(added, true);
+      setStatus('شناسایی انجام شد و به فاکتور اضافه شد.', 'on');
     }).catch(function(err){
       setStatus('خطا در شناسایی: ' + (err && err.message ? err.message : err), 'err');
     });
@@ -1305,7 +1656,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
       : !$('liveToggle').checked ? 'خاموش (با کلید زیر روشنش کنید)'
       : !video.videoWidth ? 'دوربین روشن است، منتظر رسیدن تصویر…'
       : 'در حال اجرا، بدون گرفتن عکس';
-    el.innerHTML = '<b>نسخه ۳</b> • شناسایی زنده: <b>' + state + '</b> • فریم بررسی‌شده: <b>' +
+    el.innerHTML = '<b>نسخه ۴</b> • شناسایی زنده: <b>' + state + '</b> • فریم بررسی‌شده: <b>' +
       fmt(framesChecked) + '</b>' +
       (liveFps ? ' • حدود <b>' + fmt(Math.max(1, Math.round(liveFps))) + '</b> بررسی در ثانیه' : '') +
       (extra ? ' • ' + extra : '');
@@ -1461,28 +1812,51 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   }
   function presentLive(result, unknown){
     // NO stability waiting, at any similarity: a detection made in this
-    // frame (>= 70% with margin, decided inside analyzeCanvas) is shown
-    // and spoken from this very frame. «نامشخص» is shown at once too.
-    // The only de-duplication is not re-speaking the same product while
-    // it stays in front of the camera.
-    var sig = signature(result);
-    if (sig === displayedSig && sig !== 'none'){
-      lastResult = result;   // keep confidence/price fresh, no re-speak
+    // frame (>= 70% with margin, decided inside analyzeCanvas) is added
+    // to the invoice and spoken from this very frame. «نامشخص» is shown
+    // at once too and never touches the invoice. The same product is
+    // counted once per presentation: while it stays in front of the
+    // camera — or flickers out for less than LIVE_READD_GAP_MS — it is
+    // not added again, so holding a bottle up cannot inflate the
+    // receipt, and a manual edit/removal is not undone by the next
+    // frame. A higher detected count in the same presentation adds
+    // only the extra items.
+    var now = Date.now();
+    if (!result || !result.length){
+      if (displayedSig !== 'none'){
+        displayedSig = 'none';
+        announcedSig = null;
+        showNotFound(false, unknown);
+      }
       return;
     }
-    displayedSig = sig;
-    if (sig === 'none'){
-      lastResult = null;
-      announcedSig = null;
-      $('result').innerHTML =
-        '<div class="result-box warn"><strong>نامشخص</strong><br>' +
-        esc(unknownText(unknown)) + '</div>';
-      return;
-    }
+    var toAdd = [];
+    result.forEach(function(e){
+      var seen = liveSeen[e.id];
+      if (!seen || now - seen.lastSeen > LIVE_READD_GAP_MS){
+        toAdd.push({id:e.id, count:e.count, conf:e.conf});
+        liveSeen[e.id] = {lastSeen:now, episodeCount:e.count};
+      } else {
+        if (e.count > seen.episodeCount){
+          toAdd.push({id:e.id, count:e.count - seen.episodeCount, conf:e.conf});
+          seen.episodeCount = e.count;
+        }
+        seen.lastSeen = now;
+        var line = invoiceLine(e.id);
+        if (line && e.conf && e.conf > (line.conf || 0)) line.conf = e.conf;
+      }
+    });
     lastResult = result;
-    var announce = sig !== announcedSig;
-    announcedSig = sig;
-    renderResult(announce);
+    var sig = signature(result);
+    if (toAdd.length){
+      var added = addToInvoice(toAdd, false);
+      displayedSig = sig;
+      announcedSig = sig;
+      showDetected(added, true);
+    } else if (sig !== displayedSig){
+      displayedSig = sig;
+      showStillPresent(result);
+    }
   }
   function drawOverlay(analysis){
     var ov = $('overlay');
@@ -1765,7 +2139,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
         inp.value = p.price;
         saveState();            // manual price persists across reloads
         renderList();
-        if (lastResult) renderResult(false);
+        renderInvoice();
         setStatus('قیمت ' + p.name + ' شد ' + fmt(p.price) + ' تومان.', 'on');
       };
       var unit = document.createElement('span');
@@ -1785,12 +2159,13 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
           } else {
             p.removed = true;   // tombstone: online sync never re-adds it
           }
-          saveState();
+          invoice = invoice.filter(function(line){ return line.id !== p.id; });
           if (lastResult){
             lastResult = lastResult.filter(function(e){ return e.id !== p.id; });
-            if (lastResult.length) renderResult(false);
-            else { lastResult = null; displayedSig = null; $('result').innerHTML = '<div class="result-box empty">محصول را جلوی دوربین بگیرید؛ نتیجه همین‌جا می‌آید.</div>'; }
+            if (!lastResult.length){ lastResult = null; displayedSig = null; }
           }
+          saveState();
+          renderInvoice(true);
           renderList();
           updateModelStatus();
           setStatus(p.name + ' حذف شد. این تنها راه حذف است؛ هیچ‌چیز خودبه‌خود حذف نمی‌شود.');
@@ -1838,7 +2213,8 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     saveState();
     lastResult = null;
     displayedSig = null; announcedSig = null;
-    $('result').innerHTML = '<div class="result-box empty">دوربین را روشن کنید و محصول را جلویش بگیرید؛ نتیجه همین‌جا می‌آید.</div>';
+    $('result').innerHTML = '<div class="result-box empty">دوربین را روشن کنید و محصول را جلویش بگیرید؛ هر محصول شناسایی‌شده به فاکتور زیر اضافه می‌شود.</div>';
+    renderInvoice(true);
     $('previewWrap').style.display = 'none';
     renderList();
     trainAll().then(function(){ updateModelStatus(); });
@@ -1934,6 +2310,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     // page or an app update can never lose this product or its photos
     saveState();
     renderList();
+    renderInvoice();
     addMsg('«' + name + '» اضافه و روی همین گوشی ذخیره شد؛ با رفرش یا بستن صفحه پاک نمی‌شود و ' +
            'فقط با دکمه‌ی «حذف» خودتان حذف می‌شود. در حال آموزش از روی عکس‌ها…', true);
     setStatus('در حال آموزش محصول جدید: ' + name + '…');
@@ -2214,14 +2591,14 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
           (totals.added ? ' و آموزششان شروع شد.' : '.') +
           ' قیمتی که دستی تغییر داده باشید عوض نشد.', 'on');
         renderList();
-        if (lastResult) renderResult(false);
+        renderInvoice();
         if (totals.added) trainAll().then(function(){ updateModelStatus(); renderList(); });
       } else if (totals.fileUpdated || totals.fileAdded) {
         setOnlineStatus('کاتالوگ منتشرشده‌ی سایت اعمال شد (' +
           fmt(totals.fileUpdated) + ' قیمت و ' + fmt(totals.fileAdded) +
           ' محصول جدید)، ولی دیجی‌کالا برای قیمت زنده پاسخ نداد؛ با دکمه‌ی زیر دوباره تلاش کنید.', 'err');
         renderList();
-        if (lastResult) renderResult(false);
+        renderInvoice();
         if (totals.fileAdded) trainAll().then(function(){ updateModelStatus(); renderList(); });
       } else {
         setOnlineStatus('دیجی‌کالا پاسخ نداد (ممکن است اینترنت یا خود سایت در دسترس نباشد)؛ قیمت‌های قبلی سر جایشان ماندند و محصول جدیدی اضافه نشد. با دکمه‌ی زیر دوباره تلاش کنید.', 'err');
@@ -2240,6 +2617,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   window.addEventListener('online', function(){ updateCatalogOnline(false); });
 
   renderList();
+  renderInvoice();
   renderNewThumbs();
   updateLiveDebug();
   updateModelStatus();
@@ -2269,6 +2647,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
   loadState().then(function(state){
     var restored = applyState(state);
     renderList();
+    renderInvoice(true);
     renderNewThumbs();
     updateModelStatus();
     setPersistStatus(true);
@@ -2280,6 +2659,7 @@ window.__WEIGHTS_B64__="zLmCgoyMvIKEvIKCiIZFgjahgoJ/fYSCzuWCgpKguoKO+oKCk5kzgi2u
     if (bootStarted) trainAll();   // storage was slow; train restored now
     boot();
   }).catch(function(){
+    renderInvoice(true);
     setPersistStatus(true);
     boot();
   });
